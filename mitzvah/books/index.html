@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>My Jewish Bookshelf — Chabad Mitzvah Society</title>
+<title>My Jewish Bookshelf — A Mitzvah Society initiative</title>
 <link rel="icon" href="/mitzvah/assets/flames.webp">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chivo+Mono:wght@400;500&amp;family=Montserrat:wght@400;500;600;700;800&amp;display=swap">
 <style>
@@ -29,140 +29,156 @@ summary:focus-visible,button:focus-visible{outline:2px solid #17907C;outline-off
 <body>
 <div style="font-family: 'Gotham MS', Montserrat, sans-serif; color: #141A4A; background: #F5F1EA">
 
-<header class="site-header" style="padding: 14px 24px; display: flex; align-items: center; justify-content: space-between; gap: 12px">
-  <nav aria-label="Main" class="hide-sm" style="display: flex; gap: 6px; flex: 1 1 0">
-    <a href="/mitzvah/" class="pill" style="text-decoration: none; font-size: 13px; font-weight: 500; background: #E6DFD2; color: #141A4A; padding: 8px 16px; border-radius: 999px">Home</a>
-    <a href="/mitzvah/#mitzvahs" class="pill" style="text-decoration: none; font-size: 13px; font-weight: 500; background: #E6DFD2; color: #141A4A; padding: 8px 16px; border-radius: 999px">Mitzvahs</a>
-    <a href="/mitzvah/#kits" class="pill" style="text-decoration: none; font-size: 13px; font-weight: 500; background: #E6DFD2; color: #141A4A; padding: 8px 16px; border-radius: 999px">Kits</a>
-    <a href="/mitzvah/#ambassadors" class="pill" style="text-decoration: none; font-size: 13px; font-weight: 500; background: #E6DFD2; color: #141A4A; padding: 8px 16px; border-radius: 999px">Ambassadors</a>
+<header class="site-header" style="position: sticky; top: 0; z-index: 20; padding: 14px 24px; display: flex; align-items: center; justify-content: space-between; gap: 12px">
+  <a href="#top" aria-label="My Jewish Bookshelf home" style="display: flex; align-items: center; gap: 12px; text-decoration: none; flex: 1 1 0">
+    <img src="/mitzvah/assets/flames.webp" alt="" style="height: 36px; width: auto; display: block">
+    <span style="font-size: 15px; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; color: #141A4A">My Jewish Bookshelf</span>
+  </a>
+  <nav aria-label="Main" class="hide-sm" style="display: flex; gap: 6px">
+    <a href="#why" class="pill" style="text-decoration: none; font-size: 13px; font-weight: 500; background: #E6DFD2; color: #141A4A; padding: 8px 16px; border-radius: 999px">Why</a>
+    <a href="#inside" class="pill" style="text-decoration: none; font-size: 13px; font-weight: 500; background: #E6DFD2; color: #141A4A; padding: 8px 16px; border-radius: 999px">What’s inside</a>
+    <a href="#shluchim" class="pill" style="text-decoration: none; font-size: 13px; font-weight: 500; background: #E6DFD2; color: #141A4A; padding: 8px 16px; border-radius: 999px">For Shluchim</a>
   </nav>
-  <a href="/mitzvah/" aria-label="Chabad Mitzvah Society home" style="display: block; flex: 0 0 auto"><img src="/mitzvah/assets/logo-navy.webp" alt="Chabad Mitzvah Society" style="height: 52px; width: auto; display: block"></a>
-  <div style="display: flex; gap: 14px; align-items: center; justify-content: flex-end; flex: 1 1 0">
-    <a href="/mitzvah/#kits" style="text-decoration: none; font-size: 13px; font-weight: 600; background: #141A4A; color: #F5F1EA; padding: 10px 18px; border-radius: 999px">Get a kit</a>
+  <div style="display: flex; justify-content: flex-end; flex: 1 1 0">
+    <a href="#buy" style="text-decoration: none; font-size: 13px; font-weight: 600; background: #141A4A; color: #F5F1EA; padding: 10px 18px; border-radius: 999px">Get the pack</a>
   </div>
 </header>
 
-<main style="padding: 40px 24px 120px">
-  <a href="/mitzvah/#mitzvahs" style="text-decoration: none; font: 500 11px 'Chivo Mono', monospace; letter-spacing: 0.06em; text-transform: uppercase">← Mitzvahs</a>
+<main style="padding: 0 24px 120px">
 
-  <section style="margin-top: 40px; display: flex; flex-wrap: wrap; gap: 24px">
-    <p style="flex: 1 1 200px; margin: 6px 0 0; font: 500 11px 'Chivo Mono', monospace; letter-spacing: 0.06em; text-transform: uppercase">My Jewish Bookshelf</p>
-    <div style="flex: 3 1 560px; max-width: 980px">
-      <p style="margin: 0 0 14px; font: 500 11px 'Chivo Mono', monospace; letter-spacing: 0.06em; text-transform: uppercase; color: #17907C">Bayis Malei Sefarim · A home full of books</p>
-      <h1 style="margin: 0; font-size: clamp(44px, 6vw, 96px); line-height: 0.94; font-weight: 800; letter-spacing: -0.035em">A home full of Jewish books.</h1>
-      <p style="margin: 28px 0 0; max-width: 680px; font-size: 18px; line-height: 1.65; color: #3A3F60">In 1974, the Rebbe called on every Jew to fill their home with holy books. Not just to read, but because the things we keep around us shape the home we live in. A shelf of Jewish books turns a house into a home centered on Torah, and makes the next page of learning as easy as reaching for it.</p>
+<section id="top" style="display: flex; flex-wrap: wrap; align-items: center; gap: 40px; padding: 40px 0 56px">
+  <div style="flex: 1 1 460px; display: flex; flex-direction: column; gap: 22px">
+    <p style="margin: 0; font: 500 11px 'Chivo Mono', monospace; letter-spacing: 0.06em; text-transform: uppercase; color: #17907C">A Mitzvah Society initiative</p>
+    <h1 style="margin: 0; font-size: clamp(44px, 5.8vw, 92px); line-height: 0.94; font-weight: 800; letter-spacing: -0.035em">A home full of Jewish books starts with five.</h1>
+    <p style="margin: 0; max-width: 540px; font-size: clamp(18px, 1.6vw, 21px); line-height: 1.5; color: #3A3F60">Chumash, Siddur, Tehillim, Tanya and the Code of Jewish Law, in one beautiful box. $49 for your home, or send one to a friend.</p>
+    <div style="display: flex; flex-wrap: wrap; gap: 10px">
+      <a href="#buy" data-mode="self" style="text-decoration: none; font-size: 15px; font-weight: 700; background: #141A4A; color: #F5F1EA; padding: 16px 26px; border-radius: 999px">Get it for my home · $49</a>
+      <a href="#buy" data-mode="gift" class="pill" style="text-decoration: none; font-size: 15px; font-weight: 700; background: #E6DFD2; color: #141A4A; padding: 16px 26px; border-radius: 999px">Send one to a friend</a>
     </div>
-  </section>
+  </div>
+  <div style="flex: 1 1 460px; max-width: 640px">
+    <img src="/mitzvah/assets/mjb-hero.webp" alt="A father in a kippah reading aloud to his family on the couch" style="display: block; width: 100%; aspect-ratio: 1 / 1; object-fit: cover; border-radius: 8px">
+  </div>
+</section>
 
-  <section aria-label="Why it matters" class="why5" style="margin-top: 72px">
-    <div style="display: flex; flex-direction: column; gap: 14px">
-      <svg aria-hidden="true" width="44" height="44" viewBox="0 0 44 44" fill="none" stroke="#141A4A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 10c6-2 11-1 16 3c5-4 10-5 16-3v24c-6-2-11-1-16 3c-5-4-10-5-16-3z"></path><path d="M22 13v24"></path></svg>
-      <h3 style="margin: 0; font-size: 18px; font-weight: 700">It gets you learning</h3>
-      <p style="margin: 0; font-size: 14px; line-height: 1.55; color: #3A3F60">Books within reach get opened. A siddur on the shelf invites prayer.</p>
+<section id="buy" style="border-top: 1px solid #DDD5C6; padding-top: 40px; display: flex; flex-wrap: wrap; gap: 48px">
+  <div style="flex: 1 1 460px; display: flex; flex-direction: column; gap: 12px">
+    <div style="position: relative; aspect-ratio: 1 / 1; border-radius: 8px; overflow: hidden; background: #E9DFCC">
+      <img src="/mitzvah/assets/starter-pack.webp" alt="The starter pack in its navy slipcase" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 1; transition: opacity .35s ease" data-g="0">
+      <img src="/mitzvah/assets/shelf.webp" alt="A shelf of Jewish books" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .35s ease" data-g="1">
+      <img src="/mitzvah/assets/books.webp" alt="Woman reading by a window" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .35s ease" data-g="2">
     </div>
-    <div style="display: flex; flex-direction: column; gap: 14px">
-      <svg aria-hidden="true" width="44" height="44" viewBox="0 0 44 44" fill="none" stroke="#141A4A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 20L22 7l16 13"></path><path d="M10 17v20h24V17"></path><path d="M19 37v-9h6v9"></path></svg>
-      <h3 style="margin: 0; font-size: 18px; font-weight: 700">A home of holiness</h3>
-      <p style="margin: 0; font-size: 14px; line-height: 1.55; color: #3A3F60">A home filled with holy books becomes a miniature Temple.</p>
+    <div style="display: flex; gap: 10px">
+      <button type="button" data-pick="0" aria-label="Show the starter pack" style="width: 84px; height: 84px; padding: 0; border-radius: 6px; overflow: hidden; cursor: pointer; background: none; border: 2px solid #141A4A"><img src="/mitzvah/assets/starter-pack.webp" alt="" style="width: 100%; height: 100%; object-fit: cover; display: block"></button>
+      <button type="button" data-pick="1" aria-label="Show a shelf of books" style="width: 84px; height: 84px; padding: 0; border-radius: 6px; overflow: hidden; cursor: pointer; background: none; border: 2px solid transparent"><img src="/mitzvah/assets/shelf.webp" alt="" style="width: 100%; height: 100%; object-fit: cover; display: block"></button>
+      <button type="button" data-pick="2" aria-label="Show someone reading" style="width: 84px; height: 84px; padding: 0; border-radius: 6px; overflow: hidden; cursor: pointer; background: none; border: 2px solid transparent"><img src="/mitzvah/assets/books.webp" alt="" style="width: 100%; height: 100%; object-fit: cover; display: block"></button>
     </div>
-    <div style="display: flex; flex-direction: column; gap: 14px">
-      <svg aria-hidden="true" width="44" height="44" viewBox="0 0 44 44" fill="none" stroke="#141A4A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 5v8M22 31v8M5 22h8M31 22h8"></path><path d="M22 15l2.5 4.5L29 22l-4.5 2.5L22 29l-2.5-4.5L15 22l4.5-2.5z"></path></svg>
-      <h3 style="margin: 0; font-size: 18px; font-weight: 700">It brings blessing</h3>
-      <p style="margin: 0; font-size: 14px; line-height: 1.55; color: #3A3F60">Holy books bring blessing and G‑dliness into the home.</p>
-    </div>
-    <div style="display: flex; flex-direction: column; gap: 14px">
-      <svg aria-hidden="true" width="44" height="44" viewBox="0 0 44 44" fill="none" stroke="#141A4A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="8" width="7" height="28" rx="3.5"></rect><rect x="31" y="8" width="7" height="28" rx="3.5"></rect><path d="M13 12h18M13 32h18M17 18h10M17 23h10M17 28h7"></path></svg>
-      <h3 style="margin: 0; font-size: 18px; font-weight: 700">Your own Torah</h3>
-      <p style="margin: 0; font-size: 14px; line-height: 1.55; color: #3A3F60">Owning books you learn from is a way to fulfill the mitzvah of writing a Torah.</p>
-    </div>
-    <div style="display: flex; flex-direction: column; gap: 14px">
-      <svg aria-hidden="true" width="44" height="44" viewBox="0 0 44 44" fill="none" stroke="#141A4A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="16" cy="12" r="4.5"></circle><circle cx="30" cy="17" r="3.5"></circle><path d="M8 38v-8a8 8 0 0 1 16 0v8"></path><path d="M25 38v-6a5 5 0 0 1 10 0v6"></path></svg>
-      <h3 style="margin: 0; font-size: 18px; font-weight: 700">For the next generation</h3>
-      <p style="margin: 0; font-size: 14px; line-height: 1.55; color: #3A3F60">Kids with a siddur and Chumash of their own connect early.</p>
-    </div>
-  </section>
+  </div>
 
-  <section id="shop" style="border-top: 1px solid #DDD5C6; margin-top: 96px; padding-top: 40px; display: flex; flex-wrap: wrap; gap: 48px">
-    <div style="flex: 1 1 460px; display: flex; flex-direction: column; gap: 12px">
-      <div style="position: relative; aspect-ratio: 1 / 1; border-radius: 8px; overflow: hidden; background: #E9DFCC">
-        <img src="/mitzvah/assets/starter-pack.webp" alt="My Jewish Bookshelf starter pack: Chumash, Siddur, Tehillim, Tanya and Code of Jewish Law in a navy slipcase" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 1; transition: opacity .35s ease" data-g="0">
-        <img src="/mitzvah/assets/shelf.webp" alt="A shelf of Jewish books" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .35s ease" data-g="1">
-        <img src="/mitzvah/assets/books.webp" alt="Woman reading by a window" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .35s ease" data-g="2">
-      </div>
-      <div style="display: flex; gap: 10px">
-        <button type="button" data-pick="0" aria-label="Show the starter pack" style="width: 84px; height: 84px; padding: 0; border-radius: 6px; overflow: hidden; cursor: pointer; background: none; border: 2px solid #141A4A"><img src="/mitzvah/assets/starter-pack.webp" alt="" style="width: 100%; height: 100%; object-fit: cover; display: block"></button>
-        <button type="button" data-pick="1" aria-label="Show a shelf of books" style="width: 84px; height: 84px; padding: 0; border-radius: 6px; overflow: hidden; cursor: pointer; background: none; border: 2px solid transparent"><img src="/mitzvah/assets/shelf.webp" alt="" style="width: 100%; height: 100%; object-fit: cover; display: block"></button>
-        <button type="button" data-pick="2" aria-label="Show someone reading" style="width: 84px; height: 84px; padding: 0; border-radius: 6px; overflow: hidden; cursor: pointer; background: none; border: 2px solid transparent"><img src="/mitzvah/assets/books.webp" alt="" style="width: 100%; height: 100%; object-fit: cover; display: block"></button>
+  <div style="flex: 1 1 420px; max-width: 560px; display: flex; flex-direction: column; gap: 22px">
+    <div>
+      <p style="margin: 0 0 10px; font: 500 11px 'Chivo Mono', monospace; letter-spacing: 0.06em; text-transform: uppercase; color: #555A78">My Jewish Bookshelf</p>
+      <h2 style="margin: 0; font-size: clamp(30px, 3vw, 42px); line-height: 1.05; font-weight: 800; letter-spacing: -0.02em">Jewish Book Starter Pack</h2>
+      <div style="display: flex; align-items: center; gap: 12px; margin-top: 14px">
+        <span style="font-size: 28px; font-weight: 700">$49</span>
+        <span style="font-size: 12px; font-weight: 600; background: #2DB39B; color: #FFFFFF; padding: 5px 12px; border-radius: 999px">Subsidized</span>
       </div>
     </div>
 
-    <div style="flex: 1 1 420px; max-width: 560px; display: flex; flex-direction: column; gap: 22px">
-      <div>
-        <p style="margin: 0 0 10px; font: 500 11px 'Chivo Mono', monospace; letter-spacing: 0.06em; text-transform: uppercase; color: #555A78">Mitzvah Society · My Jewish Bookshelf</p>
-        <h2 style="margin: 0; font-size: clamp(30px, 3vw, 42px); line-height: 1.05; font-weight: 800; letter-spacing: -0.02em">Jewish Book Starter Pack</h2>
-        <div style="display: flex; align-items: center; gap: 12px; margin-top: 14px">
-          <span style="font-size: 28px; font-weight: 700">$36</span>
-          <span style="font-size: 12px; font-weight: 600; background: #2DB39B; color: #FFFFFF; padding: 5px 12px; border-radius: 999px">Subsidized</span>
-        </div>
+    <div>
+      <p style="margin: 0 0 10px; font: 500 11px 'Chivo Mono', monospace; letter-spacing: 0.06em; text-transform: uppercase">Who is it for?</p>
+      <div style="display: flex; gap: 10px; flex-wrap: wrap">
+        <button type="button" id="opt-self" data-mode="self" aria-pressed="true" style="flex: 1 1 200px; text-align: left; cursor: pointer; border-radius: 8px; padding: 16px 18px; background: #ECE6DB; border: 2px solid #141A4A; color: #141A4A; font-family: inherit">
+          <span style="display: block; font-size: 16px; font-weight: 700">For my home</span>
+          <span style="display: block; margin-top: 4px; font-size: 14px; color: #555A78">One pack · $49</span>
+        </button>
+        <button type="button" id="opt-gift" data-mode="gift" aria-pressed="false" style="flex: 1 1 200px; text-align: left; cursor: pointer; border-radius: 8px; padding: 16px 18px; background: transparent; border: 2px solid #DDD5C6; color: #141A4A; font-family: inherit">
+          <span style="display: block; font-size: 16px; font-weight: 700">For a friend</span>
+          <span style="display: block; margin-top: 4px; font-size: 14px; color: #555A78">Send to up to 3 people · $49 each</span>
+        </button>
       </div>
-      <p style="margin: 0; font-size: 16px; line-height: 1.6; color: #3A3F60">The five books every Jewish home starts with, in clear Hebrew–English editions. Mitzvah Society covers most of the cost, so price is never the reason a home goes without.</p>
+    </div>
 
-      <div>
-        <p style="margin: 0 0 10px; font: 500 11px 'Chivo Mono', monospace; letter-spacing: 0.06em; text-transform: uppercase">What’s inside</p>
-        <ul style="list-style: none; margin: 0; padding: 0; border-top: 1px solid #DDD5C6">
-          <li style="display: flex; align-items: center; gap: 12px; padding: 11px 0; border-bottom: 1px solid #DDD5C6"><span style="width: 12px; height: 12px; border-radius: 3px; background: #1B2259; flex: 0 0 auto"></span><span style="font-weight: 700">Chumash</span><span style="color: #555A78; font-size: 14px">The Five Books of Moses</span></li>
-          <li style="display: flex; align-items: center; gap: 12px; padding: 11px 0; border-bottom: 1px solid #DDD5C6"><span style="width: 12px; height: 12px; border-radius: 3px; background: #2DB39B; flex: 0 0 auto"></span><span style="font-weight: 700">Siddur</span><span style="color: #555A78; font-size: 14px">The daily prayer book</span></li>
-          <li style="display: flex; align-items: center; gap: 12px; padding: 11px 0; border-bottom: 1px solid #DDD5C6"><span style="width: 12px; height: 12px; border-radius: 3px; background: #F2A41F; flex: 0 0 auto"></span><span style="font-weight: 700">Tehillim</span><span style="color: #555A78; font-size: 14px">The Book of Psalms</span></li>
-          <li style="display: flex; align-items: center; gap: 12px; padding: 11px 0; border-bottom: 1px solid #DDD5C6"><span style="width: 12px; height: 12px; border-radius: 3px; background: #5B3A9E; flex: 0 0 auto"></span><span style="font-weight: 700">Tanya</span><span style="color: #555A78; font-size: 14px">The foundation of Chassidic thought</span></li>
-          <li style="display: flex; align-items: center; gap: 12px; padding: 11px 0; border-bottom: 1px solid #DDD5C6"><span style="width: 12px; height: 12px; border-radius: 3px; background: #8B5E34; flex: 0 0 auto"></span><span style="font-weight: 700">Code of Jewish Law</span><span style="color: #555A78; font-size: 14px">Everyday practice, made clear</span></li>
-        </ul>
-      </div>
-
-      <div style="display: flex; flex-wrap: wrap; align-items: flex-end; gap: 12px">
-        <div>
-          <p style="margin: 0 0 8px; font: 500 11px 'Chivo Mono', monospace; letter-spacing: 0.06em; text-transform: uppercase">Quantity</p>
-          <div style="display: inline-flex; align-items: center; border: 1px solid #C9BBA0; border-radius: 8px; height: 48px">
-            <button type="button" id="dec" aria-label="Decrease quantity" style="width: 48px; height: 46px; border: 0; background: none; font-size: 20px; color: #141A4A; cursor: pointer">−</button>
-            <span id="qty" aria-live="polite" style="min-width: 32px; text-align: center; font-weight: 700">1</span>
-            <button type="button" id="inc" aria-label="Increase quantity" style="width: 48px; height: 46px; border: 0; background: none; font-size: 20px; color: #141A4A; cursor: pointer">+</button>
+    <div id="gift-panel" hidden>
+      <div style="display: flex; flex-direction: column; gap: 12px; background: #ECE6DB; border-radius: 8px; padding: 18px">
+        <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px">
+          <p style="margin: 0; font-size: 15px; font-weight: 600">How many friends?</p>
+          <div style="display: inline-flex; align-items: center; border: 1px solid #C9BBA0; border-radius: 8px; height: 44px; background: #F5F1EA">
+            <button type="button" id="dec" aria-label="Fewer friends" style="width: 44px; height: 42px; border: 0; background: none; font-size: 20px; color: #141A4A; cursor: pointer">−</button>
+            <span id="friends" aria-live="polite" style="min-width: 28px; text-align: center; font-weight: 700">1</span>
+            <button type="button" id="inc" aria-label="More friends" style="width: 44px; height: 42px; border: 0; background: none; font-size: 20px; color: #141A4A; cursor: pointer">+</button>
           </div>
         </div>
-        <p style="margin: 0 0 13px; font-size: 14px; color: #555A78">Total <span id="total" style="font-weight: 700; color: #141A4A">$36</span></p>
-      </div>
-
-      <div style="display: flex; flex-direction: column; gap: 8px">
-        <button type="button" id="add-btn" style="height: 54px; border: 0; border-radius: 8px; background: #141A4A; color: #F5F1EA; font-size: 15px; font-weight: 700; cursor: pointer">Add to cart</button>
-        <button type="button" style="height: 54px; border: 1px solid #141A4A; border-radius: 8px; background: transparent; color: #141A4A; font-size: 15px; font-weight: 700; cursor: pointer">Buy it now</button>
-      </div>
-      <p style="margin: 0; font: 400 11px 'Chivo Mono', monospace; letter-spacing: 0.06em; text-transform: uppercase; color: #555A78">Ships in 5–7 business days · Hebrew–English editions</p>
-
-      <div>
-        <details><summary>Why is it subsidized?</summary><p style="margin: 0 0 18px; font-size: 15px; line-height: 1.6; color: #3A3F60">Because a home full of Jewish books shouldn’t depend on a budget. Mitzvah Society covers most of the cost of every pack so anyone can start their bookshelf.</p></details>
-        <details><summary>Can I send it as a gift?</summary><p style="margin: 0 0 18px; font-size: 15px; line-height: 1.6; color: #3A3F60">Yes. Enter their address at checkout and add a note. Newlyweds, new homeowners and college students are a great place to start.</p></details>
-        <details><summary>Shipping &amp; returns</summary><p style="margin: 0 0 18px; font-size: 15px; line-height: 1.6; color: #3A3F60">Orders ship in 5–7 business days. [Shipping regions and return policy.]</p></details>
+        <label style="font-size: 13px; font-weight: 600">Friend 1<input type="text" placeholder="Name and email" style="display: block; margin-top: 6px; background: #F5F1EA"></label>
+        <div data-f="2" hidden><label style="font-size: 13px; font-weight: 600">Friend 2<input type="text" placeholder="Name and email" style="display: block; margin-top: 6px; background: #F5F1EA"></label></div>
+        <div data-f="3" hidden><label style="font-size: 13px; font-weight: 600">Friend 3<input type="text" placeholder="Name and email" style="display: block; margin-top: 6px; background: #F5F1EA"></label></div>
+        <label style="font-size: 13px; font-weight: 600">Gift note (optional)<textarea rows="2" placeholder="A few words from you" style="display: block; margin-top: 6px; background: #F5F1EA"></textarea></label>
+        <p style="margin: 0; font-size: 13px; color: #555A78">We’ll ask for each friend’s address at checkout, or email them to fill it in.</p>
       </div>
     </div>
-  </section>
 
-  <section style="border-top: 1px solid #DDD5C6; margin-top: 96px; padding-top: 28px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px">
-    <p style="margin: 0; font-size: 16px; color: #3A3F60">Read more about the Rebbe’s call to fill every home with Jewish books.</p>
-    <a href="https://www.chabad.org/library/article_cdo/aid/6737274/jewish/The-Rebbes-Call-to-Build-Holy-Home-Libraries.htm" class="pill" style="text-decoration: none; font-size: 13px; font-weight: 600; background: #E6DFD2; color: #141A4A; padding: 10px 18px; border-radius: 999px">On Chabad.org →</a>
-  </section>
+    <div style="display: flex; flex-direction: column; gap: 8px">
+      <button type="button" id="add-btn" style="height: 56px; border: 0; border-radius: 8px; background: #141A4A; color: #F5F1EA; font-size: 15px; font-weight: 700; cursor: pointer; font-family: inherit">Add to cart · $49</button>
+      <p style="margin: 0; font: 400 11px 'Chivo Mono', monospace; letter-spacing: 0.06em; text-transform: uppercase; color: #555A78">Ships in 5–7 business days · Hebrew–English editions</p>
+    </div>
+
+    <div>
+      <details><summary>Why is it subsidized?</summary><p style="margin: 0 0 18px; font-size: 15px; line-height: 1.6; color: #3A3F60">Because a home full of Jewish books shouldn’t depend on a budget. Mitzvah Society covers part of the cost of every pack so anyone can start their bookshelf.</p></details>
+      <details><summary>Can I send more than three?</summary><p style="margin: 0 0 18px; font-size: 15px; line-height: 1.6; color: #3A3F60">For larger orders, for a community or an event, reach out through your local Chabad House.</p></details>
+      <details><summary>Shipping &amp; returns</summary><p style="margin: 0 0 18px; font-size: 15px; line-height: 1.6; color: #3A3F60">Orders ship in 5–7 business days. [Shipping regions and return policy.]</p></details>
+    </div>
+  </div>
+</section>
+
+<section id="why" style="border-top: 1px solid #DDD5C6; margin-top: 96px; padding-top: 28px; display: flex; flex-wrap: wrap; gap: 24px">
+  <p style="flex: 1 1 200px; margin: 6px 0 0; font: 500 11px 'Chivo Mono', monospace; letter-spacing: 0.06em; text-transform: uppercase">Why</p>
+  <div style="flex: 3 1 560px; max-width: 900px">
+    <h2 style="margin: 0; font-size: clamp(28px, 3vw, 42px); line-height: 1.1; font-weight: 600; letter-spacing: -0.015em">The books on your shelf shape the home you live in.</h2>
+    <p style="margin: 22px 0 0; max-width: 680px; font-size: 17px; line-height: 1.65; color: #3A3F60">In 1974, the Rebbe called on every Jew to fill their home with holy books: Bayis Malei Sefarim. Not only to read, but because a home with Jewish books on the shelf becomes a home centered on Torah, and the next page of learning is always within reach.</p>
+  </div>
+</section>
+
+<section aria-label="Why it matters" class="why5" style="margin-top: 56px">
+  <div style="display: flex; flex-direction: column; gap: 14px"><svg aria-hidden="true" width="44" height="44" viewBox="0 0 44 44" fill="none" stroke="#141A4A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 10c6-2 11-1 16 3c5-4 10-5 16-3v24c-6-2-11-1-16 3c-5-4-10-5-16-3z"></path><path d="M22 13v24"></path></svg><h3 style="margin: 0; font-size: 18px; font-weight: 700">It gets you learning</h3><p style="margin: 0; font-size: 14px; line-height: 1.55; color: #3A3F60">Books within reach get opened. A siddur on the shelf invites prayer.</p></div>
+  <div style="display: flex; flex-direction: column; gap: 14px"><svg aria-hidden="true" width="44" height="44" viewBox="0 0 44 44" fill="none" stroke="#141A4A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 20L22 7l16 13"></path><path d="M10 17v20h24V17"></path><path d="M19 37v-9h6v9"></path></svg><h3 style="margin: 0; font-size: 18px; font-weight: 700">A home of holiness</h3><p style="margin: 0; font-size: 14px; line-height: 1.55; color: #3A3F60">A home filled with holy books becomes a miniature Temple.</p></div>
+  <div style="display: flex; flex-direction: column; gap: 14px"><svg aria-hidden="true" width="44" height="44" viewBox="0 0 44 44" fill="none" stroke="#141A4A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 5v8M22 31v8M5 22h8M31 22h8"></path><path d="M22 15l2.5 4.5L29 22l-4.5 2.5L22 29l-2.5-4.5L15 22l4.5-2.5z"></path></svg><h3 style="margin: 0; font-size: 18px; font-weight: 700">It brings blessing</h3><p style="margin: 0; font-size: 14px; line-height: 1.55; color: #3A3F60">Holy books bring blessing and G‑dliness into the home.</p></div>
+  <div style="display: flex; flex-direction: column; gap: 14px"><svg aria-hidden="true" width="44" height="44" viewBox="0 0 44 44" fill="none" stroke="#141A4A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="8" width="7" height="28" rx="3.5"></rect><rect x="31" y="8" width="7" height="28" rx="3.5"></rect><path d="M13 12h18M13 32h18M17 18h10M17 23h10M17 28h7"></path></svg><h3 style="margin: 0; font-size: 18px; font-weight: 700">Your own Torah</h3><p style="margin: 0; font-size: 14px; line-height: 1.55; color: #3A3F60">Owning books you learn from is a way to fulfill the mitzvah of writing a Torah.</p></div>
+  <div style="display: flex; flex-direction: column; gap: 14px"><svg aria-hidden="true" width="44" height="44" viewBox="0 0 44 44" fill="none" stroke="#141A4A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="16" cy="12" r="4.5"></circle><circle cx="30" cy="17" r="3.5"></circle><path d="M8 38v-8a8 8 0 0 1 16 0v8"></path><path d="M25 38v-6a5 5 0 0 1 10 0v6"></path></svg><h3 style="margin: 0; font-size: 18px; font-weight: 700">For the next generation</h3><p style="margin: 0; font-size: 14px; line-height: 1.55; color: #3A3F60">Kids with a siddur and Chumash of their own connect early.</p></div>
+</section>
+
+<section id="inside" style="border-top: 1px solid #DDD5C6; margin-top: 96px; padding-top: 28px">
+  <div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; margin-bottom: 18px">
+    <p style="margin: 0; font: 500 11px 'Chivo Mono', monospace; letter-spacing: 0.06em; text-transform: uppercase">What’s inside</p>
+    <p style="margin: 0; font-size: 14px; color: #555A78">Five books, Hebrew–English, one slipcase.</p>
+  </div>
+  <div style="display: flex; flex-wrap: wrap; gap: 12px">
+    <div style="flex: 1 1 200px; min-height: 200px; border-radius: 8px; background: #1B2259; color: #F5F1EA; padding: 22px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: space-between"><p style="margin: 0; font: 500 11px 'Chivo Mono', monospace; color: #C9CCDA">01</p><div><h3 style="margin: 0 0 6px; font-size: 22px; font-weight: 800">Chumash</h3><p style="margin: 0; font-size: 14px; color: #C9CCDA">The Five Books of Moses</p></div></div>
+    <div style="flex: 1 1 200px; min-height: 200px; border-radius: 8px; background: #2DB39B; color: #141A4A; padding: 22px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: space-between"><p style="margin: 0; font: 500 11px 'Chivo Mono', monospace">02</p><div><h3 style="margin: 0 0 6px; font-size: 22px; font-weight: 800">Siddur</h3><p style="margin: 0; font-size: 14px">The daily prayer book</p></div></div>
+    <div style="flex: 1 1 200px; min-height: 200px; border-radius: 8px; background: #F2A41F; color: #141A4A; padding: 22px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: space-between"><p style="margin: 0; font: 500 11px 'Chivo Mono', monospace">03</p><div><h3 style="margin: 0 0 6px; font-size: 22px; font-weight: 800">Tehillim</h3><p style="margin: 0; font-size: 14px">The Book of Psalms</p></div></div>
+    <div style="flex: 1 1 200px; min-height: 200px; border-radius: 8px; background: #5B3A9E; color: #F5F1EA; padding: 22px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: space-between"><p style="margin: 0; font: 500 11px 'Chivo Mono', monospace; color: #DCD3F0">04</p><div><h3 style="margin: 0 0 6px; font-size: 22px; font-weight: 800">Tanya</h3><p style="margin: 0; font-size: 14px; color: #DCD3F0">The foundation of Chassidic thought</p></div></div>
+    <div style="flex: 1 1 200px; min-height: 200px; border-radius: 8px; background: #8B5E34; color: #F5F1EA; padding: 22px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: space-between"><p style="margin: 0; font: 500 11px 'Chivo Mono', monospace; color: #EADBC8">05</p><div><h3 style="margin: 0 0 6px; font-size: 22px; font-weight: 800">Code of Jewish Law</h3><p style="margin: 0; font-size: 14px; color: #EADBC8">Everyday practice, made clear</p></div></div>
+  </div>
+</section>
+
+<section id="shluchim" style="margin-top: 96px; border-radius: 8px; background: #1B2259; color: #F5F1EA; padding: 56px 40px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px">
+  <div style="max-width: 640px">
+    <p style="margin: 0 0 10px; font: 500 11px 'Chivo Mono', monospace; letter-spacing: 0.06em; text-transform: uppercase; color: #C9CCDA">For Shluchim</p>
+    <h2 style="margin: 0; font-size: clamp(28px, 3vw, 44px); line-height: 1.05; font-weight: 800; letter-spacing: -0.02em">Bring My Jewish Bookshelf to your community.</h2>
+    <p style="margin: 16px 0 0; font-size: 16px; line-height: 1.6; color: #C9CCDA">Get your own link, ready-made messages and flyers, and see who in your community ordered so you can follow up in person.</p>
+  </div>
+  <a href="#shluchim" style="text-decoration: none; font-size: 15px; font-weight: 600; background: #F5F1EA; color: #141A4A; padding: 15px 28px; border-radius: 999px">Join the pilot</a>
+</section>
+
 </main>
-
 
 <footer style="background: #141A4A; color: #F5F1EA; padding: 44px 24px 28px; border-radius: 8px 8px 0 0">
   <div style="display: flex; flex-wrap: wrap; gap: 32px; justify-content: space-between; align-items: center">
     <div style="display: flex; align-items: center; gap: 22px">
-      <img src="/mitzvah/assets/logo-cream.webp" alt="Chabad Mitzvah Society" style="height: 84px; width: auto; display: block">
+      <a href="/mitzvah/" aria-label="Chabad Mitzvah Society home"><img src="/mitzvah/assets/logo-cream.webp" alt="Chabad Mitzvah Society" style="height: 84px; width: auto; display: block"></a>
       <span aria-hidden="true" style="width: 1px; height: 56px; background: #F4EEE0; opacity: 0.35"></span>
       <img src="/mitzvah/assets/merkos302-beige.webp" alt="Merkos 302" style="height: 76px; width: auto; display: block">
     </div>
-    <div style="display: flex; flex-wrap: wrap; gap: 40px">
-      <div style="display: flex; flex-direction: column; gap: 6px"><span style="font: 500 11px 'Chivo Mono', monospace; letter-spacing: 0.06em; text-transform: uppercase; color: #C9CCDA">Social</span><a href="#" style="color: #F5F1EA; font-size: 13px">Instagram</a><span style="font-size: 13px">#AmbassadorsOfLight</span></div>
-      <div style="display: flex; flex-direction: column; gap: 6px"><span style="font: 500 11px 'Chivo Mono', monospace; letter-spacing: 0.06em; text-transform: uppercase; color: #C9CCDA">Contact</span><a href="/mitzvah/contact/" style="color: #F5F1EA; font-size: 13px">Contact us</a><a href="https://mitzvah.org" style="color: #F5F1EA; font-size: 13px">Mitzvah.org</a></div>
-      <div style="display: flex; flex-direction: column; gap: 6px"><span style="font: 500 11px 'Chivo Mono', monospace; letter-spacing: 0.06em; text-transform: uppercase; color: #C9CCDA">Legal</span><a href="#" style="color: #F5F1EA; font-size: 13px">Privacy Policy</a><a href="#" style="color: #F5F1EA; font-size: 13px">Terms &amp; Conditions</a></div>
-    </div>
+    <p style="margin: 0; max-width: 420px; font-size: 14px; line-height: 1.6; color: #C9CCDA">My Jewish Bookshelf is an initiative of Chabad Mitzvah Society, making mitzvahs simple to start.</p>
   </div>
   <p style="margin: 40px 0 0; font: 400 11px 'Chivo Mono', monospace; letter-spacing: 0.06em; text-transform: uppercase; color: #C9CCDA">© 2026 Chabad Mitzvah Society · Chabad HQ – Merkos 302</p>
 </footer>
@@ -177,15 +193,26 @@ summary:focus-visible,button:focus-visible{outline:2px solid #17907C;outline-off
 </script>
 <script>
 (function(){
-  var price=36, q=1, qty=document.getElementById('qty'), total=document.getElementById('total'), add=document.getElementById('add-btn');
-  function upd(){ qty.textContent=q; total.textContent='$'+(price*q); add.textContent='Add to cart'; }
-  document.getElementById('dec').onclick=function(){ q=Math.max(1,q-1); upd(); };
-  document.getElementById('inc').onclick=function(){ q=Math.min(20,q+1); upd(); };
-  add.onclick=function(){ add.textContent='Added to cart \u2713'; };
+  var price=49, mode='self', n=1, sel='#141A4A';
+  var bSelf=document.getElementById('opt-self'), bGift=document.getElementById('opt-gift'), panel=document.getElementById('gift-panel'),
+      cnt=document.getElementById('friends'), add=document.getElementById('add-btn');
+  function upd(added){
+    var g=mode==='gift';
+    bSelf.style.background=g?'transparent':'#ECE6DB'; bSelf.style.borderColor=g?'#DDD5C6':sel; bSelf.setAttribute('aria-pressed',!g);
+    bGift.style.background=g?'#ECE6DB':'transparent'; bGift.style.borderColor=g?sel:'#DDD5C6'; bGift.setAttribute('aria-pressed',g);
+    panel.hidden=!g; cnt.textContent=n;
+    document.querySelectorAll('[data-f]').forEach(function(e){ e.hidden = +e.getAttribute('data-f')>n; });
+    add.textContent = added ? 'Added to cart \u2713' : (g ? 'Send '+n+(n===1?' pack':' packs')+' \u00b7 $'+(price*n) : 'Add to cart \u00b7 $'+price);
+  }
+  document.querySelectorAll('[data-mode]').forEach(function(e){ e.addEventListener('click',function(){ mode=e.getAttribute('data-mode'); upd(); }); });
+  document.getElementById('dec').onclick=function(){ n=Math.max(1,n-1); upd(); };
+  document.getElementById('inc').onclick=function(){ n=Math.min(3,n+1); upd(); };
+  add.onclick=function(){ upd(true); };
   var views=document.querySelectorAll('[data-g]'), thumbs=document.querySelectorAll('[data-pick]');
   thumbs.forEach(function(t){ t.onclick=function(){ var g=t.getAttribute('data-pick');
     views.forEach(function(v){ v.style.opacity = v.getAttribute('data-g')===g ? 1 : 0; });
-    thumbs.forEach(function(u){ u.style.borderColor = (u===t) ? '#141A4A' : 'transparent'; }); }; });
+    thumbs.forEach(function(u){ u.style.borderColor = (u===t) ? sel : 'transparent'; }); }; });
+  upd();
 })();
 </script>
 </body>
