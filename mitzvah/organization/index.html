@@ -25,6 +25,23 @@ details{border-top:1px solid #DDD5C6}details:last-of-type{border-bottom:1px soli
 summary{cursor:pointer;padding:16px 0;font-size:16px;font-weight:600}
 summary:focus-visible,button:focus-visible{outline:2px solid #17907C;outline-offset:3px}
 @media(max-width:760px){.hide-sm{display:none !important}}
+
+.show-md{display:none}
+@media(max-width:1180px){.show-md{display:block}.nav-desk{display:none !important}}
+.mnav{border:0 !important;padding:0 !important;margin:0 !important;position:relative}
+.mnav>summary{list-style:none;cursor:pointer;width:44px;height:44px;border-radius:0;background:none;display:flex;align-items:center;justify-content:center;position:relative;z-index:60;padding:0 !important;margin:0 !important;font-size:0 !important;border:0 !important}
+.mnav>summary::-webkit-details-marker{display:none}
+.mnav>summary::after,.mnav>summary::before{content:none !important;display:none !important}
+.mnav .ic-x{display:none}
+.mnav[open] .ic-x{display:block}
+.mnav[open] .ic-m{display:none}
+.mnav-panel{position:fixed;inset:0;background:#F5F1EA;z-index:50;display:flex;flex-direction:column;padding:104px 28px 32px;overflow-y:auto}
+.mnav-panel .ml{font-size:clamp(30px,8vw,44px);font-weight:800;letter-spacing:-0.02em;line-height:1.1;color:#141A4A;text-decoration:none;padding:8px 0;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.mnav-panel .mchev{flex:none}
+.mnav-panel .mcta{margin-top:28px;align-self:flex-start;background:#141A4A;color:#F5F1EA;border-radius:999px;padding:14px 24px;font-size:15px;font-weight:600;text-decoration:none}
+.mnav-panel .mcopy{margin:auto 0 0;padding-top:32px;align-self:center;font-family:'Gotham MS',Montserrat,sans-serif;font-weight:400;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#555A78}
+.menu-open{overflow:hidden}
+.menu-open .site-header{-webkit-backdrop-filter:none !important;backdrop-filter:none !important}
 .grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 @media(max-width:900px){.grid3{grid-template-columns:1fr}}
 .stories{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
@@ -46,23 +63,6 @@ summary:focus-visible,button:focus-visible{outline:2px solid #17907C;outline-off
 .org th{text-align:left;font:500 11px "Chivo Mono",monospace;letter-spacing:.06em;text-transform:uppercase;padding:10px 12px;border-bottom:1px solid #141A4A}
 .org td{padding:12px;border-bottom:1px solid #DDD5C6;vertical-align:top;color:#23284F}
 .org .dia{margin:24px 0 28px;background:#ECE6DB;border-radius:8px;padding:16px}
-
-.show-md{display:none}
-@media(max-width:1180px){.show-md{display:block}.nav-desk{display:none !important}}
-.mnav{border:0 !important;padding:0 !important;margin:0 !important;position:relative}
-.mnav>summary{list-style:none;cursor:pointer;width:44px;height:44px;border-radius:0;background:none;display:flex;align-items:center;justify-content:center;position:relative;z-index:60;padding:0 !important;margin:0 !important;font-size:0 !important;border:0 !important}
-.mnav>summary::-webkit-details-marker{display:none}
-.mnav>summary::after,.mnav>summary::before{content:none !important;display:none !important}
-.mnav .ic-x{display:none}
-.mnav[open] .ic-x{display:block}
-.mnav[open] .ic-m{display:none}
-.mnav-panel{position:fixed;inset:0;background:#F5F1EA;z-index:50;display:flex;flex-direction:column;padding:104px 28px 32px;overflow-y:auto}
-.mnav-panel .ml{font-size:clamp(30px,8vw,44px);font-weight:800;letter-spacing:-0.02em;line-height:1.1;color:#141A4A;text-decoration:none;padding:8px 0;display:flex;align-items:center;justify-content:space-between;gap:16px}
-.mnav-panel .mchev{flex:none}
-.mnav-panel .mcta{margin-top:28px;align-self:flex-start;background:#141A4A;color:#F5F1EA;border-radius:999px;padding:14px 24px;font-size:15px;font-weight:600;text-decoration:none}
-.mnav-panel .mcopy{margin:auto 0 0;padding-top:32px;align-self:center;font-family:'Gotham MS',Montserrat,sans-serif;font-weight:400;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#555A78}
-.menu-open{overflow:hidden}
-.menu-open .site-header{-webkit-backdrop-filter:none !important;backdrop-filter:none !important}
 </style>
 </head>
 <body>
@@ -101,7 +101,7 @@ summary:focus-visible,button:focus-visible{outline:2px solid #17907C;outline-off
 <li><strong>Vision:</strong> every Jew, wherever they are, has a mitzvah within reach and a friend to share it with.</li>
 <li><strong>Feel:</strong> a professional movement, not a mivtzoim handout.</li>
 </ul>
-<h4>The standard: JLI-level premium</h4>
+<h4>The standard</h4>
 <ul>
 <li><strong>JLI:</strong> one professionally produced product, the same quality in every city, delivered locally by Shluchim. The closest model for us.</li>
 <li><strong>Headspace:</strong> an ancient practice made simple, modern and beginner-friendly.</li>
@@ -116,7 +116,6 @@ summary:focus-visible,button:focus-visible{outline:2px solid #17907C;outline-off
 <li>No bulk orders to Chabad Houses; only a small, capped Partner Reserve. No reselling, no rebranding.</li>
 <li>Every customer, from any channel, is connected to their local Shliach.</li>
 <li>The price is never discounted. Free only when a sponsor pays.</li>
-<li>Openly an initiative of Merkos 302. Not hidden, not front and center.</li>
 </ol>
 <h2>How people get a kit</h2>
 <div class="tw"><table>
@@ -281,7 +280,7 @@ summary:focus-visible,button:focus-visible{outline:2px solid #17907C;outline-off
 </ul>
 <h2>Governance and team</h2>
 <ul>
-<li><strong>Status:</strong> standalone organization, an initiative of Merkos 302; not a program under another Chabad org</li>
+<li><strong>Status:</strong> standalone organization, an initiative of Merkos 302</li>
 <li><strong>Founders board:</strong> funding and prestige; not decision-making</li>
 <li><strong>Partners:</strong> Partner Shluchim; CYP can partner on campaigns (its ambassadors campaign is a pilot)</li>
 </ul>
@@ -360,6 +359,8 @@ No. The person who receives the kit pays for it. If you would like to sponsor ki
 No. Every person in your area, from any channel, is connected to you. You own the relationship. Mitzvah Society only makes the first step easy.</p>
 <p><strong>Why can't I just order a box of 100?</strong><br />
 To keep it premium and personal. Use premium gift cards to hand out as many as you want; each kit ships to the person from us. For kits in hand, there is a Partner Reserve of up to 10 per campaign.</p>
+<p><strong>Why not just let me buy lots of kits for my Chabad House to give out?</strong><br />
+Nice products for mivtzoim already exist. Mitzvah Society is an ecosystem: it takes people from beginner to active participant, and the most passionate become Ambassadors. We manage the product itself, and through the product, people are led to your Chabad House.</p>
 <p><strong>What does it cost me, and how much work is it?</strong><br />
 There is no partner fee. Every Partner Shliach begins with a personal onboarding call with our team, so you are set up from day one. Kits and gift cards are at full price, or sponsored by your donors. Every campaign asset is made for you. Your part: share, hand out, follow up.</p>
   </article>
