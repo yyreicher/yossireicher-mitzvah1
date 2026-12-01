@@ -26,20 +26,21 @@ summary{cursor:pointer;padding:16px 0;font-size:16px;font-weight:600}
 summary:focus-visible,button:focus-visible{outline:2px solid #17907C;outline-offset:3px}
 @media(max-width:760px){.hide-sm{display:none !important}}
 
-.show-sm{display:none}
-.mnav summary{list-style:none;cursor:pointer;width:44px;height:44px;border-radius:999px;background:#E6DFD2;display:flex;align-items:center;justify-content:center}
-.mnav summary::-webkit-details-marker{display:none}
+.show-md{display:none}
+@media(max-width:760px){.show-md{display:block}.nav-desk{display:none !important}}
+.mnav{border:0 !important;padding:0 !important;margin:0 !important;position:relative}
+.mnav>summary{list-style:none;cursor:pointer;width:44px;height:44px;border-radius:999px;background:#E6DFD2;display:flex;align-items:center;justify-content:center;position:relative;z-index:60;padding:0 !important;margin:0 !important;font-size:0 !important;border:0 !important}
+.mnav>summary::-webkit-details-marker{display:none}
+.mnav>summary::after,.mnav>summary::before{content:none !important;display:none !important}
 .mnav .ic-x{display:none}
 .mnav[open] .ic-x{display:block}
 .mnav[open] .ic-m{display:none}
-.mnav-panel{position:fixed;top:76px;left:12px;right:12px;background:#F5F1EA;border-radius:12px;box-shadow:0 12px 40px rgba(20,26,74,0.18);padding:8px;display:flex;flex-direction:column;z-index:40}
-.mnav-panel a{text-decoration:none;color:#141A4A;font-size:17px;font-weight:600;padding:14px 16px;border-bottom:1px solid #E6DFD2}
-.mnav-panel a:last-child{border-bottom:0;margin-top:8px;background:#141A4A;color:#F5F1EA;border-radius:999px;text-align:center}
-@media(max-width:760px){.show-sm{display:block}}
-
-.mnav{border:0 !important;padding:0 !important;margin:0 !important}
-.mnav>summary{padding:0 !important;margin:0 !important;font-size:0 !important;border:0 !important}
-.mnav>summary::after,.mnav>summary::before{content:none !important;display:none !important}
+.mnav-panel{position:fixed;inset:0;background:#F5F1EA;z-index:50;display:flex;flex-direction:column;padding:104px 28px 32px;overflow-y:auto}
+.mnav-panel .ml{font-size:clamp(30px,8vw,44px);font-weight:800;letter-spacing:-0.02em;line-height:1.1;color:#141A4A;text-decoration:none;padding:8px 0}
+.mnav-panel .mcta{margin-top:28px;align-self:flex-start;background:#141A4A;color:#F5F1EA;border-radius:999px;padding:14px 24px;font-size:15px;font-weight:600;text-decoration:none}
+.mnav-panel .mback{margin-top:auto;padding-top:32px;align-self:center;font-family:'Gotham MS',Montserrat,sans-serif;font-weight:400;font-size:14px;letter-spacing:.04em;color:#555A78;background:none;border:0;cursor:pointer}
+.menu-open{overflow:hidden}
+.menu-open .site-header{-webkit-backdrop-filter:none !important;backdrop-filter:none !important}
 </style>
 </head>
 <body>
@@ -57,7 +58,7 @@ summary:focus-visible,button:focus-visible{outline:2px solid #17907C;outline-off
   </nav>
   <div style="display: flex; justify-content: flex-end; flex: 1 1 0">
     <a href="#buy" class="hide-sm" style="text-decoration: none; font-size: 13px; font-weight: 600; background: #141A4A; color: #F5F1EA; padding: 10px 18px; border-radius: 999px">Get the pack</a>
-    <details class="mnav show-sm"><summary aria-label="Menu"><svg class="ic-m" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="#141A4A" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14"/></svg><svg class="ic-x" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="#141A4A" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15"/></svg></summary><nav class="mnav-panel" aria-label="Mobile menu"><a href="#inside">What’s inside</a><a href="#why">Why</a><a href="#shluchim">For Shluchim</a><a href="#buy">Get the pack</a></nav></details>
+    <details class="mnav show-md"><summary aria-label="Menu"><svg class="ic-m" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="#141A4A" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14"/></svg><svg class="ic-x" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="#141A4A" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15"/></svg></summary><nav class="mnav-panel" aria-label="Mobile menu"><a class="ml" href="#inside">What’s inside</a><a class="ml" href="#why">Why</a><a class="ml" href="#shluchim">For Shluchim</a><a class="mcta" href="#buy">Get the pack</a><a class="ml" href="/mitzvah/" style="font-size:18px;font-weight:600;margin-top:24px">Mitzvah Society home</a><button type="button" class="mback">← Go back</button></nav></details>
   </div>
 </header>
 
@@ -205,8 +206,10 @@ summary:focus-visible,button:focus-visible{outline:2px solid #17907C;outline-off
 })();
 </script><script>
 (function(){var d=document.querySelector('.mnav');if(!d)return;
-d.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){d.open=false;});});
-document.addEventListener('click',function(e){if(d.open&&!d.contains(e.target))d.open=false;});})();
+function sync(){document.body.classList.toggle('menu-open',d.open);}
+d.addEventListener('toggle',sync);
+d.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){d.open=false;sync();});});
+var b=d.querySelector('.mback');if(b)b.addEventListener('click',function(){d.open=false;sync();});})();
 </script>
 <script>
 (function(){

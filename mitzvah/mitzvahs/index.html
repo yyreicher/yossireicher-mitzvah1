@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Mitzvahs — Chabad Mitzvah Society</title>
+<link rel="icon" href="/mitzvah/assets/flames.webp">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chivo+Mono:wght@400;500&amp;family=Montserrat:wght@400;500;600;700;800&amp;display=swap">
+<style>
+html{scroll-padding-top:88px}
+.site-header{position:sticky !important;top:0;z-index:30 !important;transition:background-color .25s ease,box-shadow .25s ease}.site-header.scrolled{background:rgba(245,241,234,0.72);-webkit-backdrop-filter:saturate(180%) blur(18px);backdrop-filter:saturate(180%) blur(18px);box-shadow:0 1px 0 rgba(20,26,74,0.08)}
+@font-face{font-family:'Gotham MS';src:url(/mitzvah/assets/gotham-book.woff2) format('woff2');font-weight:300 450;font-style:normal;font-display:swap}
+@font-face{font-family:'Gotham MS';src:url(/mitzvah/assets/gotham-medium.woff2) format('woff2');font-weight:451 600;font-style:normal;font-display:swap}
+@font-face{font-family:'Gotham MS';src:url(/mitzvah/assets/gotham-bold.woff2) format('woff2');font-weight:601 750;font-style:normal;font-display:swap}
+@font-face{font-family:'Gotham MS';src:url(/mitzvah/assets/gotham-black.woff2) format('woff2');font-weight:751 900;font-style:normal;font-display:swap}
+body{margin:0;background:#141A4A}
+a{color:#141A4A}a:hover{color:#17907C}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.pill:hover{background:#141A4A !important;color:#F5F1EA !important}
+input,select,textarea{font:400 14px 'Gotham MS', Montserrat, sans-serif;color:#141A4A;background:#ECE6DB;border:0;border-radius:8px;padding:14px 16px;width:100%;box-sizing:border-box}
+.why5{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:32px}
+@media(max-width:900px){.why5{grid-template-columns:repeat(2,minmax(0,1fr))}}
+details{border-top:1px solid #DDD5C6}details:last-of-type{border-bottom:1px solid #DDD5C6}
+summary{cursor:pointer;padding:16px 0;font-size:16px;font-weight:600}
+summary:focus-visible,button:focus-visible{outline:2px solid #17907C;outline-offset:3px}
+@media(max-width:760px){.hide-sm{display:none !important}}
+
+.show-md{display:none}
+@media(max-width:1180px){.show-md{display:block}.nav-desk{display:none !important}}
+.mnav{border:0 !important;padding:0 !important;margin:0 !important;position:relative}
+.mnav>summary{list-style:none;cursor:pointer;width:44px;height:44px;border-radius:999px;background:#E6DFD2;display:flex;align-items:center;justify-content:center;position:relative;z-index:60;padding:0 !important;margin:0 !important;font-size:0 !important;border:0 !important}
+.mnav>summary::-webkit-details-marker{display:none}
+.mnav>summary::after,.mnav>summary::before{content:none !important;display:none !important}
+.mnav .ic-x{display:none}
+.mnav[open] .ic-x{display:block}
+.mnav[open] .ic-m{display:none}
+.mnav-panel{position:fixed;inset:0;background:#F5F1EA;z-index:50;display:flex;flex-direction:column;padding:104px 28px 32px;overflow-y:auto}
+.mnav-panel .ml{font-size:clamp(30px,8vw,44px);font-weight:800;letter-spacing:-0.02em;line-height:1.1;color:#141A4A;text-decoration:none;padding:8px 0}
+.mnav-panel .mcta{margin-top:28px;align-self:flex-start;background:#141A4A;color:#F5F1EA;border-radius:999px;padding:14px 24px;font-size:15px;font-weight:600;text-decoration:none}
+.mnav-panel .mback{margin-top:auto;padding-top:32px;align-self:center;font-family:'Gotham MS',Montserrat,sans-serif;font-weight:400;font-size:14px;letter-spacing:.04em;color:#555A78;background:none;border:0;cursor:pointer}
+.menu-open{overflow:hidden}
+.menu-open .site-header{-webkit-backdrop-filter:none !important;backdrop-filter:none !important}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+@media(max-width:900px){.grid3{grid-template-columns:1fr}}
+.stories{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+@media(max-width:760px){.stories{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.steps{list-style:none;margin:0;padding:0;counter-reset:st}
+.steps li{counter-increment:st;display:grid;grid-template-columns:44px 1fr;gap:4px 14px;padding:20px 0;border-top:1px solid rgba(20,26,74,0.14)}
+.steps li::before{content:counter(st,decimal-leading-zero);grid-row:span 2;font:500 12px "Chivo Mono",monospace;padding-top:5px}
+.steps.light li{border-top-color:rgba(245,241,234,0.2)}
+.steps li:first-child{border-top:0;padding-top:0}
+.steps li:last-child{padding-bottom:0}
+.tile{position:relative;overflow:hidden;border-radius:8px;display:flex;align-items:center;justify-content:center}.tile .ov{transition:opacity .35s ease}.tile:not(.soon):hover .ov{opacity:.5 !important}.tile .shot{transition:transform .7s ease}.tile:not(.soon):hover .shot{transform:scale(1.05)}
+@media(max-width:760px){.bento{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:160px;grid-template-areas:"a a" "a a" "b c" "d c" "f f" "e g" "i g" "h h" "h h" "j j"}}
+.why5{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+@media(max-width:900px){.why5{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.why5{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div style="font-family: 'Gotham MS', Montserrat, sans-serif; color: #141A4A; background: #F5F1EA">
+
+<header class="site-header" style="padding: 14px 24px; display: flex; align-items: center; justify-content: space-between; gap: 12px">
+  <nav aria-label="Main" class="nav-desk" style="display: flex; gap: 6px; flex: 1 1 0">
+    <a href="/mitzvah/how-it-works/" class="pill" style="text-decoration: none; font-size: 13px; font-weight: 500; background: #E6DFD2; color: #141A4A; padding: 8px 16px; border-radius: 999px">How it works</a>
+    <a href="/mitzvah/mitzvahs/" class="pill" style="text-decoration: none; font-size: 13px; font-weight: 500; background: #E6DFD2; color: #141A4A; padding: 8px 16px; border-radius: 999px">Mitzvahs</a>
+    <a href="/mitzvah/ambassadors/" class="pill" style="text-decoration: none; font-size: 13px; font-weight: 500; background: #E6DFD2; color: #141A4A; padding: 8px 16px; border-radius: 999px">Ambassadors</a>
+    <a href="/mitzvah/shluchim/" class="pill" style="text-decoration: none; font-size: 13px; font-weight: 500; background: #E6DFD2; color: #141A4A; padding: 8px 16px; border-radius: 999px">Shluchim</a>
+    <a href="/mitzvah/organization/" class="pill" style="text-decoration: none; font-size: 13px; font-weight: 500; background: #E6DFD2; color: #141A4A; padding: 8px 16px; border-radius: 999px">Organization</a>
+    <a href="/mitzvah/blog/" class="pill" style="text-decoration: none; font-size: 13px; font-weight: 500; background: #E6DFD2; color: #141A4A; padding: 8px 16px; border-radius: 999px">Blog</a>
+  </nav>
+  <a href="/mitzvah/" aria-label="Chabad Mitzvah Society home" style="display: block; flex: 0 0 auto"><img src="/mitzvah/assets/logo-navy.webp" alt="Chabad Mitzvah Society" style="height: 52px; width: auto; display: block"></a>
+  <div style="display: flex; gap: 14px; align-items: center; justify-content: flex-end; flex: 1 1 0">
+    <a href="/mitzvah/mitzvahs/" class="hide-sm" style="text-decoration: none; font-size: 13px; font-weight: 600; background: #141A4A; color: #F5F1EA; padding: 10px 18px; border-radius: 999px">Pick a mitzvah</a>
+    <details class="mnav show-md"><summary aria-label="Menu"><svg class="ic-m" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="#141A4A" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14"/></svg><svg class="ic-x" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="#141A4A" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15"/></svg></summary><nav class="mnav-panel" aria-label="Mobile menu"><a class="ml" href="/mitzvah/how-it-works/">How it works</a><a class="ml" href="/mitzvah/mitzvahs/">Mitzvahs</a><a class="ml" href="/mitzvah/ambassadors/">Ambassadors</a><a class="ml" href="/mitzvah/shluchim/">Shluchim</a><a class="ml" href="/mitzvah/organization/">Organization</a><a class="ml" href="/mitzvah/blog/">Blog</a><a class="mcta" href="/mitzvah/mitzvahs/">Pick a mitzvah</a><button type="button" class="mback">← Go back</button></nav></details>
+  </div>
+</header>
+
+<main style="padding: 40px 24px 120px">
+  <section style="display: flex; flex-wrap: wrap; gap: 24px">
+    <div style="flex: 3 1 560px; max-width: 980px">
+      <p style="margin: 0 0 14px; font: 500 11px 'Chivo Mono', monospace; letter-spacing: 0.06em; text-transform: uppercase; color: #17907C">Mitzvahs</p>
+      <h1 style="margin: 0; font-size: clamp(44px, 6vw, 96px); line-height: 0.94; font-weight: 800; letter-spacing: -0.035em">Every mitzvah is a connection.</h1>
+      <p style="margin: 28px 0 0; max-width: 680px; font-size: 18px; line-height: 1.65; color: #3A3F60">The word mitzvah shares its root with tzavta, connection. Each one, however small, is a moment where you and G&#8209;d meet, in the middle of ordinary life.</p>
+    </div>
+  </section>
+
+  <section style="margin-top: 56px">
+    <div class="why5">
+      <div style="display: flex; flex-direction: column; gap: 10px; padding: 22px; border-radius: 8px; background: #ECE6DB">
+        <svg aria-hidden="true" width="40" height="40" viewBox="0 0 44 44" fill="none" stroke="#141A4A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 26l8-8"></path><path d="M20 14l3-3a7 7 0 0 1 10 10l-3 3"></path><path d="M24 30l-3 3a7 7 0 0 1-10-10l3-3"></path></svg>
+        <h3 style="margin: 0; font-size: 18px; font-weight: 700">A real connection</h3>
+        <p style="margin: 0; font-size: 14px; line-height: 1.55; color: #3A3F60">Every mitzvah is a bond between you and G&#8209;d, not just a good deed.</p>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 10px; padding: 22px; border-radius: 8px; background: #ECE6DB">
+        <svg aria-hidden="true" width="40" height="40" viewBox="0 0 44 44" fill="none" stroke="#141A4A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 22V10a2.5 2.5 0 0 1 5 0v10"></path><path d="M19 18V7a2.5 2.5 0 0 1 5 0v11"></path><path d="M24 18V9a2.5 2.5 0 0 1 5 0v13"></path><path d="M29 20a2.5 2.5 0 0 1 5 0v5c0 7-5 12-11 12s-9-3-11-7l-4-7a2.5 2.5 0 0 1 4-3l3 4"></path></svg>
+        <h3 style="margin: 0; font-size: 18px; font-weight: 700">Through action</h3>
+        <p style="margin: 0; font-size: 14px; line-height: 1.55; color: #3A3F60">Not only a feeling or an idea. A real act, in the real world.</p>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 10px; padding: 22px; border-radius: 8px; background: #ECE6DB">
+        <svg aria-hidden="true" width="40" height="40" viewBox="0 0 44 44" fill="none" stroke="#141A4A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 20L22 7l16 13"></path><path d="M10 17v20h24V17"></path><path d="M19 37v-9h6v9"></path></svg>
+        <h3 style="margin: 0; font-size: 18px; font-weight: 700">In everyday life</h3>
+        <p style="margin: 0; font-size: 14px; line-height: 1.55; color: #3A3F60">Candles, a doorpost, a coin: the ordinary, made holy.</p>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 10px; padding: 22px; border-radius: 8px; background: #ECE6DB">
+        <svg aria-hidden="true" width="40" height="40" viewBox="0 0 44 44" fill="none" stroke="#141A4A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 4v10M22 30v10M4 22h10M30 22h10"></path><path d="M22 15l2.5 4.5L29 22l-4.5 2.5L22 29l-2.5-4.5L15 22l4.5-2.5z"></path></svg>
+        <h3 style="margin: 0; font-size: 18px; font-weight: 700">One leads to another</h3>
+        <p style="margin: 0; font-size: 14px; line-height: 1.55; color: #3A3F60">Every mitzvah makes the next one easier and more natural.</p>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 10px; padding: 22px; border-radius: 8px; background: #ECE6DB">
+        <svg aria-hidden="true" width="40" height="40" viewBox="0 0 44 44" fill="none" stroke="#141A4A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="22" cy="22" r="15"></circle><path d="M27 17l-3 8-8 3 3-8z"></path></svg>
+        <h3 style="margin: 0; font-size: 18px; font-weight: 700">Start anywhere</h3>
+        <p style="margin: 0; font-size: 14px; line-height: 1.55; color: #3A3F60">No background needed. Pick one and begin today.</p>
+      </div>
+    </div>
+  </section>
+
+<section id="grid" style="border-top: 1px solid #DDD5C6; margin-top: 96px; padding-top: 28px">
+  <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 12px; margin-bottom: 18px">
+    <p style="margin: 0; font: 500 11px 'Chivo Mono', monospace; letter-spacing: 0.06em; text-transform: uppercase">Mitzvahs</p>
+    <p style="margin: 0; font-size: 14px; color: #555A78">Pick one. Start today.</p>
+  </div>
+  <div class="bento">
+    <div class="tile soon" style="cursor: default; grid-area: j"><img class="shot" src="/mitzvah/assets/ahavat.webp" alt="Woman hugging a child" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 35%"><div class="ov" style="position: absolute; inset: 0; background: #E4572E; opacity: 0.82"></div><div style="position: relative; text-align: center; padding: 16px"><h3 style="margin: 0; font-size: clamp(24px, 3vw, 46px); line-height: 0.95; font-weight: 800; text-transform: uppercase; letter-spacing: -0.01em; color: #FFFFFF">Love Your Fellow</h3><p style="margin: 10px 0 0; font: 500 11px 'Chivo Mono', monospace; letter-spacing: 0.08em; text-transform: uppercase; color: #FFFFFF">Ahavat Yisrael</p><span style="display: inline-block; margin-top: 12px; font: 500 10px 'Chivo Mono', monospace; letter-spacing: 0.08em; text-transform: uppercase; color: #FFFFFF; border: 1px solid #FFFFFF; padding: 5px 10px; border-radius: 999px">Coming soon</span></div></div>
+    <div class="tile soon" style="cursor: default; grid-area: h"><img class="shot" src="/mitzvah/assets/education.webp" alt="Boy in a kippah at his desk" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%"><div class="ov" style="position: absolute; inset: 0; background: #2F7FD8; opacity: 0.82"></div><div style="position: relative; text-align: center; padding: 16px"><h3 style="margin: 0; font-size: clamp(28px, 3.8vw, 58px); line-height: 0.95; font-weight: 800; text-transform: uppercase; letter-spacing: -0.01em; color: #FFFFFF">Jewish Education</h3><p style="margin: 12px 0 0; font: 500 11px 'Chivo Mono', monospace; letter-spacing: 0.08em; text-transform: uppercase; color: #FFFFFF">Chinuch</p><span style="display: inline-block; margin-top: 12px; font: 500 10px 'Chivo Mono', monospace; letter-spacing: 0.08em; text-transform: uppercase; color: #FFFFFF; border: 1px solid #FFFFFF; padding: 5px 10px; border-radius: 999px">Coming soon</span></div></div>
+    <a href="/mitzvah/torah/" class="tile" style="text-decoration: none; grid-area: f"><img class="shot" src="/mitzvah/assets/torah.webp" alt="Two men learning Torah together" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 45%"><div class="ov" style="position: absolute; inset: 0; background: #1B2259; opacity: 0.82"></div><div style="position: relative; text-align: center; padding: 16px"><h3 style="margin: 0; font-size: clamp(24px, 3vw, 46px); line-height: 0.95; font-weight: 800; text-transform: uppercase; letter-spacing: -0.01em; color: #FFFFFF">Torah Study</h3><p style="margin: 10px 0 0; font: 500 11px 'Chivo Mono', monospace; letter-spacing: 0.08em; text-transform: uppercase; color: #FFFFFF">Limud Torah</p></div></a>
+    <a href="/mitzvah/tefillin/" class="tile" style="text-decoration: none; grid-area: b"><img class="shot" src="/mitzvah/assets/tefillin.webp" alt="Young man putting on tefillin" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%"><div class="ov" style="position: absolute; inset: 0; background: #5B3A9E; opacity: 0.82"></div><div style="position: relative; text-align: center; padding: 12px"><h3 style="margin: 0; font-size: clamp(18px, 2vw, 30px); line-height: 0.95; font-weight: 800; text-transform: uppercase; color: #FFFFFF">Tefillin</h3><p style="margin: 8px 0 0; font: 500 10px 'Chivo Mono', monospace; letter-spacing: 0.08em; text-transform: uppercase; color: #FFFFFF">Every weekday</p></div></a>
+    <div class="tile" style="grid-area: i"><img class="shot" src="/mitzvah/assets/mezuzah.webp" alt="Man reaching up to a mezuzah" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 60% 30%"><div class="ov" style="position: absolute; inset: 0; background: #17907C; opacity: 0.82"></div><div style="position: relative; text-align: center; padding: 12px"><h3 style="margin: 0; font-size: clamp(18px, 2vw, 30px); line-height: 0.95; font-weight: 800; text-transform: uppercase; color: #FFFFFF">Mezuzah</h3><p style="margin: 8px 0 0; font: 500 10px 'Chivo Mono', monospace; letter-spacing: 0.08em; text-transform: uppercase; color: #FFFFFF">On every door</p></div></div>
+    <div class="tile soon" style="cursor: default; grid-area: g"><img class="shot" src="/mitzvah/assets/tzedakah.webp" alt="Hand dropping a donation into a box" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 60% 60%"><div class="ov" style="position: absolute; inset: 0; background: #F2A41F; opacity: 0.82"></div><div style="position: relative; text-align: center; padding: 12px"><h3 style="margin: 0; font-size: clamp(20px, 2.2vw, 34px); line-height: 0.95; font-weight: 800; text-transform: uppercase; color: #141A4A">Tzedakah</h3><p style="margin: 8px 0 0; font: 500 10px 'Chivo Mono', monospace; letter-spacing: 0.08em; text-transform: uppercase; color: #141A4A">Charity</p><span style="display: inline-block; margin-top: 12px; font: 500 10px 'Chivo Mono', monospace; letter-spacing: 0.08em; text-transform: uppercase; color: #141A4A; border: 1px solid #141A4A; padding: 5px 10px; border-radius: 999px">Coming soon</span></div></div>
+    <a href="/mitzvah/books/" class="tile" style="text-decoration: none; grid-area: a"><img class="shot" src="/mitzvah/assets/books.webp" alt="Woman reading a book by a window" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%"><div class="ov" style="position: absolute; inset: 0; background: #8B5E34; opacity: 0.82"></div><div style="position: relative; text-align: center; padding: 16px"><h3 style="margin: 0; font-size: clamp(28px, 3.8vw, 58px); line-height: 0.95; font-weight: 800; text-transform: uppercase; letter-spacing: -0.01em; color: #FFFFFF">Jewish Books</h3><p style="margin: 12px 0 0; font: 500 11px 'Chivo Mono', monospace; letter-spacing: 0.08em; text-transform: uppercase; color: #FFFFFF">A home full of sefarim</p></div></a>
+    <div class="tile soon" style="cursor: default; grid-area: e"><img class="shot" src="/mitzvah/assets/kosher.webp" alt="Woman holding a tray of challah" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 60%"><div class="ov" style="position: absolute; inset: 0; background: #C2366E; opacity: 0.82"></div><div style="position: relative; text-align: center; padding: 12px"><h3 style="margin: 0; font-size: clamp(18px, 2vw, 30px); line-height: 0.95; font-weight: 800; text-transform: uppercase; color: #FFFFFF">Kosher</h3><p style="margin: 8px 0 0; font: 500 10px 'Chivo Mono', monospace; letter-spacing: 0.08em; text-transform: uppercase; color: #FFFFFF">Kashrut</p><span style="display: inline-block; margin-top: 12px; font: 500 10px 'Chivo Mono', monospace; letter-spacing: 0.08em; text-transform: uppercase; color: #FFFFFF; border: 1px solid #FFFFFF; padding: 5px 10px; border-radius: 999px">Coming soon</span></div></div>
+    <a href="/mitzvah/shabbatcandles/" class="tile" style="text-decoration: none; grid-area: c"><img class="shot" src="/mitzvah/assets/candles.webp" alt="Woman at a holiday table with candles" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%"><div class="ov" style="position: absolute; inset: 0; background: #EFE6D5; opacity: 0.82"></div><div style="position: relative; text-align: center; padding: 12px"><h3 style="margin: 0; font-size: clamp(20px, 2.2vw, 34px); line-height: 0.95; font-weight: 800; text-transform: uppercase; color: #141A4A">Shabbat Candles</h3><p style="margin: 8px 0 0; font: 500 10px 'Chivo Mono', monospace; letter-spacing: 0.08em; text-transform: uppercase; color: #141A4A">Shabbat &amp; Yom Tov</p></div></a>
+    <div class="tile soon" style="cursor: default; grid-area: d"><img class="shot" src="/mitzvah/assets/purity.webp" alt="Woman's hand in flowing water" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%"><div class="ov" style="position: absolute; inset: 0; background: #7CC6E4; opacity: 0.82"></div><div style="position: relative; text-align: center; padding: 12px"><h3 style="margin: 0; font-size: clamp(18px, 2vw, 30px); line-height: 0.95; font-weight: 800; text-transform: uppercase; color: #141A4A">Family Purity</h3><p style="margin: 8px 0 0; font: 500 10px 'Chivo Mono', monospace; letter-spacing: 0.08em; text-transform: uppercase; color: #141A4A">Taharat Hamishpachah</p><span style="display: inline-block; margin-top: 12px; font: 500 10px 'Chivo Mono', monospace; letter-spacing: 0.08em; text-transform: uppercase; color: #141A4A; border: 1px solid #141A4A; padding: 5px 10px; border-radius: 999px">Coming soon</span></div></div>
+  </div>
+</section>
+
+  <section style="margin-top: 96px; border-radius: 8px; background: #1B2259; color: #F5F1EA; padding: 56px 40px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px">
+    <div style="max-width: 640px">
+      <p style="margin: 0 0 12px; font: 500 11px 'Chivo Mono', monospace; letter-spacing: 0.06em; text-transform: uppercase; color: #2DB39B">Ambassadors</p>
+      <h2 style="margin: 0 0 12px; font-size: clamp(28px, 3vw, 44px); line-height: 1.05; font-weight: 800; letter-spacing: -0.02em">Share it with your circle.</h2>
+      <p style="margin: 0; font-size: 16px; line-height: 1.6; color: #C9CCDA">Found a mitzvah that means something to you? Ambassadors bring it to their friends, family and community, with gift cards, kits and a local Shliach to support them.</p>
+    </div>
+    <a href="/mitzvah/ambassadors/" style="text-decoration: none; font-size: 14px; font-weight: 600; padding: 13px 22px; border-radius: 999px; align-self: flex-start; background: #F5F1EA; color: #141A4A">Become an Ambassador</a>
+  </section>
+</main>
+
+
+<footer style="background: #141A4A; color: #F5F1EA; padding: 44px 24px 28px">
+  <div style="display: flex; flex-wrap: wrap; gap: 32px; justify-content: space-between; align-items: center">
+    <div style="display: flex; align-items: center; gap: 22px">
+      <img src="/mitzvah/assets/logo-cream.webp" alt="Chabad Mitzvah Society" style="height: 84px; width: auto; display: block">
+      <span aria-hidden="true" style="width: 1px; height: 56px; background: #F4EEE0; opacity: 0.35"></span>
+      <img src="/mitzvah/assets/merkos302-beige.webp" alt="Merkos 302" style="height: 76px; width: auto; display: block">
+    </div>
+    <div style="display: flex; flex-wrap: wrap; gap: 40px">
+      <div style="display: flex; flex-direction: column; gap: 6px"><span style="font: 500 11px 'Chivo Mono', monospace; letter-spacing: 0.06em; text-transform: uppercase; color: #C9CCDA">Social</span><a href="#" style="color: #F5F1EA; font-size: 13px">Instagram</a><span style="font-size: 13px">#AmbassadorsOfLight</span></div>
+      <div style="display: flex; flex-direction: column; gap: 6px"><span style="font: 500 11px 'Chivo Mono', monospace; letter-spacing: 0.06em; text-transform: uppercase; color: #C9CCDA">Contact</span><a href="/mitzvah/contact/" style="color: #F5F1EA; font-size: 13px">Contact us</a><a href="https://mitzvah.org" style="color: #F5F1EA; font-size: 13px">Mitzvah.org</a></div>
+      <div style="display: flex; flex-direction: column; gap: 6px"><span style="font: 500 11px 'Chivo Mono', monospace; letter-spacing: 0.06em; text-transform: uppercase; color: #C9CCDA">Legal</span><a href="#" style="color: #F5F1EA; font-size: 13px">Privacy Policy</a><a href="#" style="color: #F5F1EA; font-size: 13px">Terms &amp; Conditions</a></div>
+    </div>
+  </div>
+  <p style="margin: 40px 0 0; font: 400 11px 'Chivo Mono', monospace; letter-spacing: 0.06em; text-transform: uppercase; color: #C9CCDA">© 2026 Chabad Mitzvah Society · Chabad HQ – Merkos 302</p>
+</footer>
+
+</div>
+<script>
+(function(){
+  var h=document.querySelector('.site-header'); if(!h) return;
+  function f(){ h.classList.toggle('scrolled', (window.scrollY||0) > 8); }
+  window.addEventListener('scroll',f,{passive:true}); f();
+})();
+</script><script>
+(function(){var d=document.querySelector('.mnav');if(!d)return;
+function sync(){document.body.classList.toggle('menu-open',d.open);}
+d.addEventListener('toggle',sync);
+d.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){d.open=false;sync();});});
+var b=d.querySelector('.mback');if(b)b.addEventListener('click',function(){d.open=false;sync();});})();
+</script>
+
+</body>
+</html>
