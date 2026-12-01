@@ -19,6 +19,11 @@ body{margin:0;background:#141A4A}
 a{color:#141A4A}a:hover{color:#17907C}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-18px)}}
+@keyframes drift{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.drift{position:absolute;top:0;bottom:0;left:0;display:flex;width:max-content;animation:drift 70s linear infinite}
+.drift-set{display:flex;align-items:center;gap:5vw;padding-right:5vw}
+@media(max-width:760px){.drift{animation-duration:45s}}
+@media(prefers-reduced-motion:reduce){.drift,.bob{animation:none}}
 .bob{animation:bob 7s ease-in-out infinite}
 .bento{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:clamp(170px,18vw,262px);gap:12px;grid-template-areas:"a a b c" "a a d c" "e f f g" "h h i g" "h h j j"}
 .tile{position:relative;overflow:hidden;border-radius:8px;display:flex;align-items:center;justify-content:center}
@@ -49,12 +54,23 @@ input,select,textarea{font:400 14px 'Gotham MS', Montserrat, sans-serif;color:#1
 </header>
 
 <section id="top" style="position: relative; height: clamp(560px, 54vw, 780px); overflow: hidden; margin-top: -80px">
-  <div aria-hidden="true" style="position: absolute; inset: 0; display: flex; align-items: center; justify-content: space-between; gap: 2vw">
-    <div class="bob" style="flex: 0 0 auto; width: clamp(170px, 24vw, 350px); height: clamp(170px, 24vw, 350px); margin-left: -6vw; border-radius: 50%; background: #F2A41F; display: flex; align-items: center; justify-content: center; overflow: hidden"><img src="/mitzvah/assets/matzah.webp" alt="" style="width: 80%"></div>
-    <div class="bob" style="flex: 0 0 auto; width: clamp(100px, 14vw, 210px); height: clamp(100px, 14vw, 210px); margin-top: -12vw; border-radius: 50%; background: #1B2259; display: flex; align-items: center; justify-content: center; animation-delay: -2s"><img src="/mitzvah/assets/flames.webp" alt="" style="width: 44%"></div>
-    <div class="bob" style="flex: 0 0 auto; width: clamp(110px, 16vw, 236px); height: clamp(110px, 16vw, 236px); margin-top: 6vw; border-radius: 50%; background: #2DB39B; display: flex; align-items: center; justify-content: center; overflow: hidden; animation-delay: -4s"><img src="/mitzvah/assets/menorah-box.webp" alt="" style="width: 92%"></div>
-    <div class="bob" style="flex: 0 0 auto; width: clamp(100px, 13vw, 196px); height: clamp(100px, 13vw, 196px); margin-top: -8vw; border-radius: 50%; background: #5B3A9E; display: flex; align-items: center; justify-content: center; overflow: hidden; animation-delay: -1s"><img src="/mitzvah/assets/kiddush-cup.webp" alt="" style="width: 74%"></div>
-    <div class="bob" style="flex: 0 0 auto; width: clamp(180px, 26vw, 380px); height: clamp(180px, 26vw, 380px); margin-right: -7vw; border-radius: 50%; background: #E9DFCC; display: flex; align-items: center; justify-content: center; overflow: hidden; animation-delay: -5s"><img src="/mitzvah/assets/seder-plate.webp" alt="" style="width: 78%"></div>
+  <div aria-hidden="true" style="position: absolute; inset: 0; overflow: hidden">
+   <div class="drift">
+    <div class="drift-set">
+      <div class="bob" style="flex: 0 0 auto; width: clamp(170px, 24vw, 350px); height: clamp(170px, 24vw, 350px); border-radius: 50%; background: #F2A41F; display: flex; align-items: center; justify-content: center; overflow: hidden"><img src="/mitzvah/assets/matzah.webp" alt="" style="width: 80%"></div>
+      <div class="bob" style="flex: 0 0 auto; width: clamp(100px, 14vw, 210px); height: clamp(100px, 14vw, 210px); margin-top: -12vw; border-radius: 50%; background: #1B2259; display: flex; align-items: center; justify-content: center; animation-delay: -2s"><img src="/mitzvah/assets/flames.webp" alt="" style="width: 44%"></div>
+      <div class="bob" style="flex: 0 0 auto; width: clamp(110px, 16vw, 236px); height: clamp(110px, 16vw, 236px); margin-top: 6vw; border-radius: 50%; background: #2DB39B; display: flex; align-items: center; justify-content: center; overflow: hidden; animation-delay: -4s"><img src="/mitzvah/assets/menorah-box.webp" alt="" style="width: 92%"></div>
+      <div class="bob" style="flex: 0 0 auto; width: clamp(100px, 13vw, 196px); height: clamp(100px, 13vw, 196px); margin-top: -8vw; border-radius: 50%; background: #5B3A9E; display: flex; align-items: center; justify-content: center; overflow: hidden; animation-delay: -1s"><img src="/mitzvah/assets/kiddush-cup.webp" alt="" style="width: 74%"></div>
+      <div class="bob" style="flex: 0 0 auto; width: clamp(180px, 26vw, 380px); height: clamp(180px, 26vw, 380px); border-radius: 50%; background: #E9DFCC; display: flex; align-items: center; justify-content: center; overflow: hidden; animation-delay: -5s"><img src="/mitzvah/assets/seder-plate.webp" alt="" style="width: 78%"></div>
+    </div>
+    <div class="drift-set">
+      <div class="bob" style="flex: 0 0 auto; width: clamp(170px, 24vw, 350px); height: clamp(170px, 24vw, 350px); border-radius: 50%; background: #F2A41F; display: flex; align-items: center; justify-content: center; overflow: hidden"><img src="/mitzvah/assets/matzah.webp" alt="" style="width: 80%"></div>
+      <div class="bob" style="flex: 0 0 auto; width: clamp(100px, 14vw, 210px); height: clamp(100px, 14vw, 210px); margin-top: -12vw; border-radius: 50%; background: #1B2259; display: flex; align-items: center; justify-content: center; animation-delay: -2s"><img src="/mitzvah/assets/flames.webp" alt="" style="width: 44%"></div>
+      <div class="bob" style="flex: 0 0 auto; width: clamp(110px, 16vw, 236px); height: clamp(110px, 16vw, 236px); margin-top: 6vw; border-radius: 50%; background: #2DB39B; display: flex; align-items: center; justify-content: center; overflow: hidden; animation-delay: -4s"><img src="/mitzvah/assets/menorah-box.webp" alt="" style="width: 92%"></div>
+      <div class="bob" style="flex: 0 0 auto; width: clamp(100px, 13vw, 196px); height: clamp(100px, 13vw, 196px); margin-top: -8vw; border-radius: 50%; background: #5B3A9E; display: flex; align-items: center; justify-content: center; overflow: hidden; animation-delay: -1s"><img src="/mitzvah/assets/kiddush-cup.webp" alt="" style="width: 74%"></div>
+      <div class="bob" style="flex: 0 0 auto; width: clamp(180px, 26vw, 380px); height: clamp(180px, 26vw, 380px); border-radius: 50%; background: #E9DFCC; display: flex; align-items: center; justify-content: center; overflow: hidden; animation-delay: -5s"><img src="/mitzvah/assets/seder-plate.webp" alt="" style="width: 78%"></div>
+    </div>
+   </div>
   </div>
   <div style="position: absolute; left: 24px; right: 24px; bottom: 28px; display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px">
     <div>
