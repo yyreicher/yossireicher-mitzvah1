@@ -8,6 +8,7 @@
 <link rel="icon" href="/mitzvah/assets/flames.webp">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chivo+Mono:wght@400;500&amp;family=Montserrat:wght@400;500;600;700;800&amp;display=swap">
 <style>
+html{scroll-padding-top:88px}
 .site-header{position:sticky !important;top:0;z-index:30 !important;transition:background-color .25s ease,box-shadow .25s ease}.site-header.scrolled{background:rgba(245,241,234,0.72);-webkit-backdrop-filter:saturate(180%) blur(18px);backdrop-filter:saturate(180%) blur(18px);box-shadow:0 1px 0 rgba(20,26,74,0.08)}
 @font-face{font-family:'Gotham MS';src:url(/mitzvah/assets/gotham-book.woff2) format('woff2');font-weight:300 450;font-style:normal;font-display:swap}
 @font-face{font-family:'Gotham MS';src:url(/mitzvah/assets/gotham-medium.woff2) format('woff2');font-weight:451 600;font-style:normal;font-display:swap}
@@ -20,6 +21,9 @@ a{color:#141A4A}a:hover{color:#17907C}
 .art>p:first-of-type::first-letter{float:left;font-size:68px;line-height:0.85;font-weight:800;margin:6px 12px 0 0;color:#141A4A}
 .pill:hover{background:#141A4A !important;color:#F5F1EA !important}
 @media(max-width:760px){.hide-sm{display:none !important}}
+.bgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:40px}
+@media(max-width:900px){.bgrid{grid-template-columns:1fr}}
+.brow:hover h3{color:#17907C}
 </style>
 </head>
 <body>
@@ -46,7 +50,7 @@ a{color:#141A4A}a:hover{color:#17907C}
       <p style="margin: 0; font: 500 11px 'Chivo Mono', monospace; letter-spacing: 0.06em; text-transform: uppercase; color: #17907C">Inspiration</p>
       <h1 style="margin: 16px 0 0; font-size: clamp(40px, 5vw, 72px); line-height: 1; font-weight: 800; letter-spacing: -0.03em">One mitzvah leads to another</h1>
       <p style="margin: 22px auto 0; max-width: 600px; font-size: 20px; line-height: 1.45; color: #3A3F60">Two thousand years ago, the Sages noticed something about good deeds: they don’t stay single for long. Here’s why starting small is never small.</p>
-      <p style="margin: 22px 0 0; font: 500 11px 'Chivo Mono', monospace; letter-spacing: 0.06em; text-transform: uppercase; color: #555A78">Sample article · Mitzvah Society · 6 min read</p>
+      <p style="margin: 22px 0 0; font: 500 11px 'Chivo Mono', monospace; letter-spacing: 0.06em; text-transform: uppercase; color: #555A78">Sample article · Nov 26, 2026 · 6 min read</p>
     </header>
   </article>
 
@@ -77,17 +81,20 @@ a{color:#141A4A}a:hover{color:#17907C}
       <a href="/mitzvah/blog/" style="font-size: 14px; color: #555A78">All articles →</a>
     </div>
     <div style="display: flex; flex-wrap: wrap; gap: 12px">
-      <a href="/mitzvah/blog/the-five-minute-shabbat/" style="flex: 1 1 320px; text-decoration: none; color: #141A4A; display: block">
-        <img src="/mitzvah/assets/kosher.webp" alt="Woman holding a tray of challah" style="width: 100%; aspect-ratio: 4 / 3; border-radius: 8px; object-fit: cover; object-position: 50% 55%; display: block">
-        <p style="margin: 14px 0 6px; font: 500 11px 'Chivo Mono', monospace; letter-spacing: 0.06em; text-transform: uppercase; color: #17907C">Inspiration</p>
-        <h3 style="margin: 0 0 6px; font-size: 21px; line-height: 1.2; font-weight: 700">The five-minute Shabbat</h3>
-        <p style="margin: 0; font-size: 14px; line-height: 1.55; color: #555A78">You don’t need a three-course dinner or a free afternoon to bring Shabbat into your week. You need two candles and a few quiet minutes.</p>
+      <a href="/mitzvah/blog/the-five-minute-shabbat/" style="flex: 1 1 280px; text-decoration: none; color: #141A4A; display: block">
+        <img src="/mitzvah/assets/kosher.webp" alt="Woman holding a tray of challah" style="width: 100%; aspect-ratio: 16 / 10; border-radius: 8px; object-fit: cover; object-position: 50% 55%; display: block">
+        <p style="margin: 12px 0 6px; font: 500 11px 'Chivo Mono', monospace; letter-spacing: 0.06em; text-transform: uppercase; color: #555A78"><span style="color: #17907C">Inspiration</span> · Nov 28, 2026</p>
+        <h3 style="margin: 0; font-size: 18px; line-height: 1.25; font-weight: 700">The five-minute Shabbat</h3>
       </a>
-      <a href="/mitzvah/blog/what-a-mezuzah-says/" style="flex: 1 1 320px; text-decoration: none; color: #141A4A; display: block">
-        <img src="/mitzvah/assets/mezuzah.webp" alt="Man reaching up to touch a mezuzah" style="width: 100%; aspect-ratio: 4 / 3; border-radius: 8px; object-fit: cover; object-position: 60% 30%; display: block">
-        <p style="margin: 14px 0 6px; font: 500 11px 'Chivo Mono', monospace; letter-spacing: 0.06em; text-transform: uppercase; color: #17907C">Inspiration</p>
-        <h3 style="margin: 0 0 6px; font-size: 21px; line-height: 1.2; font-weight: 700">What a mezuzah says about the home behind the door</h3>
-        <p style="margin: 0; font-size: 14px; line-height: 1.55; color: #555A78">It’s small enough to walk past every day without noticing. But the little case on the doorpost carries one of the oldest messages in Judaism.</p>
+      <a href="/mitzvah/blog/a-coin-a-day/" style="flex: 1 1 280px; text-decoration: none; color: #141A4A; display: block">
+        <img src="/mitzvah/assets/tzedakah.webp" alt="Hand dropping a coin into a tzedakah box" style="width: 100%; aspect-ratio: 16 / 10; border-radius: 8px; object-fit: cover; object-position: 60% 60%; display: block">
+        <p style="margin: 12px 0 6px; font: 500 11px 'Chivo Mono', monospace; letter-spacing: 0.06em; text-transform: uppercase; color: #555A78"><span style="color: #17907C">Inspiration</span> · Nov 21, 2026</p>
+        <h3 style="margin: 0; font-size: 18px; line-height: 1.25; font-weight: 700">A coin a day: why tzedakah starts at home</h3>
+      </a>
+      <a href="/mitzvah/blog/what-a-mezuzah-says/" style="flex: 1 1 280px; text-decoration: none; color: #141A4A; display: block">
+        <img src="/mitzvah/assets/mezuzah.webp" alt="Man reaching up to touch a mezuzah" style="width: 100%; aspect-ratio: 16 / 10; border-radius: 8px; object-fit: cover; object-position: 60% 30%; display: block">
+        <p style="margin: 12px 0 6px; font: 500 11px 'Chivo Mono', monospace; letter-spacing: 0.06em; text-transform: uppercase; color: #555A78"><span style="color: #17907C">Inspiration</span> · Nov 19, 2026</p>
+        <h3 style="margin: 0; font-size: 18px; line-height: 1.25; font-weight: 700">What a mezuzah says about the home behind the door</h3>
       </a>
     </div>
   </section>

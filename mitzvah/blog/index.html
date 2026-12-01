@@ -8,6 +8,7 @@
 <link rel="icon" href="/mitzvah/assets/flames.webp">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chivo+Mono:wght@400;500&amp;family=Montserrat:wght@400;500;600;700;800&amp;display=swap">
 <style>
+html{scroll-padding-top:88px}
 .site-header{position:sticky !important;top:0;z-index:30 !important;transition:background-color .25s ease,box-shadow .25s ease}.site-header.scrolled{background:rgba(245,241,234,0.72);-webkit-backdrop-filter:saturate(180%) blur(18px);backdrop-filter:saturate(180%) blur(18px);box-shadow:0 1px 0 rgba(20,26,74,0.08)}
 @font-face{font-family:'Gotham MS';src:url(/mitzvah/assets/gotham-book.woff2) format('woff2');font-weight:300 450;font-style:normal;font-display:swap}
 @font-face{font-family:'Gotham MS';src:url(/mitzvah/assets/gotham-medium.woff2) format('woff2');font-weight:451 600;font-style:normal;font-display:swap}
@@ -16,9 +17,13 @@
 body{margin:0;background:#141A4A}
 a{color:#141A4A}a:hover{color:#17907C}
 .art p{margin:0 0 22px}
+@media(max-width:600px){.art{text-align:left !important}}
 .art>p:first-of-type::first-letter{float:left;font-size:68px;line-height:0.85;font-weight:800;margin:6px 12px 0 0;color:#141A4A}
 .pill:hover{background:#141A4A !important;color:#F5F1EA !important}
 @media(max-width:760px){.hide-sm{display:none !important}}
+.bgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:40px}
+@media(max-width:900px){.bgrid{grid-template-columns:1fr}}
+.brow:hover h3{color:#17907C}
 </style>
 </head>
 <body>
@@ -37,66 +42,174 @@ a{color:#141A4A}a:hover{color:#17907C}
   </div>
 </header>
 
-<main style="padding: 40px 24px 120px">
-  <section style="display: flex; flex-wrap: wrap; gap: 24px">
-    <div style="flex: 3 1 560px; max-width: 980px">
-      <p style="margin: 0 0 14px; font: 500 11px 'Chivo Mono', monospace; letter-spacing: 0.06em; text-transform: uppercase; color: #17907C">Blog</p>
-      <h1 style="margin: 0; font-size: clamp(44px, 6vw, 96px); line-height: 0.94; font-weight: 800; letter-spacing: -0.035em">Ideas, stories and news.</h1>
-      <div style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 28px">
-        <a href="#inspiration" class="pill" style="text-decoration: none; font-size: 13px; font-weight: 500; background: #E6DFD2; color: #141A4A; padding: 8px 16px; border-radius: 999px">Inspiration</a>
-        <a href="#updates" class="pill" style="text-decoration: none; font-size: 13px; font-weight: 500; background: #E6DFD2; color: #141A4A; padding: 8px 16px; border-radius: 999px">Updates</a>
+<main style="padding: 32px 24px 120px">
+  <section style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 20px">
+    <div>
+      <p style="margin: 0 0 12px; font: 500 11px 'Chivo Mono', monospace; letter-spacing: 0.06em; text-transform: uppercase; color: #17907C">Blog</p>
+      <h1 style="margin: 0; font-size: clamp(40px, 5vw, 72px); line-height: 0.95; font-weight: 800; letter-spacing: -0.035em">Ideas, stories and news.</h1>
+    </div>
+    <div style="display: flex; flex-wrap: wrap; gap: 8px">
+      <a href="#inspiration" class="pill" style="text-decoration: none; font-size: 13px; font-weight: 500; background: #E6DFD2; color: #141A4A; padding: 8px 16px; border-radius: 999px">Inspiration</a>
+      <a href="#updates" class="pill" style="text-decoration: none; font-size: 13px; font-weight: 500; background: #E6DFD2; color: #141A4A; padding: 8px 16px; border-radius: 999px">Updates</a>
+    </div>
+  </section>
+  <section style="margin-top: 40px">
+    <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-bottom: 18px">
+      <p style="margin: 0; font: 500 11px 'Chivo Mono', monospace; letter-spacing: 0.06em; text-transform: uppercase"><span style="display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: #2DB39B; margin-right: 8px; vertical-align: 1px"></span>Latest</p>
+      <p style="margin: 0; font-size: 14px; color: #555A78">Updated Nov 28, 2026</p>
+    </div>
+    <div style="display: flex; flex-wrap: wrap; gap: 32px">
+      <a href="/mitzvah/blog/the-five-minute-shabbat/" style="flex: 3 1 520px; text-decoration: none; color: #141A4A; display: block">
+        <img src="/mitzvah/assets/kosher.webp" alt="Woman holding a tray of challah" style="width: 100%; aspect-ratio: 16 / 9; border-radius: 8px; object-fit: cover; object-position: 50% 55%; display: block">
+        <p style="margin: 16px 0 8px; font: 500 11px 'Chivo Mono', monospace; letter-spacing: 0.06em; text-transform: uppercase; color: #555A78"><span style="color: #17907C">Inspiration</span> · Nov 28, 2026 · 6 min read</p>
+        <h2 style="margin: 0; font-size: clamp(28px, 3vw, 44px); line-height: 1.05; font-weight: 800; letter-spacing: -0.02em">The five-minute Shabbat</h2>
+        <p style="margin: 10px 0 0; max-width: 640px; font-size: 16px; line-height: 1.6; color: #3A3F60">You don’t need a three-course dinner or a free afternoon to bring Shabbat into your week. You need two candles and a few quiet minutes.</p>
+      </a>
+      <div style="flex: 2 1 360px">
+      <a href="/mitzvah/blog/my-jewish-bookshelf-pilot/" class="brow" style="text-decoration: none; color: #141A4A; display: grid; grid-template-columns: 132px 1fr; gap: 16px; align-items: center; padding: 14px 0; border-top: 1px solid #DDD5C6">
+        <img src="/mitzvah/assets/mjb-hero.webp" alt="A father in a kippah reading aloud to his family" style="width: 132px; aspect-ratio: 4 / 3; border-radius: 6px; object-fit: cover; object-position: 50% 40%; display: block">
+        <div>
+          <p style="margin: 0 0 6px; font: 500 11px 'Chivo Mono', monospace; letter-spacing: 0.06em; text-transform: uppercase; color: #555A78"><span style="color: #17907C">Updates</span> · Nov 27, 2026</p>
+          <h3 style="margin: 0; font-size: 17px; line-height: 1.25; font-weight: 700">My Jewish Bookshelf is our first pilot</h3>
+          <p class="hide-sm" style="margin: 6px 0 0; font-size: 14px; line-height: 1.5; color: #555A78">Before we launch everything else, we’re starting with one simple idea: help people bring a few essential Jewish books into their homes.</p>
+        </div>
+      </a>
+      <a href="/mitzvah/blog/one-mitzvah-leads-to-another/" class="brow" style="text-decoration: none; color: #141A4A; display: grid; grid-template-columns: 132px 1fr; gap: 16px; align-items: center; padding: 14px 0; border-top: 1px solid #DDD5C6">
+        <img src="/mitzvah/assets/candles.webp" alt="Candles lit on a holiday table" style="width: 132px; aspect-ratio: 4 / 3; border-radius: 6px; object-fit: cover; object-position: 50% 40%; display: block">
+        <div>
+          <p style="margin: 0 0 6px; font: 500 11px 'Chivo Mono', monospace; letter-spacing: 0.06em; text-transform: uppercase; color: #555A78"><span style="color: #17907C">Inspiration</span> · Nov 26, 2026</p>
+          <h3 style="margin: 0; font-size: 17px; line-height: 1.25; font-weight: 700">One mitzvah leads to another</h3>
+          <p class="hide-sm" style="margin: 6px 0 0; font-size: 14px; line-height: 1.5; color: #555A78">Two thousand years ago, the Sages noticed something about good deeds: they don’t stay single for long. Here’s why starting small is never small.</p>
+        </div>
+      </a>
+      <a href="/mitzvah/blog/mitzvah-society-for-shluchim/" class="brow" style="text-decoration: none; color: #141A4A; display: grid; grid-template-columns: 132px 1fr; gap: 16px; align-items: center; padding: 14px 0; border-top: 1px solid #DDD5C6">
+        <img src="/mitzvah/assets/torah.webp" alt="Two men learning Torah together" style="width: 132px; aspect-ratio: 4 / 3; border-radius: 6px; object-fit: cover; object-position: 50% 45%; display: block">
+        <div>
+          <p style="margin: 0 0 6px; font: 500 11px 'Chivo Mono', monospace; letter-spacing: 0.06em; text-transform: uppercase; color: #555A78"><span style="color: #17907C">Updates</span> · Nov 24, 2026</p>
+          <h3 style="margin: 0; font-size: 17px; line-height: 1.25; font-weight: 700">Mitzvah Society is opening to Shluchim</h3>
+          <p class="hide-sm" style="margin: 6px 0 0; font-size: 14px; line-height: 1.5; color: #555A78">We’re inviting Shluchim to bring Mitzvah Society’s campaigns to their communities, with ready-to-share materials and every new connection coming back to them.</p>
+        </div>
+      </a>
+      <a href="/mitzvah/blog/a-coin-a-day/" class="brow" style="text-decoration: none; color: #141A4A; display: grid; grid-template-columns: 132px 1fr; gap: 16px; align-items: center; padding: 14px 0; border-top: 1px solid #DDD5C6">
+        <img src="/mitzvah/assets/tzedakah.webp" alt="Hand dropping a coin into a tzedakah box" style="width: 132px; aspect-ratio: 4 / 3; border-radius: 6px; object-fit: cover; object-position: 60% 60%; display: block">
+        <div>
+          <p style="margin: 0 0 6px; font: 500 11px 'Chivo Mono', monospace; letter-spacing: 0.06em; text-transform: uppercase; color: #555A78"><span style="color: #17907C">Inspiration</span> · Nov 21, 2026</p>
+          <h3 style="margin: 0; font-size: 17px; line-height: 1.25; font-weight: 700">A coin a day: why tzedakah starts at home</h3>
+          <p class="hide-sm" style="margin: 6px 0 0; font-size: 14px; line-height: 1.5; color: #555A78">Big donations matter. But the Jewish idea of giving starts with something much smaller, and much more frequent.</p>
+        </div>
+      </a>
       </div>
     </div>
   </section>
-  <section id="inspiration" style="border-top: 1px solid #DDD5C6; margin-top: 96px; padding-top: 28px">
-    <div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; margin-bottom: 24px">
-      <p style="margin: 0; font: 500 11px 'Chivo Mono', monospace; letter-spacing: 0.06em; text-transform: uppercase">Inspiration</p>
+  <section id="inspiration" style="border-top: 1px solid #DDD5C6; margin-top: 80px; padding-top: 28px">
+    <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 12px; margin-bottom: 12px">
+      <h2 style="margin: 0; font-size: clamp(26px, 2.6vw, 36px); font-weight: 800; letter-spacing: -0.02em">Inspiration</h2>
       <p style="margin: 0; font-size: 14px; color: #555A78">Ideas to take one step further.</p>
     </div>
-    <div style="display: flex; flex-wrap: wrap; gap: 12px">
-      <a href="/mitzvah/blog/one-mitzvah-leads-to-another/" style="flex: 1 1 320px; text-decoration: none; color: #141A4A; display: block">
-        <img src="/mitzvah/assets/candles.webp" alt="Candles lit on a holiday table" style="width: 100%; aspect-ratio: 4 / 3; border-radius: 8px; object-fit: cover; object-position: 50% 40%; display: block">
-        <p style="margin: 14px 0 6px; font: 500 11px 'Chivo Mono', monospace; letter-spacing: 0.06em; text-transform: uppercase; color: #17907C">Inspiration</p>
-        <h3 style="margin: 0 0 6px; font-size: 21px; line-height: 1.2; font-weight: 700">One mitzvah leads to another</h3>
-        <p style="margin: 0; font-size: 14px; line-height: 1.55; color: #555A78">Two thousand years ago, the Sages noticed something about good deeds: they don’t stay single for long. Here’s why starting small is never small.</p>
+    <div class="bgrid">
+      <a href="/mitzvah/blog/the-five-minute-shabbat/" class="brow" style="text-decoration: none; color: #141A4A; display: grid; grid-template-columns: 132px 1fr; gap: 16px; align-items: center; padding: 14px 0; border-top: 1px solid #DDD5C6">
+        <img src="/mitzvah/assets/kosher.webp" alt="Woman holding a tray of challah" style="width: 132px; aspect-ratio: 4 / 3; border-radius: 6px; object-fit: cover; object-position: 50% 55%; display: block">
+        <div>
+          <p style="margin: 0 0 6px; font: 500 11px 'Chivo Mono', monospace; letter-spacing: 0.06em; text-transform: uppercase; color: #555A78"><span style="color: #17907C">Inspiration</span> · Nov 28, 2026</p>
+          <h3 style="margin: 0; font-size: 17px; line-height: 1.25; font-weight: 700">The five-minute Shabbat</h3>
+          <p class="hide-sm" style="margin: 6px 0 0; font-size: 14px; line-height: 1.5; color: #555A78">You don’t need a three-course dinner or a free afternoon to bring Shabbat into your week. You need two candles and a few quiet minutes.</p>
+        </div>
       </a>
-      <a href="/mitzvah/blog/the-five-minute-shabbat/" style="flex: 1 1 320px; text-decoration: none; color: #141A4A; display: block">
-        <img src="/mitzvah/assets/kosher.webp" alt="Woman holding a tray of challah" style="width: 100%; aspect-ratio: 4 / 3; border-radius: 8px; object-fit: cover; object-position: 50% 55%; display: block">
-        <p style="margin: 14px 0 6px; font: 500 11px 'Chivo Mono', monospace; letter-spacing: 0.06em; text-transform: uppercase; color: #17907C">Inspiration</p>
-        <h3 style="margin: 0 0 6px; font-size: 21px; line-height: 1.2; font-weight: 700">The five-minute Shabbat</h3>
-        <p style="margin: 0; font-size: 14px; line-height: 1.55; color: #555A78">You don’t need a three-course dinner or a free afternoon to bring Shabbat into your week. You need two candles and a few quiet minutes.</p>
+      <a href="/mitzvah/blog/one-mitzvah-leads-to-another/" class="brow" style="text-decoration: none; color: #141A4A; display: grid; grid-template-columns: 132px 1fr; gap: 16px; align-items: center; padding: 14px 0; border-top: 1px solid #DDD5C6">
+        <img src="/mitzvah/assets/candles.webp" alt="Candles lit on a holiday table" style="width: 132px; aspect-ratio: 4 / 3; border-radius: 6px; object-fit: cover; object-position: 50% 40%; display: block">
+        <div>
+          <p style="margin: 0 0 6px; font: 500 11px 'Chivo Mono', monospace; letter-spacing: 0.06em; text-transform: uppercase; color: #555A78"><span style="color: #17907C">Inspiration</span> · Nov 26, 2026</p>
+          <h3 style="margin: 0; font-size: 17px; line-height: 1.25; font-weight: 700">One mitzvah leads to another</h3>
+          <p class="hide-sm" style="margin: 6px 0 0; font-size: 14px; line-height: 1.5; color: #555A78">Two thousand years ago, the Sages noticed something about good deeds: they don’t stay single for long. Here’s why starting small is never small.</p>
+        </div>
       </a>
-      <a href="/mitzvah/blog/what-a-mezuzah-says/" style="flex: 1 1 320px; text-decoration: none; color: #141A4A; display: block">
-        <img src="/mitzvah/assets/mezuzah.webp" alt="Man reaching up to touch a mezuzah" style="width: 100%; aspect-ratio: 4 / 3; border-radius: 8px; object-fit: cover; object-position: 60% 30%; display: block">
-        <p style="margin: 14px 0 6px; font: 500 11px 'Chivo Mono', monospace; letter-spacing: 0.06em; text-transform: uppercase; color: #17907C">Inspiration</p>
-        <h3 style="margin: 0 0 6px; font-size: 21px; line-height: 1.2; font-weight: 700">What a mezuzah says about the home behind the door</h3>
-        <p style="margin: 0; font-size: 14px; line-height: 1.55; color: #555A78">It’s small enough to walk past every day without noticing. But the little case on the doorpost carries one of the oldest messages in Judaism.</p>
+      <a href="/mitzvah/blog/a-coin-a-day/" class="brow" style="text-decoration: none; color: #141A4A; display: grid; grid-template-columns: 132px 1fr; gap: 16px; align-items: center; padding: 14px 0; border-top: 1px solid #DDD5C6">
+        <img src="/mitzvah/assets/tzedakah.webp" alt="Hand dropping a coin into a tzedakah box" style="width: 132px; aspect-ratio: 4 / 3; border-radius: 6px; object-fit: cover; object-position: 60% 60%; display: block">
+        <div>
+          <p style="margin: 0 0 6px; font: 500 11px 'Chivo Mono', monospace; letter-spacing: 0.06em; text-transform: uppercase; color: #555A78"><span style="color: #17907C">Inspiration</span> · Nov 21, 2026</p>
+          <h3 style="margin: 0; font-size: 17px; line-height: 1.25; font-weight: 700">A coin a day: why tzedakah starts at home</h3>
+          <p class="hide-sm" style="margin: 6px 0 0; font-size: 14px; line-height: 1.5; color: #555A78">Big donations matter. But the Jewish idea of giving starts with something much smaller, and much more frequent.</p>
+        </div>
+      </a>
+      <a href="/mitzvah/blog/what-a-mezuzah-says/" class="brow" style="text-decoration: none; color: #141A4A; display: grid; grid-template-columns: 132px 1fr; gap: 16px; align-items: center; padding: 14px 0; border-top: 1px solid #DDD5C6">
+        <img src="/mitzvah/assets/mezuzah.webp" alt="Man reaching up to touch a mezuzah" style="width: 132px; aspect-ratio: 4 / 3; border-radius: 6px; object-fit: cover; object-position: 60% 30%; display: block">
+        <div>
+          <p style="margin: 0 0 6px; font: 500 11px 'Chivo Mono', monospace; letter-spacing: 0.06em; text-transform: uppercase; color: #555A78"><span style="color: #17907C">Inspiration</span> · Nov 19, 2026</p>
+          <h3 style="margin: 0; font-size: 17px; line-height: 1.25; font-weight: 700">What a mezuzah says about the home behind the door</h3>
+          <p class="hide-sm" style="margin: 6px 0 0; font-size: 14px; line-height: 1.5; color: #555A78">It’s small enough to walk past every day without noticing. But the little case on the doorpost carries one of the oldest messages in Judaism.</p>
+        </div>
+      </a>
+      <a href="/mitzvah/blog/love-your-fellow/" class="brow" style="text-decoration: none; color: #141A4A; display: grid; grid-template-columns: 132px 1fr; gap: 16px; align-items: center; padding: 14px 0; border-top: 1px solid #DDD5C6">
+        <img src="/mitzvah/assets/ahavat.webp" alt="Woman hugging a child" style="width: 132px; aspect-ratio: 4 / 3; border-radius: 6px; object-fit: cover; object-position: 50% 35%; display: block">
+        <div>
+          <p style="margin: 0 0 6px; font: 500 11px 'Chivo Mono', monospace; letter-spacing: 0.06em; text-transform: uppercase; color: #555A78"><span style="color: #17907C">Inspiration</span> · Nov 13, 2026</p>
+          <h3 style="margin: 0; font-size: 17px; line-height: 1.25; font-weight: 700">Love your fellow: the mitzvah that holds the others</h3>
+          <p class="hide-sm" style="margin: 6px 0 0; font-size: 14px; line-height: 1.5; color: #555A78">Asked to sum up the whole Torah, Hillel didn’t talk about rituals. He talked about how we treat each other.</p>
+        </div>
+      </a>
+      <a href="/mitzvah/blog/tefillin-seven-minutes/" class="brow" style="text-decoration: none; color: #141A4A; display: grid; grid-template-columns: 132px 1fr; gap: 16px; align-items: center; padding: 14px 0; border-top: 1px solid #DDD5C6">
+        <img src="/mitzvah/assets/tefillin.webp" alt="Young man putting on tefillin" style="width: 132px; aspect-ratio: 4 / 3; border-radius: 6px; object-fit: cover; object-position: 50% 40%; display: block">
+        <div>
+          <p style="margin: 0 0 6px; font: 500 11px 'Chivo Mono', monospace; letter-spacing: 0.06em; text-transform: uppercase; color: #555A78"><span style="color: #17907C">Inspiration</span> · Nov 9, 2026</p>
+          <h3 style="margin: 0; font-size: 17px; line-height: 1.25; font-weight: 700">Tefillin: a few minutes that frame the whole day</h3>
+          <p class="hide-sm" style="margin: 6px 0 0; font-size: 14px; line-height: 1.5; color: #555A78">Before the inbox, before the commute, there’s a small ritual that ties your head, your heart and your hands to something bigger.</p>
+        </div>
       </a>
     </div>
   </section>
-  <section id="updates" style="border-top: 1px solid #DDD5C6; margin-top: 96px; padding-top: 28px">
-    <div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; margin-bottom: 24px">
-      <p style="margin: 0; font: 500 11px 'Chivo Mono', monospace; letter-spacing: 0.06em; text-transform: uppercase">Updates</p>
+  <section id="updates" style="border-top: 1px solid #DDD5C6; margin-top: 80px; padding-top: 28px">
+    <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 12px; margin-bottom: 12px">
+      <h2 style="margin: 0; font-size: clamp(26px, 2.6vw, 36px); font-weight: 800; letter-spacing: -0.02em">Updates</h2>
       <p style="margin: 0; font-size: 14px; color: #555A78">News from Mitzvah Society.</p>
     </div>
-    <div style="display: flex; flex-wrap: wrap; gap: 12px">
-      <a href="/mitzvah/blog/my-jewish-bookshelf-pilot/" style="flex: 1 1 320px; text-decoration: none; color: #141A4A; display: block">
-        <img src="/mitzvah/assets/mjb-hero.webp" alt="A father in a kippah reading aloud to his family" style="width: 100%; aspect-ratio: 4 / 3; border-radius: 8px; object-fit: cover; object-position: 50% 40%; display: block">
-        <p style="margin: 14px 0 6px; font: 500 11px 'Chivo Mono', monospace; letter-spacing: 0.06em; text-transform: uppercase; color: #17907C">Updates</p>
-        <h3 style="margin: 0 0 6px; font-size: 21px; line-height: 1.2; font-weight: 700">My Jewish Bookshelf is our first pilot</h3>
-        <p style="margin: 0; font-size: 14px; line-height: 1.55; color: #555A78">Before we launch everything else, we’re starting with one simple idea: help people bring a few essential Jewish books into their homes.</p>
+    <div class="bgrid">
+      <a href="/mitzvah/blog/my-jewish-bookshelf-pilot/" class="brow" style="text-decoration: none; color: #141A4A; display: grid; grid-template-columns: 132px 1fr; gap: 16px; align-items: center; padding: 14px 0; border-top: 1px solid #DDD5C6">
+        <img src="/mitzvah/assets/mjb-hero.webp" alt="A father in a kippah reading aloud to his family" style="width: 132px; aspect-ratio: 4 / 3; border-radius: 6px; object-fit: cover; object-position: 50% 40%; display: block">
+        <div>
+          <p style="margin: 0 0 6px; font: 500 11px 'Chivo Mono', monospace; letter-spacing: 0.06em; text-transform: uppercase; color: #555A78"><span style="color: #17907C">Updates</span> · Nov 27, 2026</p>
+          <h3 style="margin: 0; font-size: 17px; line-height: 1.25; font-weight: 700">My Jewish Bookshelf is our first pilot</h3>
+          <p class="hide-sm" style="margin: 6px 0 0; font-size: 14px; line-height: 1.5; color: #555A78">Before we launch everything else, we’re starting with one simple idea: help people bring a few essential Jewish books into their homes.</p>
+        </div>
       </a>
-      <a href="/mitzvah/blog/introducing-the-ambassador-kit/" style="flex: 1 1 320px; text-decoration: none; color: #141A4A; display: block">
-        <div style="width: 100%; aspect-ratio: 4 / 3; border-radius: 8px; background: #1B2259; display: flex; align-items: center; justify-content: center"><img src="/mitzvah/assets/menorah-box.webp" alt="The Menorah kit box" style="width: 70%; max-width: 520px; display: block"></div>
-        <p style="margin: 14px 0 6px; font: 500 11px 'Chivo Mono', monospace; letter-spacing: 0.06em; text-transform: uppercase; color: #17907C">Updates</p>
-        <h3 style="margin: 0 0 6px; font-size: 21px; line-height: 1.2; font-weight: 700">Introducing the Ambassador onboarding kit</h3>
-        <p style="margin: 0; font-size: 14px; line-height: 1.55; color: #555A78">Every new Ambassador now gets a welcome box with a guide, stickers and a Jewish calendar, so they’re ready from day one.</p>
+      <a href="/mitzvah/blog/mitzvah-society-for-shluchim/" class="brow" style="text-decoration: none; color: #141A4A; display: grid; grid-template-columns: 132px 1fr; gap: 16px; align-items: center; padding: 14px 0; border-top: 1px solid #DDD5C6">
+        <img src="/mitzvah/assets/torah.webp" alt="Two men learning Torah together" style="width: 132px; aspect-ratio: 4 / 3; border-radius: 6px; object-fit: cover; object-position: 50% 45%; display: block">
+        <div>
+          <p style="margin: 0 0 6px; font: 500 11px 'Chivo Mono', monospace; letter-spacing: 0.06em; text-transform: uppercase; color: #555A78"><span style="color: #17907C">Updates</span> · Nov 24, 2026</p>
+          <h3 style="margin: 0; font-size: 17px; line-height: 1.25; font-weight: 700">Mitzvah Society is opening to Shluchim</h3>
+          <p class="hide-sm" style="margin: 6px 0 0; font-size: 14px; line-height: 1.5; color: #555A78">We’re inviting Shluchim to bring Mitzvah Society’s campaigns to their communities, with ready-to-share materials and every new connection coming back to them.</p>
+        </div>
       </a>
-      <a href="/mitzvah/blog/mitzvah-society-for-shluchim/" style="flex: 1 1 320px; text-decoration: none; color: #141A4A; display: block">
-        <img src="/mitzvah/assets/torah.webp" alt="Two men learning Torah together" style="width: 100%; aspect-ratio: 4 / 3; border-radius: 8px; object-fit: cover; object-position: 50% 45%; display: block">
-        <p style="margin: 14px 0 6px; font: 500 11px 'Chivo Mono', monospace; letter-spacing: 0.06em; text-transform: uppercase; color: #17907C">Updates</p>
-        <h3 style="margin: 0 0 6px; font-size: 21px; line-height: 1.2; font-weight: 700">Mitzvah Society is opening to Shluchim</h3>
-        <p style="margin: 0; font-size: 14px; line-height: 1.55; color: #555A78">We’re inviting Shluchim to bring Mitzvah Society’s campaigns to their communities, with ready-to-share materials and every new connection coming back to them.</p>
+      <a href="/mitzvah/blog/whats-next/" class="brow" style="text-decoration: none; color: #141A4A; display: grid; grid-template-columns: 132px 1fr; gap: 16px; align-items: center; padding: 14px 0; border-top: 1px solid #DDD5C6">
+        <img src="/mitzvah/assets/education.webp" alt="Boy in a kippah at his desk" style="width: 132px; aspect-ratio: 4 / 3; border-radius: 6px; object-fit: cover; object-position: 50% 30%; display: block">
+        <div>
+          <p style="margin: 0 0 6px; font: 500 11px 'Chivo Mono', monospace; letter-spacing: 0.06em; text-transform: uppercase; color: #555A78"><span style="color: #17907C">Updates</span> · Nov 20, 2026</p>
+          <h3 style="margin: 0; font-size: 17px; line-height: 1.25; font-weight: 700">What’s next for Mitzvah Society</h3>
+          <p class="hide-sm" style="margin: 6px 0 0; font-size: 14px; line-height: 1.5; color: #555A78">My Jewish Bookshelf is just the start. Here’s a look at the campaigns we’re working on for the year ahead.</p>
+        </div>
+      </a>
+      <a href="/mitzvah/blog/introducing-the-ambassador-kit/" class="brow" style="text-decoration: none; color: #141A4A; display: grid; grid-template-columns: 132px 1fr; gap: 16px; align-items: center; padding: 14px 0; border-top: 1px solid #DDD5C6">
+        <div style="width: 132px; aspect-ratio: 4 / 3; border-radius: 6px; background: #1B2259; display: flex; align-items: center; justify-content: center"><img src="/mitzvah/assets/menorah-box.webp" alt="The Menorah kit box" style="width: 70%; max-width: 520px; display: block"></div>
+        <div>
+          <p style="margin: 0 0 6px; font: 500 11px 'Chivo Mono', monospace; letter-spacing: 0.06em; text-transform: uppercase; color: #555A78"><span style="color: #17907C">Updates</span> · Nov 17, 2026</p>
+          <h3 style="margin: 0; font-size: 17px; line-height: 1.25; font-weight: 700">Introducing the Ambassador onboarding kit</h3>
+          <p class="hide-sm" style="margin: 6px 0 0; font-size: 14px; line-height: 1.5; color: #555A78">Every new Ambassador now gets a welcome box with a guide, stickers and a Jewish calendar, so they’re ready from day one.</p>
+        </div>
+      </a>
+      <a href="/mitzvah/blog/behind-the-box/" class="brow" style="text-decoration: none; color: #141A4A; display: grid; grid-template-columns: 132px 1fr; gap: 16px; align-items: center; padding: 14px 0; border-top: 1px solid #DDD5C6">
+        <img src="/mitzvah/assets/starter-pack.webp" alt="The My Jewish Bookshelf starter pack" style="width: 132px; aspect-ratio: 4 / 3; border-radius: 6px; object-fit: cover; object-position: 50% 50%; display: block">
+        <div>
+          <p style="margin: 0 0 6px; font: 500 11px 'Chivo Mono', monospace; letter-spacing: 0.06em; text-transform: uppercase; color: #555A78"><span style="color: #17907C">Updates</span> · Nov 12, 2026</p>
+          <h3 style="margin: 0; font-size: 17px; line-height: 1.25; font-weight: 700">Behind the box: how we design our kits</h3>
+          <p class="hide-sm" style="margin: 6px 0 0; font-size: 14px; line-height: 1.5; color: #555A78">Why we decided every Mitzvah Society kit should feel like a gift, and what goes into making that happen.</p>
+        </div>
+      </a>
+      <a href="/mitzvah/blog/meet-our-first-ambassadors/" class="brow" style="text-decoration: none; color: #141A4A; display: grid; grid-template-columns: 132px 1fr; gap: 16px; align-items: center; padding: 14px 0; border-top: 1px solid #DDD5C6">
+        <div style="width: 132px; aspect-ratio: 4 / 3; border-radius: 6px; background: #1B2259; display: flex; align-items: center; justify-content: center"><img src="/mitzvah/assets/ambassadors-of-light.webp" alt="#AmbassadorsOfLight" style="width: 70%; max-width: 520px; display: block"></div>
+        <div>
+          <p style="margin: 0 0 6px; font: 500 11px 'Chivo Mono', monospace; letter-spacing: 0.06em; text-transform: uppercase; color: #555A78"><span style="color: #17907C">Updates</span> · Nov 6, 2026</p>
+          <h3 style="margin: 0; font-size: 17px; line-height: 1.25; font-weight: 700">Meet our first Ambassadors</h3>
+          <p class="hide-sm" style="margin: 6px 0 0; font-size: 14px; line-height: 1.5; color: #555A78">From the Upper East Side to Denver, our first Ambassadors are bringing mitzvahs to their buildings, offices and friends.</p>
+        </div>
       </a>
     </div>
   </section>
