@@ -200,6 +200,25 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-o
   <p class="p-note">Your phone controls the projector. Keep this link to yourself.</p>
 </div>
 
+<!-- ============ ADMIN PIN ============ -->
+<style>
+#gate{min-height:100%;display:grid;place-items:center;padding:24px}
+.g-box{width:min(380px,100%);text-align:center;display:grid;gap:14px}
+.g-box .logo{width:72%;margin:0 auto 6px}
+.g-box h1{font-family:var(--head);font-weight:900;text-transform:uppercase;font-size:26px;margin:0}
+.g-pin{text-align:center;letter-spacing:.5em;font-size:28px!important;padding-left:calc(16px + .5em)!important}
+.g-err{color:var(--salmon);font-family:var(--lab);font-weight:700;min-height:1.3em;margin:0}
+</style>
+<div id="gate" class="hide"><form class="g-box" id="gForm">
+  <img class="logo" src="assets/logo.webp" alt="Chanukah in the Rockies" onerror="this.remove()">
+  <h1>Admin PIN</h1>
+  <p class="s-sub" style="margin:0">Enter the PIN to set up a game</p>
+  <input class="p-input g-pin" id="gPin" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="8" autocomplete="off" aria-label="Admin PIN" required>
+  <button class="p-btn">Unlock</button>
+  <p class="g-err" id="gErr" role="alert"></p>
+  <p class="p-note">Playing? Scan the QR code on the big screen instead.</p>
+</form></div>
+
 <div id="modal" class="modal hide"><div class="mbox" id="mbox"></div></div>
 
 <svg width="0" height="0" style="position:absolute">
@@ -299,7 +318,19 @@ function primaryFor(phase, qi, total){
 }
 
 const mode = params.get("g") ? (params.get("k") ? "remote" : "play") : "screen";
-if (mode === "screen") runScreen(); else if (mode === "play") runPlayer(); else runRemote();
+const PIN_HASH = "5y6uc4xtrt";
+function gate(){
+  if (store.get("cht_admin") === PIN_HASH){ runScreen(); return; }
+  const g = $("gate"); g.classList.remove("hide");
+  const f = $("gForm"), inp = $("gPin"), err = $("gErr");
+  setTimeout(() => inp.focus(), 50);
+  f.onsubmit = e => {
+    e.preventDefault();
+    if (h53("chq-pin:" + inp.value.trim()) === PIN_HASH){ store.set("cht_admin", PIN_HASH); g.classList.add("hide"); runScreen(); }
+    else { err.textContent = "Wrong PIN. Try again."; inp.value = ""; inp.focus(); }
+  };
+}
+if (mode === "screen") gate(); else if (mode === "play") runPlayer(); else runRemote();
 
 /* =================================================================
    PROJECTOR SCREEN — keeps the game, runs the timer, scores answers
@@ -472,7 +503,8 @@ function runScreen(){
       <label>Seconds per question <input type="number" id="mSecs" min="5" max="120" value="${S.secs}"></label>
       <label>End the timer early when everyone has answered <input type="checkbox" id="mAuto" ${S.autoEnd?"checked":""}></label>
       <p>Keys: Space or → advances · H hides the control bar · click a name in the lobby to remove it.</p>
-      <div class="btns"><button class="go" id="mSave">Save</button><button id="mRestart">Restart, keep players</button><button class="warn" id="mNew">New game, new QR code</button></div>`);
+      <div class="btns"><button class="go" id="mSave">Save</button><button id="mRestart">Restart, keep players</button><button class="warn" id="mNew">New game, new QR code</button><button id="mLock">Lock this screen</button></div>`);
+    $("mLock").onclick = () => { store.del("cht_admin"); location.reload(); };
     $("mSave").onclick = () => { S.secs = Math.max(5, Math.min(120, parseInt($("mSecs").value)||DEFAULT_SECS)); S.autoEnd = $("mAuto").checked; closeModal(); update(); };
     $("mRestart").onclick = () => { closeModal(); restart(); };
     $("mNew").onclick = () => { modal(`<h3>Start a brand-new game?</h3><p>Everyone will need to scan the new QR code. Scores are wiped.</p><div class="btns"><button class="warn" id="mYes">Yes, new game</button><button id="mNo">Cancel</button></div>`);
