@@ -206,18 +206,32 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-o
 .g-box{width:min(380px,100%);text-align:center;display:grid;gap:14px}
 .g-box .logo{width:72%;margin:0 auto 6px}
 .g-box h1{font-family:var(--head);font-weight:900;text-transform:uppercase;font-size:26px;margin:0}
-.g-pin{text-align:center;letter-spacing:.5em;font-size:28px!important;padding-left:calc(16px + .5em)!important}
+.g-dots{display:flex;justify-content:center;gap:18px;margin:6px 0 2px}
+.g-dots i{width:18px;height:18px;border-radius:50%;border:2px solid var(--salmon);transition:background .15s}
+.g-dots i.on{background:var(--salmon)}
+.g-dots.shake{animation:shake .4s}
+@keyframes shake{20%,60%{transform:translateX(-10px)}40%,80%{transform:translateX(10px)}}
+.g-pad{display:grid;grid-template-columns:repeat(3,76px);gap:16px 22px;justify-content:center;margin-top:6px}
+.g-pad button{width:76px;height:76px;border-radius:50%;background:#ffffff1c;border:2px solid #ffffff33;color:#fff;font-family:var(--head);font-weight:600;font-size:30px;line-height:1;backdrop-filter:blur(6px);touch-action:manipulation}
+.g-pad button:active{background:var(--gold);border-color:var(--gold)}
+.g-pad button.g-txt{background:none;border:0;font-family:var(--lab);font-weight:700;font-size:17px;text-transform:uppercase;color:var(--salmon)}
+.g-pad span{display:block}
 .g-err{color:var(--salmon);font-family:var(--lab);font-weight:700;min-height:1.3em;margin:0}
 </style>
-<div id="gate" class="hide"><form class="g-box" id="gForm">
+<div id="gate" class="hide"><div class="g-box">
   <img class="logo" src="assets/logo.webp" alt="Chanukah in the Rockies" onerror="this.remove()">
   <h1>Admin PIN</h1>
   <p class="s-sub" style="margin:0">Enter the PIN to set up a game</p>
-  <input class="p-input g-pin" id="gPin" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="8" autocomplete="off" aria-label="Admin PIN" required>
-  <button class="p-btn">Unlock</button>
+  <div class="g-dots" id="gDots" aria-label="PIN digits entered"><i></i><i></i><i></i><i></i></div>
   <p class="g-err" id="gErr" role="alert"></p>
+  <div class="g-pad" id="gPad">
+    <button data-k="1">1</button><button data-k="2">2</button><button data-k="3">3</button>
+    <button data-k="4">4</button><button data-k="5">5</button><button data-k="6">6</button>
+    <button data-k="7">7</button><button data-k="8">8</button><button data-k="9">9</button>
+    <span></span><button data-k="0">0</button><button data-k="del" class="g-txt" aria-label="Delete">Delete</button>
+  </div>
   <p class="p-note">Playing? Scan the QR code on the big screen instead.</p>
-</form></div>
+</div></div>
 
 <div id="modal" class="modal hide"><div class="mbox" id="mbox"></div></div>
 
@@ -322,13 +336,26 @@ const PIN_HASH = "5y6uc4xtrt";
 function gate(){
   if (store.get("cht_admin") === PIN_HASH){ runScreen(); return; }
   const g = $("gate"); g.classList.remove("hide");
-  const f = $("gForm"), inp = $("gPin"), err = $("gErr");
-  setTimeout(() => inp.focus(), 50);
-  f.onsubmit = e => {
-    e.preventDefault();
-    if (h53("chq-pin:" + inp.value.trim()) === PIN_HASH){ store.set("cht_admin", PIN_HASH); g.classList.add("hide"); runScreen(); }
-    else { err.textContent = "Wrong PIN. Try again."; inp.value = ""; inp.focus(); }
-  };
+  const dots = [...$("gDots").children], err = $("gErr");
+  let pin = "", busy = false;
+  const show = () => dots.forEach((d,i) => d.classList.toggle("on", i < pin.length));
+  function press(k){
+    if (busy) return;
+    if (k === "del"){ pin = pin.slice(0,-1); show(); return; }
+    if (pin.length >= 4) return;
+    pin += k; err.textContent = ""; show();
+    if (pin.length === 4){
+      busy = true;
+      setTimeout(() => {
+        if (h53("chq-pin:" + pin) === PIN_HASH){ store.set("cht_admin", PIN_HASH); g.classList.add("hide"); document.removeEventListener("keydown", onKey); runScreen(); return; }
+        err.textContent = "Wrong PIN. Try again."; $("gDots").classList.remove("shake"); void $("gDots").offsetWidth; $("gDots").classList.add("shake");
+        setTimeout(() => { pin = ""; show(); busy = false; }, 400);
+      }, 150);
+    }
+  }
+  $("gPad").querySelectorAll("button").forEach(b => b.onclick = () => press(b.dataset.k));
+  const onKey = e => { if (/^[0-9]$/.test(e.key)) press(e.key); else if (e.key === "Backspace") press("del"); };
+  document.addEventListener("keydown", onKey);
 }
 if (mode === "screen") gate(); else if (mode === "play") runPlayer(); else runRemote();
 
