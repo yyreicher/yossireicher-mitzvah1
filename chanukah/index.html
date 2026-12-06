@@ -5,18 +5,27 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Chanukah Trivia</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;600;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;700&display=swap" rel="stylesheet">
 <style>
-/* VOICE festive night party, read from the back of a hall
-   IDEA a menorah glowing in a dark window
-   PICTURE lit menorah, gold flames on deep blue
-   COLOUR night blue, flame gold, white; four answer colours with shapes
-   TYPE Rubik 800 titles, Rubik body; LAYOUT projector = one big stage, phone = one column */
-:root{--bg:#0a1840;--bg2:#13286b;--ink:#fff;--mute:#aab6dd;--gold:#f7b32b;--card:#ffffff14;--line:#ffffff26;
---a:#2f80ed;--b:#f2994a;--c:#27ae60;--d:#eb5757}
+/* VOICE Chanukah in the Rockies: night tour poster, read from the back of a hall
+   IDEA the Rockies end screen: starry sky, glowing ridges, menorah glowing in front
+   PICTURE Canva sky-and-mountain panorama, glowing gold menorah, coral logo
+   COLOUR navy night, coral #eb7557, salmon #f0a091, white; four answer colours with shapes
+   TYPE Gotham Black caps titles, Barlow Semi Condensed bold labels; LAYOUT projector = one big stage, phone = one column */
+@font-face{font-family:'Gotham CR';src:url(assets/gotham-black.woff2) format('woff2');font-weight:800 900;font-display:swap}
+@font-face{font-family:'Gotham CR';src:url(assets/gotham-bold.woff2) format('woff2');font-weight:600 799;font-display:swap}
+@font-face{font-family:'Gotham CR';src:url(assets/gotham-medium.woff2) format('woff2');font-weight:100 599;font-display:swap}
+:root{--bg:#06143a;--bg2:#0d2a6e;--ink:#fff;--mute:#c9d3f2;--gold:#eb7557;--salmon:#f0a091;--card:#0a1d4dcc;--line:#f0a09155;
+--a:#2f6fdc;--b:#eb7557;--c:#e9a23b;--d:#7b6fd6;--head:'Gotham CR',Montserrat,system-ui,sans-serif;--lab:'Barlow Semi Condensed','Arial Narrow',system-ui,sans-serif}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0;height:100%}
-body{background:radial-gradient(ellipse at 50% -10%,var(--bg2),var(--bg) 60%,#050c24);color:var(--ink);font:16px/1.45 Rubik,system-ui,sans-serif;overflow-x:hidden}
+body{background:var(--bg);color:var(--ink);font:16px/1.45 'Gotham CR',Montserrat,system-ui,sans-serif;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:linear-gradient(#06143a00 40%,#06143aaa),url(assets/bg-wide.jpg) center bottom/cover no-repeat,linear-gradient(#071640,#123a8f 70%,#0b1c4a)}
+@media (max-aspect-ratio:1/1){body::before{background:linear-gradient(#06143a55,#06143acc),url(assets/bg-tall.jpg) center bottom/cover no-repeat,linear-gradient(#071640,#123a8f 70%,#0b1c4a)}}
+.cap{font-family:var(--lab);font-weight:700;color:var(--gold);text-transform:uppercase;letter-spacing:.01em}
+.logo{display:block;height:auto}
+:where(#screen) .logo{height:12vh;width:auto}
+.menorah-img{display:block;margin:0 auto}
 button{font:inherit;cursor:pointer;border:0;border-radius:14px}
 button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 .hide{display:none!important}
@@ -35,67 +44,69 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-o
 #screen{position:fixed;inset:0;display:flex;flex-direction:column;font-size:min(2.1vw,3.6vh)}
 #stage{flex:1;display:flex;flex-direction:column;padding:3vh 4vw 2vh;min-height:0}
 #stage.room{padding-bottom:calc(2.4vh + 6.2em)}
-.s-title{font-weight:800;font-size:2.6em;line-height:1.05;margin:0;text-wrap:balance}
-.s-sub{color:var(--mute);font-size:1em;margin:.3em 0 0}
+.s-title{font-family:var(--head);font-weight:900;font-size:2.6em;line-height:1.02;margin:0;text-wrap:balance;text-transform:uppercase;letter-spacing:.02em}
+.s-sub{font-family:var(--lab);font-weight:700;color:var(--salmon);font-size:1.05em;margin:.3em 0 0;text-transform:uppercase}
 .lobby{flex:1;display:grid;grid-template-columns:1.25fr 1fr;gap:4vw;align-items:center;min-height:0}
-.lobby .menorah{width:100%;max-height:34vh;margin:2vh 0}
-.qrcard{background:#fff;color:#0a1840;border-radius:28px;padding:3.5vh 2.5vw;text-align:center;box-shadow:0 20px 60px #0008}
+.lobby .logo{width:min(26vw,40vh);margin:0 0 2vh}.lobby .menorah-img{height:30vh;width:auto;max-width:100%;margin:1vh 0}
+.qrcard{background:#fff;color:#06143a;border-radius:24px;border:6px solid var(--salmon);padding:3.5vh 2.5vw;text-align:center;box-shadow:0 20px 60px #0008}
 .qrcard .qr{width:min(30vw,46vh);aspect-ratio:1;margin:0 auto}
 .qrcard .qr img,.qrcard .qr canvas{width:100%!important;height:auto!important;display:block}
-.qrcard h2{margin:.2em 0 .1em;font-size:1.6em;font-weight:800}
-.qrcard .url{font-size:.8em;color:#44507a;word-break:break-all}
+.qrcard h2{margin:.25em 0 .1em;font-family:var(--head);font-size:1.5em;font-weight:900;text-transform:uppercase;color:#06143a}
+.qrcard .url{font-family:var(--lab);font-weight:700;font-size:.95em;color:var(--gold);word-break:break-all;text-transform:uppercase}
 .chips{display:flex;flex-wrap:wrap;gap:.4em;max-height:24vh;overflow:hidden}
-.chip{background:var(--card);border:1px solid var(--line);padding:.25em .7em;border-radius:99px;font-size:.85em;animation:pop .35s ease-out}
+.chip{background:var(--card);border:2px solid var(--line);font-family:var(--lab);font-weight:700;padding:.25em .7em;border-radius:99px;font-size:.85em;animation:pop .35s ease-out}
 .admin .chip{cursor:pointer}.admin .chip:hover{background:#eb575755;text-decoration:line-through}
 @keyframes pop{from{transform:scale(.6);opacity:0}}
-.count{font-size:1.4em;font-weight:800;color:var(--gold);margin:.4em 0}
+.count{font-family:var(--lab);font-size:1.5em;font-weight:700;color:var(--gold);margin:.3em 0;text-transform:uppercase}
 .qhead{display:flex;justify-content:space-between;align-items:center;gap:2vw}
-.qnum{color:var(--gold);font-weight:800;font-size:1.1em}
-.qtext{font-weight:800;font-size:2.3em;line-height:1.12;margin:.4em 0 .6em;text-wrap:balance}
+.qnum{font-family:var(--lab);color:var(--gold);font-weight:700;font-size:1.3em;text-transform:uppercase}
+.qhead .logo{height:2.6em;width:auto}
+.qtext{font-family:var(--head);font-weight:900;font-size:2.2em;line-height:1.12;margin:.4em 0 .6em;text-wrap:balance;text-shadow:0 3px 18px #000a}
 .ready .qtext{font-size:3em;margin-top:12vh;text-align:center}
-.ready .hint{text-align:center;color:var(--mute);font-size:1.2em}
+.ready .hint{text-align:center;font-family:var(--lab);font-weight:700;color:var(--salmon);font-size:1.4em;text-transform:uppercase}
+.ready .menorah-img{height:28vh;width:auto;margin-top:4vh}
 .opts{display:grid;grid-template-columns:1fr 1fr;gap:1.6vh 1.4vw;flex:1;max-height:46vh}
-.opt{display:flex;align-items:center;gap:.7em;padding:0 1em;border-radius:20px;font-weight:600;font-size:1.35em;line-height:1.15;color:#fff;box-shadow:inset 0 -6px 0 #0003}
+.opt{display:flex;align-items:center;gap:.7em;padding:0 1em;border-radius:16px;font-weight:700;border:3px solid #ffffff40;font-size:1.35em;line-height:1.15;color:#fff;box-shadow:inset 0 -6px 0 #0003}
 .opt .sh{font-size:1.2em;flex:none;width:1.3em;text-align:center}
 .oa{background:var(--a)}.ob{background:var(--b)}.oc{background:var(--c)}.od{background:var(--d)}
 .ring{position:relative;width:7em;height:7em;flex:none}
 .ring svg{width:100%;height:100%;transform:rotate(-90deg)}
-.ring b{position:absolute;inset:0;display:grid;place-items:center;font-size:2.4em;font-weight:800}
-.answered{color:var(--mute);font-size:1em;margin-top:1.2vh;text-align:right}
+.ring b{position:absolute;inset:0;display:grid;place-items:center;font-family:var(--head);font-size:2.3em;font-weight:900}
+.answered{font-family:var(--lab);font-weight:700;text-transform:uppercase;color:var(--salmon);font-size:1em;margin-top:1.2vh;text-align:right}
 .reveal{flex:1;display:grid;grid-template-columns:1fr 1.1fr;grid-template-rows:minmax(0,1fr);gap:3vw;min-height:0;align-items:stretch}
-.correct{background:#fff;color:#0a1840;border-radius:24px;padding:3vh 2vw;display:flex;flex-direction:column;justify-content:center}
-.correct small{font-weight:600;color:#27ae60;font-size:.9em;letter-spacing:.02em}
-.correct .ans{font-size:2.2em;font-weight:800;line-height:1.1;margin:.2em 0 .5em;display:flex;gap:.4em;align-items:center}
-.correct .fact{font-size:.95em;color:#36406a;border-top:2px solid #e6e9f5;padding-top:.8em}
+.correct{background:var(--card);color:#fff;border:3px solid var(--salmon);border-radius:20px;backdrop-filter:blur(6px);padding:3vh 2vw;display:flex;flex-direction:column;justify-content:center}
+.correct small{font-family:var(--lab);font-weight:700;color:var(--gold);font-size:1.1em}
+.correct .ans{font-family:var(--head);font-size:2.1em;font-weight:900;line-height:1.1;margin:.2em 0 .5em;display:flex;gap:.4em;align-items:center}
+.correct .fact{font-size:.95em;color:var(--mute);border-top:2px solid var(--line);padding-top:.8em}
 .chart{display:flex;gap:1.4vw;height:100%;min-height:0}
 .bar{flex:1;display:flex;flex-direction:column;align-items:center;height:100%;gap:.4vh;min-height:0}
 .bar .track{flex:1;width:100%;position:relative;min-height:0}
 .bar .col{position:absolute;left:0;right:0;bottom:0;border-radius:14px 14px 4px 4px;transition:height .9s cubic-bezier(.2,.8,.2,1);min-height:6px}
-.bar .num{font-weight:800;font-size:1.5em}
+.bar .num{font-family:var(--head);font-weight:900;font-size:1.5em}
 .bar .pct{color:var(--mute);font-size:.8em}
-.bar .lab{font-size:.75em;text-align:center;line-height:1.15;height:2.4em;overflow:hidden;color:var(--mute)}
-.bar.dim .col{opacity:.28}.bar.win .lab{color:#fff;font-weight:600}
+.bar .lab{font-family:var(--lab);font-weight:700;font-size:.85em;text-align:center;line-height:1.15;height:2.4em;overflow:hidden;color:var(--mute)}
+.bar.dim .col{opacity:.3}.bar.win .lab{color:#fff;font-weight:600}
 .bar.win .col::after{content:"✓";position:absolute;top:-.1em;left:0;right:0;text-align:center;font-weight:800;font-size:1.6em;color:#fff}
 .board{flex:1;display:flex;flex-direction:column;gap:1vh;margin-top:2vh;min-height:0}
-.row{display:grid;grid-template-columns:2.2em 1fr auto auto;align-items:center;gap:1em;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:.45em 1em;font-size:1.05em;position:relative;overflow:hidden}
-.row .fill{position:absolute;inset:0 auto 0 0;background:linear-gradient(90deg,#f7b32b33,#f7b32b10);transition:width 1s ease-out;z-index:0}
+.row{display:grid;grid-template-columns:2.2em 1fr auto auto;align-items:center;gap:1em;background:var(--card);border:2px solid var(--line);border-radius:14px;padding:.45em 1em;font-size:1.05em;position:relative;overflow:hidden}
+.row .fill{position:absolute;inset:0 auto 0 0;background:linear-gradient(90deg,#eb755755,#eb755710);transition:width 1s ease-out;z-index:0}
 .row>*:not(.fill){position:relative;z-index:1}
-.row .rk{font-weight:800;color:var(--gold)}.row .nm{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.row .pl{color:#6fe3a0;font-size:.8em}.row .sc{font-weight:800;text-align:right;min-width:4em}
+.row .rk{font-family:var(--head);font-weight:900;color:var(--gold)}.row .nm{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row .pl{font-family:var(--lab);font-weight:700;color:var(--salmon);font-size:.9em}.row .sc{font-family:var(--head);font-weight:900;text-align:right;min-width:4em}
 .podium{display:flex;justify-content:center;align-items:flex-end;gap:2vw;margin:3vh 0 2vh;flex:1;max-height:48vh}
 .pod{width:22%;text-align:center;display:flex;flex-direction:column;justify-content:flex-end;height:100%}
-.pod .nm{font-weight:800;font-size:1.4em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.pod .sc{color:var(--mute)}
-.pod .blk{background:linear-gradient(#f7b32b,#c98a10);border-radius:16px 16px 0 0;display:grid;place-items:center;font-size:3em;font-weight:800;color:#0a1840;margin-top:.3em}
-.p1 .blk{height:62%}.p2 .blk{height:44%;background:linear-gradient(#e3e8f5,#a9b3cf)}.p3 .blk{height:32%;background:linear-gradient(#e7a56b,#b8743c)}
+.pod .nm{font-family:var(--head);font-weight:900;text-transform:uppercase;font-size:1.4em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pod .sc{font-family:var(--lab);font-weight:700;color:var(--salmon)}
+.pod .blk{background:linear-gradient(#f5bd4f,#d48c1c);border-radius:16px 16px 0 0;display:grid;place-items:center;font-family:var(--head);font-size:3em;font-weight:900;color:#06143a;margin-top:.3em}
+.p1 .blk{height:62%}.p2 .blk{height:44%;background:linear-gradient(#e3e8f5,#a9b3cf)}.p3 .blk{height:32%;background:linear-gradient(#f0a091,#eb7557)}
 .rest{display:grid;grid-template-columns:repeat(auto-fill,minmax(16em,1fr));gap:.6em;font-size:.85em}
-.coin{position:fixed;top:-5vh;width:2.2vw;height:2.2vw;border-radius:50%;background:radial-gradient(circle at 35% 35%,#ffe08a,#f7b32b 55%,#b9800c);animation:fall linear forwards;pointer-events:none}
+.coin{position:fixed;top:-5vh;width:2.2vw;height:2.2vw;border-radius:50%;background:radial-gradient(circle at 35% 35%,#ffe08a,#f2b33d 55%,#b9800c);animation:fall linear forwards;pointer-events:none}
 @keyframes fall{to{transform:translateY(112vh) rotate(720deg)}}
-.corner{position:fixed;left:1.2vw;bottom:1.4vh;display:flex;gap:.7em;align-items:center;background:#fff;color:#0a1840;padding:.5em;border-radius:14px;font-size:.7em;font-weight:600}
+.corner{position:fixed;left:1.2vw;bottom:1.4vh;display:flex;gap:.7em;align-items:center;background:#fff;color:#06143a;padding:.5em;border-radius:14px;border:4px solid var(--salmon);font-size:.7em;font-family:var(--lab);font-weight:700;text-transform:uppercase}
 .corner .qr{width:7.5em;height:7.5em}.corner .qr img,.corner .qr canvas{width:100%!important;height:auto!important}
-.bar-ctl{position:fixed;right:1.2vw;bottom:1.4vh;display:flex;gap:.5em;align-items:center;font-size:max(14px,.62em);background:#050c24cc;border:1px solid var(--line);border-radius:16px;padding:.5em;backdrop-filter:blur(6px)}
+.bar-ctl{position:fixed;right:1.2vw;bottom:1.4vh;display:flex;gap:.5em;align-items:center;font-size:max(14px,.62em);font-family:var(--lab);font-weight:700;background:#06143ad9;border:1px solid var(--line);border-radius:16px;padding:.5em;backdrop-filter:blur(6px)}
 .bar-ctl button{background:var(--card);color:#fff;padding:.7em 1em;min-height:44px}
-.bar-ctl .primary{background:var(--gold);color:#0a1840;font-weight:800;padding:.7em 1.4em}
+.bar-ctl .primary{background:var(--gold);color:#fff;font-weight:700;padding:.7em 1.4em;text-transform:uppercase}
 .bar-ctl .st{color:var(--mute);padding:0 .5em;white-space:nowrap}
 .clean .bar-ctl{opacity:0}.clean .bar-ctl:hover{opacity:1}
 .modal{position:fixed;inset:0;background:#000a;display:grid;place-items:center;z-index:10;font-size:16px}
@@ -126,32 +137,42 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-o
 <!-- ============ PHONE (PLAYER) ============ -->
 <style>
 #play{max-width:520px;margin:0 auto;padding:20px 18px 40px;min-height:100%;display:flex;flex-direction:column}
-.p-top{display:flex;justify-content:space-between;align-items:center;color:var(--mute);font-size:14px;gap:8px}
+.p-top{display:flex;justify-content:space-between;align-items:center;color:var(--mute);font-family:var(--lab);font-weight:500;font-size:15px;gap:8px}
 .p-top b{color:#fff}
 .p-view{flex:1;display:flex;flex-direction:column;justify-content:center;gap:14px;padding:16px 0}
-.p-view h1{font-size:32px;line-height:1.1;margin:0;font-weight:800;text-wrap:balance}
-.p-view p{margin:0;color:var(--mute);font-size:17px}
-.p-menorah{width:70%;margin:0 auto 8px}
-.p-input{font:inherit;font-size:20px;padding:16px;border-radius:14px;border:2px solid var(--line);background:#ffffff10;color:#fff;width:100%}
+.p-view h1{font-family:var(--head);font-size:30px;line-height:1.08;margin:0;font-weight:900;text-wrap:balance;text-transform:uppercase}
+.p-logo{width:68%;margin:0 auto}
+.p-view p{margin:0;color:var(--mute);font-size:16px}
+.p-view p.cap{color:var(--gold);font-size:17px}
+.p-menorah{width:58%;margin:0 auto 4px}
+.p-input{font:inherit;font-size:20px;padding:16px;border-radius:14px;border:2px solid var(--salmon);background:#06143acc;color:#fff;width:100%}
 .p-input::placeholder{color:#8f9bc4}
-.p-btn{background:var(--gold);color:#0a1840;font-weight:800;font-size:20px;padding:16px;min-height:56px}
+.p-btn{background:var(--gold);color:#fff;font-family:var(--head);font-weight:900;text-transform:uppercase;font-size:20px;padding:16px;min-height:56px}
 .p-btn:disabled{opacity:.5}
-.p-q{font-size:20px;font-weight:600;line-height:1.25}
-.p-timer{height:10px;background:#ffffff22;border-radius:99px;overflow:hidden}
+.p-q{font-family:var(--head);font-size:20px;font-weight:800;line-height:1.25}
+.p-timer{height:10px;background:#06143acc;border-radius:99px;overflow:hidden}
 .p-timer i{display:block;height:100%;background:var(--gold);width:100%}
 .p-opts{display:grid;gap:10px}
-.p-opt{display:flex;align-items:center;gap:12px;text-align:left;color:#fff;font-weight:600;font-size:18px;padding:16px;min-height:66px;box-shadow:inset 0 -5px 0 #0003;line-height:1.2}
+.p-opt{display:flex;align-items:center;gap:12px;text-align:left;color:#fff;font-family:var(--head);font-weight:700;border:2px solid #ffffff40;font-size:18px;padding:16px;min-height:66px;box-shadow:inset 0 -5px 0 #0003;line-height:1.2}
 .p-opt .sh{font-size:22px;width:26px;text-align:center;flex:none}
 .p-opt:active{transform:scale(.98)}
 .p-big{font-size:64px;line-height:1;text-align:center}
 .p-res{border-radius:20px;padding:22px;text-align:center}
-.p-res.ok{background:#1f8a4c}.p-res.no{background:#a83a3a}.p-res.none{background:var(--card)}
+.p-res{border:3px solid #ffffff40}.p-res.ok{background:#1f8a4ce6}.p-res.no{background:#b5432be6}.p-res.none{background:var(--card)}
 .p-res h1{font-size:34px}
 .p-stats{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.p-stat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;text-align:center}
-.p-stat b{display:block;font-size:28px;font-weight:800;color:var(--gold)}
-.p-stat span{color:var(--mute);font-size:14px}
+.p-stat{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:14px;text-align:center}
+.p-stat b{display:block;font-family:var(--head);font-size:28px;font-weight:900;color:var(--gold)}
+.p-stat span{font-family:var(--lab);font-weight:700;text-transform:uppercase;color:var(--salmon);font-size:14px}
 .p-note{font-size:13px;color:var(--mute);text-align:center}
+.p-fact{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:14px 16px;font-size:15px!important;color:#fff!important}
+.p-fact b{display:block;font-family:var(--lab);font-weight:700;color:var(--gold);text-transform:uppercase;font-size:14px;margin-bottom:4px}
+.p-list{display:grid;gap:6px}
+.p-row{display:grid;grid-template-columns:2em 1fr auto;gap:8px;align-items:center;background:var(--card);border:2px solid var(--line);border-radius:12px;padding:10px 12px;font-size:15px}
+.p-row.me{border-color:var(--gold);background:#eb755733}
+.p-row i{font-style:normal;font-family:var(--head);font-weight:900;color:var(--gold)}
+.p-row span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:600}
+.p-row b{font-family:var(--head);font-weight:900}
 </style>
 <div id="play" class="hide">
   <div class="p-top"><span><span class="dot" id="pDot"></span><span id="pConn">Connecting…</span></span><span id="pWho"></span></div>
@@ -161,12 +182,12 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-o
 <!-- ============ PHONE REMOTE (HOST) ============ -->
 <style>
 #remote{max-width:520px;margin:0 auto;padding:20px 18px 40px}
-#remote h1{font-size:24px;margin:8px 0}
-.r-card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin:12px 0}
+#remote h1{font-family:var(--head);font-weight:900;text-transform:uppercase;font-size:22px;margin:8px 0}
+.r-card{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:16px;margin:12px 0}
 .r-card .k{color:var(--mute);font-size:14px}
 .r-card .v{font-size:20px;font-weight:600}
-.r-ans{color:#6fe3a0;font-weight:800}
-.r-btn{width:100%;padding:20px;font-size:22px;font-weight:800;background:var(--gold);color:#0a1840;margin:8px 0;min-height:64px}
+.r-ans{color:var(--salmon);font-weight:800}
+.r-btn{width:100%;padding:20px;font-size:20px;font-family:var(--head);font-weight:900;text-transform:uppercase;background:var(--gold);color:#fff;margin:8px 0;min-height:64px}
 .r-btn.sec{background:var(--card);color:#fff;font-size:18px;border:1px solid var(--line)}
 </style>
 <div id="remote" class="hide">
@@ -229,7 +250,7 @@ const QUESTIONS = [
 ];
 const DEFAULT_SECS = 20;
 const BROKERS = ["wss://broker.hivemq.com:8884/mqtt","wss://broker.emqx.io:8084/mqtt"];
-const SHAPES = ["▲","◆","●","■"], OCLS = ["oa","ob","oc","od"], OCOL = ["#2f80ed","#f2994a","#27ae60","#eb5757"];
+const SHAPES = ["▲","◆","●","■"], OCLS = ["oa","ob","oc","od"], OCOL = ["#2f6fdc","#eb7557","#e9a23b","#7b6fd6"];
 
 /* ================== helpers ================== */
 const $ = id => document.getElementById(id);
@@ -252,6 +273,9 @@ function menorahSVG(lit=9){
   }
   return s + '<rect x="175" y="128" width="10" height="70" fill="url(#gd)"/><path d="M130 214 Q180 190 230 214Z" fill="url(#gd)"/><rect x="120" y="212" width="120" height="10" rx="5" fill="url(#gd)"/></svg>';
 }
+window.__mSVG = menorahSVG();
+const LOGO = (cls="") => `<img class="logo ${cls}" src="assets/logo.webp" alt="Chanukah in the Rockies" onerror="this.remove()">`;
+const MENORAH = (cls="") => `<img class="menorah-img ${cls}" src="assets/menorah.webp" alt="Glowing menorah" onerror="this.outerHTML=window.__mSVG">`;
 function makeQR(el, text, size){ el.innerHTML=""; if (!window.QRCode){ el.textContent = text; return; } new QRCode(el, {text, width:size, height:size, colorDark:"#0a1840", colorLight:"#ffffff", correctLevel:QRCode.CorrectLevel.M}); }
 
 /* ================== connection ================== */
@@ -299,7 +323,7 @@ function runScreen(){
   function counts(){ const c=[0,0,0,0]; Object.values(S.answers).forEach(a => c[a.c]++); return c; }
   function payload(){
     const Q = QUESTIONS[S.qi], rk = ranked(), me = {};
-    rk.forEach(p => { const a = S.answers[p.id]; me[p.id] = {s:p.s, r:p.r, a: a ? a.c : -1, lp: p.last && p.last.q===S.qi ? p.last.pts : null}; });
+    rk.forEach(p => { const a = S.answers[p.id]; me[p.id] = {n:p.n, s:p.s, r:p.r, a: a ? a.c : -1, lp: p.last && p.last.q===S.qi ? p.last.pts : null}; });
     const showO = S.phase==="question" || S.phase==="reveal";
     return {phase:S.phase, qi:S.qi, total, q: Q && S.phase!=="lobby" && S.phase!=="final" ? Q.q : null, o: showO ? Q.o : null,
       endsAt:S.endsAt, remain: Math.max(0, S.endsAt - Date.now()), dur:S.dur,
@@ -385,18 +409,18 @@ function runScreen(){
     $("sInfo").textContent = live ? `Live · ${Object.keys(S.players).length} players` : $("sInfo").textContent;
     $("corner").classList.toggle("hide", ph === "lobby" || ph === "final");
     st.classList.toggle("room", ph !== "lobby");
-    const head = `<div class="qhead"><span class="qnum">Question ${S.qi+1} of ${total}</span><span class="s-sub">Chanukah Trivia</span></div>`;
+    const head = `<div class="qhead"><span class="qnum">Question ${S.qi+1} of ${total}</span>${LOGO()}</div>`;
     if (ph === "lobby"){
       const names = Object.entries(S.players).map(([id,p]) => `<span class="chip" data-id="${esc(id)}" title="Click to remove">${esc(p.n)}</span>`).join("");
-      st.innerHTML = `<div class="lobby"><div><h1 class="s-title">Chanukah Trivia</h1><p class="s-sub">${total} questions · ${S.secs} seconds each · fastest right answers score most</p>
-        ${menorahSVG()}<div class="count">${Object.keys(S.players).length} player${Object.keys(S.players).length===1?"":"s"} joined</div><div class="chips">${names || '<span class="s-sub">Waiting for the first player…</span>'}</div></div>
+      st.innerHTML = `<div class="lobby"><div>${LOGO()}<h1 class="s-title">Chanukah Trivia</h1><p class="s-sub">${total} questions · ${S.secs} seconds each · fastest right answers score most</p>
+        ${MENORAH()}<div class="count">${Object.keys(S.players).length} player${Object.keys(S.players).length===1?"":"s"} joined</div><div class="chips">${names || '<span class="s-sub">Waiting for the first player…</span>'}</div></div>
         <div class="qrcard"><div class="qr" id="qrBig"></div><h2>Scan to play</h2><div class="url">${esc(playUrl(S.code).replace(/^https?:\/\//,""))}</div></div></div>`;
       makeQR($("qrBig"), playUrl(S.code), 600);
       st.querySelectorAll(".chip[data-id]").forEach(ch => ch.onclick = () => kick(ch.dataset.id));
     } else if (ph === "ready"){
-      st.innerHTML = `<div class="ready">${head}<div class="qtext">${esc(Q.q)}</div><p class="hint">Get your phones ready…</p></div>`;
+      st.innerHTML = `<div class="ready">${head}<div class="qtext">${esc(Q.q)}</div><p class="hint">Get your phones ready…</p>${MENORAH()}</div>`;
     } else if (ph === "question"){
-      st.innerHTML = `${head}<div class="qhead"><div class="qtext">${esc(Q.q)}</div><div class="ring"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="44" fill="none" stroke="#ffffff22" stroke-width="9"/><circle id="arc" cx="50" cy="50" r="44" fill="none" stroke="#f7b32b" stroke-width="9" stroke-linecap="round" stroke-dasharray="276.5" stroke-dashoffset="0"/></svg><b id="secs">${S.secs}</b></div></div>
+      st.innerHTML = `${head}<div class="qhead"><div class="qtext">${esc(Q.q)}</div><div class="ring"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="44" fill="none" stroke="#ffffff22" stroke-width="9"/><circle id="arc" cx="50" cy="50" r="44" fill="none" stroke="#eb7557" stroke-width="9" stroke-linecap="round" stroke-dasharray="276.5" stroke-dashoffset="0"/></svg><b id="secs">${S.secs}</b></div></div>
         <div class="opts">${Q.o.map((o,i) => `<div class="opt ${OCLS[i]}"><span class="sh">${SHAPES[i]}</span><span>${esc(o)}</span></div>`).join("")}</div><div class="answered" id="answered"></div>`;
       drawAnswered(); tick();
     } else if (ph === "reveal"){
@@ -413,7 +437,7 @@ function runScreen(){
       requestAnimationFrame(() => requestAnimationFrame(() => st.querySelectorAll(".fill").forEach(el => el.style.width = el.dataset.w + "%")));
     } else if (ph === "final"){
       const rk = ranked(), p = i => rk[i] ? `<div class="nm">${esc(rk[i].n)}</div><div class="sc">${rk[i].s.toLocaleString()} pts</div>` : `<div class="nm">&nbsp;</div><div class="sc">&nbsp;</div>`;
-      st.innerHTML = `<h1 class="s-title" style="text-align:center">Chag Sameach! Final results</h1>
+      st.innerHTML = `<div style="display:flex;justify-content:center">${LOGO()}</div><h1 class="s-title" style="text-align:center;font-size:2em">Chag Sameach! Final results</h1>
         <div class="podium"><div class="pod p2">${p(1)}<div class="blk">2</div></div><div class="pod p1">${p(0)}<div class="blk">1</div></div><div class="pod p3">${p(2)}<div class="blk">3</div></div></div>
         <div class="rest">${rk.slice(3,15).map(x => `<div class="row" style="grid-template-columns:2.2em 1fr auto"><span class="rk">${x.r}</span><span class="nm">${esc(x.n)}</span><span class="sc">${x.s.toLocaleString()}</span></div>`).join("")}</div>`;
       if (lastPhaseDrawn !== "final") gelt();
@@ -481,10 +505,12 @@ function runPlayer(){
   setTimeout(() => { if (!st) draw(); }, 5000);
 
   function nameForm(){
-    v.innerHTML = `${menorahSVG().replace('class="menorah"','class="p-menorah"')}<h1>Chanukah Trivia</h1><p>Pick a name for the leaderboard.</p>
+    v.innerHTML = `${LOGO("p-logo")}${MENORAH("p-menorah")}<h1>Chanukah Trivia</h1><p>Pick a name for the leaderboard.</p>
       <form id="f"><input class="p-input" id="nm" maxlength="20" placeholder="Your name" autocomplete="nickname" value="${esc(me.name)}" required><div style="height:10px"></div><button class="p-btn" style="width:100%">Join game</button></form>`;
     $("f").onsubmit = e => { e.preventDefault(); const n = $("nm").value.replace(/\s+/g," ").trim().slice(0,20); if (!n) return; me.name = n; store.set(KEY, me); who(); join(); draw(); };
   }
+  function list(n){ const b = (st.board||[]).slice(0,n); if (!b.length) return ""; let r = 0, prev = null;
+    return `<div class="p-list">${b.map(([nm,sc],i) => { if (sc !== prev){ r = i+1; prev = sc; } return `<div class="p-row${st.me&&st.me[id]&&nm===st.me[id].n?" me":""}"><i>${r}</i><span>${esc(nm)}</span><b>${sc.toLocaleString()}</b></div>`; }).join("")}</div>`; }
   function stats(x){ return x ? `<div class="p-stats"><div class="p-stat"><b>${x.s.toLocaleString()}</b><span>points</span></div><div class="p-stat"><b>#${x.r}</b><span>of ${st.n}</span></div></div>` : ""; }
   function draw(){
     who();
@@ -495,8 +521,8 @@ function runPlayer(){
     const x = st.me && st.me[id];
     if (!x){ v.innerHTML = `<div class="p-big">🕎</div><h1>Joining…</h1><p>Hang on a second.</p>`; return; }
     const ph = st.phase;
-    if (ph === "lobby"){ v.innerHTML = `${menorahSVG().replace('class="menorah"','class="p-menorah"')}<h1>You're in, ${esc(me.name)}!</h1><p>Watch the big screen. The game starts soon.</p><p class="p-note">${st.n} player${st.n===1?"":"s"} so far</p>`; }
-    else if (ph === "ready"){ v.innerHTML = `<p>Question ${st.qi+1} of ${st.total}</p><h1>Look at the big screen!</h1><p>The answers appear here when the timer starts.</p>${stats(x)}`; }
+    if (ph === "lobby"){ v.innerHTML = `${LOGO("p-logo")}${MENORAH("p-menorah")}<h1>You're in, ${esc(me.name)}!</h1><p>Watch the big screen. The game starts soon.</p><p class="p-note">${st.n} player${st.n===1?"":"s"} so far</p>`; }
+    else if (ph === "ready"){ v.innerHTML = `<p class="cap">Question ${st.qi+1} of ${st.total}</p><div class="p-q" style="font-size:24px">${esc(st.q)}</div><p>Get ready. The answers appear when the timer starts.</p>${stats(x)}`; }
     else if (ph === "question"){
       const mine = x.a >= 0 ? x.a : (sentFor === st.qi ? sentChoice : -1);
       if (mine >= 0){ v.innerHTML = `<p>Question ${st.qi+1} of ${st.total}</p><div class="p-opt ${OCLS[mine]}" style="border-radius:14px"><span class="sh">${SHAPES[mine]}</span><span>${esc(st.o[mine])}</span></div><h1>Locked in!</h1><p>Wait for the timer to see if you got it.</p>`; return; }
@@ -507,10 +533,10 @@ function runPlayer(){
     }
     else if (ph === "reveal"){
       const ok = x.a === st.correct, none = x.a < 0;
-      v.innerHTML = `<div class="p-res ${none?"none":ok?"ok":"no"}"><div class="p-big">${none?"⏱":ok?"✓":"✗"}</div><h1>${none?"Too slow!":ok?"Correct!":"Not this time"}</h1><p style="color:#fff">${ok?"+"+(x.lp||0)+" points":"Answer: "+esc(st.o[st.correct])}</p></div>${stats(x)}`;
+      v.innerHTML = `<div class="p-res ${none?"none":ok?"ok":"no"}"><div class="p-big">${none?"⏱":ok?"✓":"✗"}</div><h1>${none?"Too slow!":ok?"Correct!":"Not this time"}</h1><p style="color:#fff">${ok?"+"+(x.lp||0)+" points":"Answer: "+esc(st.o[st.correct])}</p></div>${stats(x)}${st.fact?`<p class="p-fact"><b>Did you know?</b>${esc(st.fact)}</p>`:""}`;
     }
-    else if (ph === "board"){ v.innerHTML = `<p>After question ${st.qi+1} of ${st.total}</p><h1>${x.r===1?"You're in the lead!":x.r<=3?"You're in the top 3!":"Keep going!"}</h1>${stats(x)}`; }
-    else if (ph === "final"){ v.innerHTML = `<div class="p-big">${x.r===1?"🏆":x.r<=3?"🥇":"🕎"}</div><h1>You finished #${x.r} of ${st.n}</h1>${stats(x)}<p>Chag Sameach! Happy Chanukah!</p>`; }
+    else if (ph === "board"){ v.innerHTML = `<p class="cap">After question ${st.qi+1} of ${st.total}</p><h1>${x.r===1?"You're in the lead!":x.r<=3?"You're in the top 3!":"Keep going!"}</h1>${stats(x)}${list(5)}`; }
+    else if (ph === "final"){ v.innerHTML = `${LOGO("p-logo")}<h1>You finished #${x.r} of ${st.n}</h1>${stats(x)}${list(3)}<p>Chag Sameach! Happy Chanukah!</p>`; }
   }
   function bar(){ const el = $("bar"); if (!el || !st || st.phase !== "question") return; const left = Math.max(0, deadline - Date.now()); el.style.width = (left / st.dur * 100) + "%"; if (left > 0) requestAnimationFrame(bar); }
   draw();
