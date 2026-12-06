@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chanukah Trivia</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE festive night party, read from the back of a hall
+   IDEA a menorah glowing in a dark window
+   PICTURE lit menorah, gold flames on deep blue
+   COLOUR night blue, flame gold, white; four answer colours with shapes
+   TYPE Rubik 800 titles, Rubik body; LAYOUT projector = one big stage, phone = one column */
+:root{--bg:#0a1840;--bg2:#13286b;--ink:#fff;--mute:#aab6dd;--gold:#f7b32b;--card:#ffffff14;--line:#ffffff26;
+--a:#2f80ed;--b:#f2994a;--c:#27ae60;--d:#eb5757}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%}
+body{background:radial-gradient(ellipse at 50% -10%,var(--bg2),var(--bg) 60%,#050c24);color:var(--ink);font:16px/1.45 Rubik,system-ui,sans-serif;overflow-x:hidden}
+button{font:inherit;cursor:pointer;border:0;border-radius:14px}
+button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.hide{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.flame{transform-origin:50% 100%;animation:flick 1.6s ease-in-out infinite alternate}
+.flame:nth-child(2n){animation-duration:1.2s}.flame:nth-child(3n){animation-duration:1.9s}
+@keyframes flick{0%{transform:scale(1,1)}50%{transform:scale(.92,1.08) rotate(-3deg)}100%{transform:scale(1.04,.95) rotate(2deg)}}
+.dot{display:inline-block;width:.6em;height:.6em;border-radius:50%;background:#e74c3c;margin-right:.4em;vertical-align:middle}
+.dot.on{background:#2ecc71}
+</style>
+</head>
+<body>
+
+<!-- ============ PROJECTOR SCREEN ============ -->
+<style>
+#screen{position:fixed;inset:0;display:flex;flex-direction:column;font-size:min(2.1vw,3.6vh)}
+#stage{flex:1;display:flex;flex-direction:column;padding:3vh 4vw 2vh;min-height:0}
+#stage.room{padding-bottom:calc(2.4vh + 6.2em)}
+.s-title{font-weight:800;font-size:2.6em;line-height:1.05;margin:0;text-wrap:balance}
+.s-sub{color:var(--mute);font-size:1em;margin:.3em 0 0}
+.lobby{flex:1;display:grid;grid-template-columns:1.25fr 1fr;gap:4vw;align-items:center;min-height:0}
+.lobby .menorah{width:100%;max-height:34vh;margin:2vh 0}
+.qrcard{background:#fff;color:#0a1840;border-radius:28px;padding:3.5vh 2.5vw;text-align:center;box-shadow:0 20px 60px #0008}
+.qrcard .qr{width:min(30vw,46vh);aspect-ratio:1;margin:0 auto}
+.qrcard .qr img,.qrcard .qr canvas{width:100%!important;height:auto!important;display:block}
+.qrcard h2{margin:.2em 0 .1em;font-size:1.6em;font-weight:800}
+.qrcard .url{font-size:.8em;color:#44507a;word-break:break-all}
+.chips{display:flex;flex-wrap:wrap;gap:.4em;max-height:24vh;overflow:hidden}
+.chip{background:var(--card);border:1px solid var(--line);padding:.25em .7em;border-radius:99px;font-size:.85em;animation:pop .35s ease-out}
+.admin .chip{cursor:pointer}.admin .chip:hover{background:#eb575755;text-decoration:line-through}
+@keyframes pop{from{transform:scale(.6);opacity:0}}
+.count{font-size:1.4em;font-weight:800;color:var(--gold);margin:.4em 0}
+.qhead{display:flex;justify-content:space-between;align-items:center;gap:2vw}
+.qnum{color:var(--gold);font-weight:800;font-size:1.1em}
+.qtext{font-weight:800;font-size:2.3em;line-height:1.12;margin:.4em 0 .6em;text-wrap:balance}
+.ready .qtext{font-size:3em;margin-top:12vh;text-align:center}
+.ready .hint{text-align:center;color:var(--mute);font-size:1.2em}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:1.6vh 1.4vw;flex:1;max-height:46vh}
+.opt{display:flex;align-items:center;gap:.7em;padding:0 1em;border-radius:20px;font-weight:600;font-size:1.35em;line-height:1.15;color:#fff;box-shadow:inset 0 -6px 0 #0003}
+.opt .sh{font-size:1.2em;flex:none;width:1.3em;text-align:center}
+.oa{background:var(--a)}.ob{background:var(--b)}.oc{background:var(--c)}.od{background:var(--d)}
+.ring{position:relative;width:7em;height:7em;flex:none}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring b{position:absolute;inset:0;display:grid;place-items:center;font-size:2.4em;font-weight:800}
+.answered{color:var(--mute);font-size:1em;margin-top:1.2vh;text-align:right}
+.reveal{flex:1;display:grid;grid-template-columns:1fr 1.1fr;grid-template-rows:minmax(0,1fr);gap:3vw;min-height:0;align-items:stretch}
+.correct{background:#fff;color:#0a1840;border-radius:24px;padding:3vh 2vw;display:flex;flex-direction:column;justify-content:center}
+.correct small{font-weight:600;color:#27ae60;font-size:.9em;letter-spacing:.02em}
+.correct .ans{font-size:2.2em;font-weight:800;line-height:1.1;margin:.2em 0 .5em;display:flex;gap:.4em;align-items:center}
+.correct .fact{font-size:.95em;color:#36406a;border-top:2px solid #e6e9f5;padding-top:.8em}
+.chart{display:flex;gap:1.4vw;height:100%;min-height:0}
+.bar{flex:1;display:flex;flex-direction:column;align-items:center;height:100%;gap:.4vh;min-height:0}
+.bar .track{flex:1;width:100%;position:relative;min-height:0}
+.bar .col{position:absolute;left:0;right:0;bottom:0;border-radius:14px 14px 4px 4px;transition:height .9s cubic-bezier(.2,.8,.2,1);min-height:6px}
+.bar .num{font-weight:800;font-size:1.5em}
+.bar .pct{color:var(--mute);font-size:.8em}
+.bar .lab{font-size:.75em;text-align:center;line-height:1.15;height:2.4em;overflow:hidden;color:var(--mute)}
+.bar.dim .col{opacity:.28}.bar.win .lab{color:#fff;font-weight:600}
+.bar.win .col::after{content:"✓";position:absolute;top:-.1em;left:0;right:0;text-align:center;font-weight:800;font-size:1.6em;color:#fff}
+.board{flex:1;display:flex;flex-direction:column;gap:1vh;margin-top:2vh;min-height:0}
+.row{display:grid;grid-template-columns:2.2em 1fr auto auto;align-items:center;gap:1em;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:.45em 1em;font-size:1.05em;position:relative;overflow:hidden}
+.row .fill{position:absolute;inset:0 auto 0 0;background:linear-gradient(90deg,#f7b32b33,#f7b32b10);transition:width 1s ease-out;z-index:0}
+.row>*:not(.fill){position:relative;z-index:1}
+.row .rk{font-weight:800;color:var(--gold)}.row .nm{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row .pl{color:#6fe3a0;font-size:.8em}.row .sc{font-weight:800;text-align:right;min-width:4em}
+.podium{display:flex;justify-content:center;align-items:flex-end;gap:2vw;margin:3vh 0 2vh;flex:1;max-height:48vh}
+.pod{width:22%;text-align:center;display:flex;flex-direction:column;justify-content:flex-end;height:100%}
+.pod .nm{font-weight:800;font-size:1.4em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pod .sc{color:var(--mute)}
+.pod .blk{background:linear-gradient(#f7b32b,#c98a10);border-radius:16px 16px 0 0;display:grid;place-items:center;font-size:3em;font-weight:800;color:#0a1840;margin-top:.3em}
+.p1 .blk{height:62%}.p2 .blk{height:44%;background:linear-gradient(#e3e8f5,#a9b3cf)}.p3 .blk{height:32%;background:linear-gradient(#e7a56b,#b8743c)}
+.rest{display:grid;grid-template-columns:repeat(auto-fill,minmax(16em,1fr));gap:.6em;font-size:.85em}
+.coin{position:fixed;top:-5vh;width:2.2vw;height:2.2vw;border-radius:50%;background:radial-gradient(circle at 35% 35%,#ffe08a,#f7b32b 55%,#b9800c);animation:fall linear forwards;pointer-events:none}
+@keyframes fall{to{transform:translateY(112vh) rotate(720deg)}}
+.corner{position:fixed;left:1.2vw;bottom:1.4vh;display:flex;gap:.7em;align-items:center;background:#fff;color:#0a1840;padding:.5em;border-radius:14px;font-size:.7em;font-weight:600}
+.corner .qr{width:7.5em;height:7.5em}.corner .qr img,.corner .qr canvas{width:100%!important;height:auto!important}
+.bar-ctl{position:fixed;right:1.2vw;bottom:1.4vh;display:flex;gap:.5em;align-items:center;font-size:max(14px,.62em);background:#050c24cc;border:1px solid var(--line);border-radius:16px;padding:.5em;backdrop-filter:blur(6px)}
+.bar-ctl button{background:var(--card);color:#fff;padding:.7em 1em;min-height:44px}
+.bar-ctl .primary{background:var(--gold);color:#0a1840;font-weight:800;padding:.7em 1.4em}
+.bar-ctl .st{color:var(--mute);padding:0 .5em;white-space:nowrap}
+.clean .bar-ctl{opacity:0}.clean .bar-ctl:hover{opacity:1}
+.modal{position:fixed;inset:0;background:#000a;display:grid;place-items:center;z-index:10;font-size:16px}
+.mbox{background:#fff;color:#0a1840;border-radius:20px;padding:24px;width:min(440px,92vw);max-height:92vh;overflow:auto}
+.mbox h3{margin:0 0 12px;font-size:22px}
+.mbox label{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:12px 0}
+.mbox input[type=number]{width:90px;font:inherit;font-size:16px;padding:8px;border:2px solid #cfd5ea;border-radius:10px}
+.mbox input[type=checkbox]{width:22px;height:22px}
+.mbox .btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.mbox button{background:#e8ecf8;color:#0a1840;padding:12px 16px;font-weight:600}
+.mbox button.warn{background:#fde2e2;color:#a11}
+.mbox button.go{background:#0a1840;color:#fff}
+.mbox .qr{width:220px;margin:8px auto}
+.mbox p{margin:6px 0;font-size:14px;color:#44507a}
+</style>
+<div id="screen" class="hide">
+  <div id="stage"></div>
+  <div class="corner hide" id="corner"><div class="qr" id="qrSmall"></div><div>Join late?<br>Scan to play</div></div>
+  <div class="bar-ctl" id="ctl">
+    <span class="st"><span class="dot" id="sDot"></span><span id="sInfo">Connecting…</span></span>
+    <button id="bSettings" title="Settings (S)">Settings</button>
+    <button id="bRemote" title="Control from your phone">Phone remote</button>
+    <button id="bSecond" class="hide"></button>
+    <button id="bPrimary" class="primary">Start game</button>
+  </div>
+</div>
+
+<!-- ============ PHONE (PLAYER) ============ -->
+<style>
+#play{max-width:520px;margin:0 auto;padding:20px 18px 40px;min-height:100%;display:flex;flex-direction:column}
+.p-top{display:flex;justify-content:space-between;align-items:center;color:var(--mute);font-size:14px;gap:8px}
+.p-top b{color:#fff}
+.p-view{flex:1;display:flex;flex-direction:column;justify-content:center;gap:14px;padding:16px 0}
+.p-view h1{font-size:32px;line-height:1.1;margin:0;font-weight:800;text-wrap:balance}
+.p-view p{margin:0;color:var(--mute);font-size:17px}
+.p-menorah{width:70%;margin:0 auto 8px}
+.p-input{font:inherit;font-size:20px;padding:16px;border-radius:14px;border:2px solid var(--line);background:#ffffff10;color:#fff;width:100%}
+.p-input::placeholder{color:#8f9bc4}
+.p-btn{background:var(--gold);color:#0a1840;font-weight:800;font-size:20px;padding:16px;min-height:56px}
+.p-btn:disabled{opacity:.5}
+.p-q{font-size:20px;font-weight:600;line-height:1.25}
+.p-timer{height:10px;background:#ffffff22;border-radius:99px;overflow:hidden}
+.p-timer i{display:block;height:100%;background:var(--gold);width:100%}
+.p-opts{display:grid;gap:10px}
+.p-opt{display:flex;align-items:center;gap:12px;text-align:left;color:#fff;font-weight:600;font-size:18px;padding:16px;min-height:66px;box-shadow:inset 0 -5px 0 #0003;line-height:1.2}
+.p-opt .sh{font-size:22px;width:26px;text-align:center;flex:none}
+.p-opt:active{transform:scale(.98)}
+.p-big{font-size:64px;line-height:1;text-align:center}
+.p-res{border-radius:20px;padding:22px;text-align:center}
+.p-res.ok{background:#1f8a4c}.p-res.no{background:#a83a3a}.p-res.none{background:var(--card)}
+.p-res h1{font-size:34px}
+.p-stats{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.p-stat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;text-align:center}
+.p-stat b{display:block;font-size:28px;font-weight:800;color:var(--gold)}
+.p-stat span{color:var(--mute);font-size:14px}
+.p-note{font-size:13px;color:var(--mute);text-align:center}
+</style>
+<div id="play" class="hide">
+  <div class="p-top"><span><span class="dot" id="pDot"></span><span id="pConn">Connecting…</span></span><span id="pWho"></span></div>
+  <div class="p-view" id="pView"></div>
+</div>
+
+<!-- ============ PHONE REMOTE (HOST) ============ -->
+<style>
+#remote{max-width:520px;margin:0 auto;padding:20px 18px 40px}
+#remote h1{font-size:24px;margin:8px 0}
+.r-card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin:12px 0}
+.r-card .k{color:var(--mute);font-size:14px}
+.r-card .v{font-size:20px;font-weight:600}
+.r-ans{color:#6fe3a0;font-weight:800}
+.r-btn{width:100%;padding:20px;font-size:22px;font-weight:800;background:var(--gold);color:#0a1840;margin:8px 0;min-height:64px}
+.r-btn.sec{background:var(--card);color:#fff;font-size:18px;border:1px solid var(--line)}
+</style>
+<div id="remote" class="hide">
+  <div class="p-top"><span><span class="dot" id="rDot"></span><span id="rConn">Connecting…</span></span><span>Host remote</span></div>
+  <h1 id="rPhase">Waiting for the big screen…</h1>
+  <div class="r-card"><div class="k" id="rQn">Question</div><div class="v" id="rQ">–</div><div class="k" style="margin-top:8px">Correct answer</div><div class="r-ans" id="rA">–</div></div>
+  <div class="r-card"><div class="k">Players / answered this round</div><div class="v" id="rN">–</div></div>
+  <button class="r-btn" id="rPrimary" disabled>…</button>
+  <button class="r-btn sec hide" id="rSecond"></button>
+  <p class="p-note">Your phone controls the projector. Keep this link to yourself.</p>
+</div>
+
+<div id="modal" class="modal hide"><div class="mbox" id="mbox"></div></div>
+
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <linearGradient id="fl" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#ff8a00"/><stop offset=".6" stop-color="#ffd24a"/><stop offset="1" stop-color="#fff6c8"/></linearGradient>
+    <linearGradient id="gd" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#b9800c"/><stop offset=".5" stop-color="#ffd36b"/><stop offset="1" stop-color="#b9800c"/></linearGradient>
+    <radialGradient id="glow"><stop offset="0" stop-color="#ffcc55" stop-opacity=".55"/><stop offset="1" stop-color="#ffcc55" stop-opacity="0"/></radialGradient>
+  </defs>
+</svg>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/mqtt@5.16.1/dist/mqtt.min.js"></script>
+<script>
+{
+/* ================== QUESTIONS (edit here) ==================
+   a = index of the correct option (0-3). Facts from Chabad.org. */
+const QUESTIONS = [
+ {q:"What does the word “Chanukah” mean?", o:["Lights","Dedication","Miracle","Freedom"], a:1,
+  f:"Chanukah means “dedication”: the Maccabees rededicated the Holy Temple in Jerusalem."},
+ {q:"How many flames does a Chanukah menorah hold?", o:["7","8","9","10"], a:2,
+  f:"Eight for the eight nights, plus one more: the helper candle that lights the others."},
+ {q:"What is the helper candle that lights the others called?", o:["The Shofar","The Shamash","The Shabbat","The Shalom"], a:1,
+  f:"Shamash means “attendant”. It sits apart from the other eight flames."},
+ {q:"The Maccabees found pure olive oil for the Temple menorah. How much?", o:["Enough for one day","Enough for three days","Enough for a month","None at all"], a:0,
+  f:"One small sealed jar, enough for one day. It burned for eight days, until new pure oil was ready."},
+ {q:"Who led the small Jewish army against a much bigger one?", o:["King David","Samson","Judah the Maccabee","Moses"], a:2,
+  f:"Judah the Maccabee, son of the old priest Mattityahu, led a small, poorly armed band to victory."},
+ {q:"Who were the Maccabees fighting?", o:["The Romans","The Syrian-Greeks","The Egyptians","The Babylonians"], a:1,
+  f:"The Seleucid Syrian-Greeks tried to force Greek culture and beliefs on the Jewish people."},
+ {q:"In Israel, what fried treat is the Chanukah favorite?", o:["Rugelach","Hamantaschen","Sufganiyot (jelly doughnuts)","Babka"], a:2,
+  f:"Fried foods recall the miracle of the oil: latkes, and in Israel, jelly-filled sufganiyot."},
+ {q:"The letters on a dreidel stand for…", o:["Happy Chanukah to all","A great miracle happened there","Light up the night","Spin, win, give, take"], a:1,
+  f:"Nun, Gimmel, Hei, Shin: “Nes Gadol Hayah Sham”, a great miracle happened there."},
+ {q:"Which Hebrew letter is NOT on a dreidel?", o:["Nun","Gimmel","Aleph","Shin"], a:2,
+  f:"A dreidel has Nun, Gimmel, Hei and Shin. No Aleph."},
+ {q:"Chanukah starts on the 25th of which Hebrew month?", o:["Nisan","Tishrei","Adar","Kislev"], a:3,
+  f:"Chanukah begins on the eve of 25 Kislev and lasts eight days, usually in December."},
+ {q:"Before potatoes reached Europe, Chanukah pancakes were often made from…", o:["Cheese","Rice","Corn","Apples"], a:0,
+  f:"Cheese pancakes recall Judith, who served a Greek general a dairy meal and saved her town."},
+ {q:"Not counting the helper candle, how many candles are lit over all eight nights?", o:["8","24","36","44"], a:2,
+  f:"1+2+3+…+8 = 36. Add the helper candle each night and it's 44."},
+ {q:"How do we light the candles each night?", o:["Oldest candle first","Newest candle first","Middle out","Any order"], a:1,
+  f:"Candles are added from right to left, and the newest one, on the left, is lit first."},
+ {q:"In 1993, an astronaut brought a dreidel and a menorah on board…", o:["Apollo 11","The International Space Station","Space Shuttle Endeavour","A Mars rover"], a:2,
+  f:"Astronaut Jeffrey Hoffman took them on Endeavour while fixing the Hubble telescope. No lighting in zero gravity, though!"},
+ {q:"Chanukah can begin on any day of the week except…", o:["Monday","Tuesday","Friday","Sunday"], a:1,
+  f:"Because the month before it can have 29 or 30 days, Chanukah never starts on a Tuesday."}
+];
+const DEFAULT_SECS = 20;
+const BROKERS = ["wss://broker.hivemq.com:8884/mqtt","wss://broker.emqx.io:8084/mqtt"];
+const SHAPES = ["▲","◆","●","■"], OCLS = ["oa","ob","oc","od"], OCOL = ["#2f80ed","#f2994a","#27ae60","#eb5757"];
+
+/* ================== helpers ================== */
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const rnd = (n, abc="ABCDEFGHJKLMNPQRSTUVWXYZ23456789") => Array.from(crypto.getRandomValues(new Uint8Array(n)), b => abc[b % abc.length]).join("");
+const h53 = (str, seed=0) => {let h1=0xdeadbeef^seed,h2=0x41c6ce57^seed;for(let i=0;i<str.length;i++){const ch=str.charCodeAt(i);h1=Math.imul(h1^ch,2654435761);h2=Math.imul(h2^ch,1597334677);}h1=Math.imul(h1^(h1>>>16),2246822507);h1^=Math.imul(h2^(h2>>>13),3266489909);h2=Math.imul(h2^(h2>>>16),2246822507);h2^=Math.imul(h1^(h1>>>13),3266489909);return (4294967296*(2097151&h2)+(h1>>>0)).toString(36);};
+const store = {get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}}, set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}, del(k){try{localStorage.removeItem(k)}catch(e){}}};
+const params = new URLSearchParams(location.search);
+const brokerParam = params.get("broker");
+const topics = code => { const b = "chanukahtrivia/v1/" + code + "/"; return {state:b+"state", join:b+"join", ans:b+"ans", ctl:b+"ctl"}; };
+const baseUrl = location.origin + location.pathname;
+const playUrl = code => baseUrl + "?g=" + code + (brokerParam ? "&broker=" + encodeURIComponent(brokerParam) : "");
+function menorahSVG(lit=9){
+  let s = '<svg viewBox="0 0 360 230" class="menorah" role="img" aria-label="Lit menorah"><ellipse cx="180" cy="40" rx="190" ry="60" fill="url(#glow)"/>';
+  for (let i=0;i<9;i++){
+    const x = 28 + i*38, sh = i===4, top = sh ? 34 : 62;
+    if (!sh){ const r=(180-x); s += `<path d="M${x} 128 Q${x} ${128+Math.abs(r)*.55} 180 ${128+Math.abs(r)*.55+8}" fill="none" stroke="url(#gd)" stroke-width="7" stroke-linecap="round"/>`; }
+    s += `<rect x="${x-7}" y="${top}" width="14" height="${128-top}" rx="3" fill="${sh?'#fff':'#e9eefc'}"/><rect x="${x-10}" y="126" width="20" height="7" rx="3" fill="url(#gd)"/>`;
+    if (i < lit || sh) s += `<g transform="translate(${x} ${top-2})"><path class="flame" d="M0 0 C-9 -10 -6 -22 0 -32 C6 -22 9 -10 0 0Z" fill="url(#fl)"/></g>`;
+  }
+  return s + '<rect x="175" y="128" width="10" height="70" fill="url(#gd)"/><path d="M130 214 Q180 190 230 214Z" fill="url(#gd)"/><rect x="120" y="212" width="120" height="10" rx="5" fill="url(#gd)"/></svg>';
+}
+function makeQR(el, text, size){ el.innerHTML=""; if (!window.QRCode){ el.textContent = text; return; } new QRCode(el, {text, width:size, height:size, colorDark:"#0a1840", colorLight:"#ffffff", correctLevel:QRCode.CorrectLevel.M}); }
+
+/* ================== connection ================== */
+function connect(subs, onMsg, onStatus, onReady){
+  if (!window.mqtt){ onStatus(false, "Couldn't load the live connection. Check the internet and reload."); return null; }
+  const url = brokerParam || BROKERS[0];
+  const c = mqtt.connect(url, {clientId:"cht_"+rnd(10).toLowerCase(), clean:true, reconnectPeriod:2000, connectTimeout:8000, keepalive:30});
+  c.on("connect", () => { c.subscribe(subs, {qos:1}); onStatus(true, "Live"); onReady && onReady(); });
+  c.on("reconnect", () => onStatus(false, "Reconnecting…"));
+  c.on("offline", () => onStatus(false, "Offline, retrying…"));
+  c.on("error", () => onStatus(false, "Connection problem, retrying…"));
+  c.on("message", (t, buf, pkt) => { let m; try { m = JSON.parse(buf.toString()); } catch(e){ return; } onMsg(t, m, pkt); });
+  return c;
+}
+const send = (c, t, m, opts={qos:1}) => { if (c && c.connected) c.publish(t, JSON.stringify(m), opts); };
+
+/* ================== shared phase logic ================== */
+function primaryFor(phase, qi, total){
+  return ({lobby:["next","Start game"], ready:["next","Start timer"], question:["end","End timer now"], reveal:["next","Show leaderboard"],
+    board: qi < total-1 ? ["next","Next question"] : ["next","Final results"], final:["restart","Play again"]})[phase] || ["next","Next"];
+}
+
+const mode = params.get("g") ? (params.get("k") ? "remote" : "play") : "screen";
+if (mode === "screen") runScreen(); else if (mode === "play") runPlayer(); else runRemote();
+
+/* =================================================================
+   PROJECTOR SCREEN — keeps the game, runs the timer, scores answers
+   ================================================================= */
+function runScreen(){
+  $("screen").classList.remove("hide");
+  document.body.classList.add("admin");
+  let S = store.get("cht_host");
+  const fresh = () => ({code:rnd(5), key:rnd(12), phase:"lobby", qi:-1, secs:DEFAULT_SECS, autoEnd:true, endsAt:0, dur:0, players:{}, answers:{}, gone:[]});
+  if (!S || !S.code) S = fresh();
+  const save = () => store.set("cht_host", S);
+  let T = topics(S.code), client = null, live = false, pubTimer = null, lastPhaseDrawn = "";
+  const total = QUESTIONS.length;
+
+  function ranked(){
+    const arr = Object.entries(S.players).map(([id,p]) => ({id, n:p.n, s:p.s, last:p.last}));
+    arr.sort((x,y) => y.s - x.s || x.n.localeCompare(y.n));
+    let r = 0, prev = null; arr.forEach((p,i) => { if (p.s !== prev){ r = i+1; prev = p.s; } p.r = r; });
+    return arr;
+  }
+  function counts(){ const c=[0,0,0,0]; Object.values(S.answers).forEach(a => c[a.c]++); return c; }
+  function payload(){
+    const Q = QUESTIONS[S.qi], rk = ranked(), me = {};
+    rk.forEach(p => { const a = S.answers[p.id]; me[p.id] = {s:p.s, r:p.r, a: a ? a.c : -1, lp: p.last && p.last.q===S.qi ? p.last.pts : null}; });
+    const showO = S.phase==="question" || S.phase==="reveal";
+    return {phase:S.phase, qi:S.qi, total, q: Q && S.phase!=="lobby" && S.phase!=="final" ? Q.q : null, o: showO ? Q.o : null,
+      endsAt:S.endsAt, remain: Math.max(0, S.endsAt - Date.now()), dur:S.dur,
+      correct: S.phase==="reveal" ? Q.a : null, counts: S.phase==="reveal" ? counts() : null, fact: S.phase==="reveal" ? Q.f : null,
+      n: rk.length, answered: Object.keys(S.answers).length, board: rk.slice(0,10).map(p => [p.n,p.s]), me, gone:S.gone, ts:Date.now()};
+  }
+  function publish(now){
+    clearTimeout(pubTimer);
+    const go = () => send(client, T.state, payload(), {qos:1, retain:true});
+    if (now) go(); else pubTimer = setTimeout(go, 350);
+  }
+  function update(now=true){ save(); render(); publish(now); }
+
+  function startConn(){
+    if (client) client.end(true);
+    client = connect([T.join, T.ans, T.ctl], onMsg, (ok, txt) => { live = ok; $("sDot").classList.toggle("on", ok); $("sInfo").textContent = ok ? `Live · ${Object.keys(S.players).length} players` : txt; }, () => publish(true));
+  }
+  function onMsg(t, m){
+    if (t === T.join){
+      const tok = String(m.tok||""); if (tok.length < 8) return;
+      const id = h53(tok); if (S.gone.includes(id)) return;
+      let n = String(m.n||"").replace(/\s+/g," ").trim().slice(0,20); if (!n) return;
+      if (!S.players[id]){
+        const taken = new Set(Object.values(S.players).map(p => p.n.toLowerCase()));
+        let base = n, k = 2; while (taken.has(n.toLowerCase())) n = base.slice(0,17) + " " + k++;
+        S.players[id] = {n, s:0, last:null};
+        save(); render(); publish(false);
+      } else publish(false);
+    } else if (t === T.ans){
+      if (S.phase !== "question" || m.q !== S.qi) return;
+      const id = h53(String(m.tok||"")), c = m.c|0;
+      if (!S.players[id] || S.answers[id] || c<0 || c>3) return;
+      const now = Date.now(); if (now > S.endsAt + 800) return;
+      S.answers[id] = {c, t:now}; save(); drawAnswered(); publish(false);
+      if (S.autoEnd && Object.keys(S.answers).length >= Object.keys(S.players).length) setTimeout(() => S.phase==="question" && doReveal(), 600);
+    } else if (t === T.ctl){
+      if (m.k !== S.key) return;
+      if (m.c === "next" || m.c === "end" || m.c === "restart") primary(m.c);
+      if (m.c === "skip") skip();
+    }
+  }
+
+  /* ---- phase changes ---- */
+  function doReveal(){
+    if (S.phase !== "question") return;
+    const Q = QUESTIONS[S.qi];
+    for (const [id,p] of Object.entries(S.players)){
+      const a = S.answers[id];
+      if (a && a.c === Q.a){
+        const left = Math.max(0, Math.min(1, (S.endsAt - a.t) / S.dur));
+        const pts = Math.round(500 + 500*left); p.s += pts; p.last = {q:S.qi, pts};
+      } else p.last = {q:S.qi, pts:0};
+    }
+    S.phase = "reveal"; update();
+  }
+  function primary(cmd){
+    const [want] = primaryFor(S.phase, S.qi, total);
+    if (cmd && cmd !== want) return;
+    if (S.phase === "lobby"){ S.qi = 0; S.phase = "ready"; S.answers = {}; }
+    else if (S.phase === "ready"){ S.dur = S.secs*1000; S.endsAt = Date.now() + S.dur; S.answers = {}; S.phase = "question"; }
+    else if (S.phase === "question"){ S.endsAt = Math.min(S.endsAt, Date.now()); doReveal(); return; }
+    else if (S.phase === "reveal"){ S.phase = "board"; }
+    else if (S.phase === "board"){ if (S.qi < total-1){ S.qi++; S.answers = {}; S.phase = "ready"; } else { S.phase = "final"; } }
+    else if (S.phase === "final"){ if (cmd) return;
+      modal(`<h3>Play again?</h3><p>This clears the scores. Players stay joined.</p><div class="btns"><button class="warn" id="mYes">Yes, restart</button><button id="mNo">Cancel</button></div>`);
+      $("mYes").onclick = () => { closeModal(); restart(); }; $("mNo").onclick = closeModal; return; }
+    update();
+  }
+  function skip(){ if (S.phase === "reveal"){ S.phase = "board"; primary(); } }
+  function restart(){ Object.values(S.players).forEach(p => { p.s = 0; p.last = null; }); Object.assign(S, {phase:"lobby", qi:-1, answers:{}, endsAt:0}); update(); }
+  function newGame(){ const keep = {secs:S.secs, autoEnd:S.autoEnd}; send(client, T.state, {phase:"closed"}, {qos:1, retain:true}); S = Object.assign(fresh(), keep); T = topics(S.code); save(); render(); startConn(); }
+  function kick(id){ const p = S.players[id]; if (!p) return;
+    modal(`<h3>Remove “${esc(p.n)}”?</h3><p>They'll be taken out of the game and the leaderboard.</p><div class="btns"><button class="warn" id="mYes">Remove</button><button id="mNo">Cancel</button></div>`);
+    $("mYes").onclick = () => { delete S.players[id]; delete S.answers[id]; S.gone.push(id); closeModal(); update(); };
+    $("mNo").onclick = closeModal; }
+
+  /* ---- drawing ---- */
+  function render(){
+    const st = $("stage"), Q = QUESTIONS[S.qi], ph = S.phase;
+    const [, label] = primaryFor(ph, S.qi, total);
+    $("bPrimary").textContent = label;
+    $("bSecond").classList.toggle("hide", ph !== "reveal"); $("bSecond").textContent = S.qi < total-1 ? "Skip to next question" : "Skip to final results";
+    $("sInfo").textContent = live ? `Live · ${Object.keys(S.players).length} players` : $("sInfo").textContent;
+    $("corner").classList.toggle("hide", ph === "lobby" || ph === "final");
+    st.classList.toggle("room", ph !== "lobby");
+    const head = `<div class="qhead"><span class="qnum">Question ${S.qi+1} of ${total}</span><span class="s-sub">Chanukah Trivia</span></div>`;
+    if (ph === "lobby"){
+      const names = Object.entries(S.players).map(([id,p]) => `<span class="chip" data-id="${esc(id)}" title="Click to remove">${esc(p.n)}</span>`).join("");
+      st.innerHTML = `<div class="lobby"><div><h1 class="s-title">Chanukah Trivia</h1><p class="s-sub">${total} questions · ${S.secs} seconds each · fastest right answers score most</p>
+        ${menorahSVG()}<div class="count">${Object.keys(S.players).length} player${Object.keys(S.players).length===1?"":"s"} joined</div><div class="chips">${names || '<span class="s-sub">Waiting for the first player…</span>'}</div></div>
+        <div class="qrcard"><div class="qr" id="qrBig"></div><h2>Scan to play</h2><div class="url">${esc(playUrl(S.code).replace(/^https?:\/\//,""))}</div></div></div>`;
+      makeQR($("qrBig"), playUrl(S.code), 600);
+      st.querySelectorAll(".chip[data-id]").forEach(ch => ch.onclick = () => kick(ch.dataset.id));
+    } else if (ph === "ready"){
+      st.innerHTML = `<div class="ready">${head}<div class="qtext">${esc(Q.q)}</div><p class="hint">Get your phones ready…</p></div>`;
+    } else if (ph === "question"){
+      st.innerHTML = `${head}<div class="qhead"><div class="qtext">${esc(Q.q)}</div><div class="ring"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="44" fill="none" stroke="#ffffff22" stroke-width="9"/><circle id="arc" cx="50" cy="50" r="44" fill="none" stroke="#f7b32b" stroke-width="9" stroke-linecap="round" stroke-dasharray="276.5" stroke-dashoffset="0"/></svg><b id="secs">${S.secs}</b></div></div>
+        <div class="opts">${Q.o.map((o,i) => `<div class="opt ${OCLS[i]}"><span class="sh">${SHAPES[i]}</span><span>${esc(o)}</span></div>`).join("")}</div><div class="answered" id="answered"></div>`;
+      drawAnswered(); tick();
+    } else if (ph === "reveal"){
+      const c = counts(), tot = c.reduce((x,y)=>x+y,0), mx = Math.max(1,...c);
+      st.innerHTML = `${head}<div class="qtext" style="font-size:1.6em">${esc(Q.q)}</div><div class="reveal">
+        <div class="correct"><small>CORRECT ANSWER</small><div class="ans"><span style="color:${OCOL[Q.a]}">${SHAPES[Q.a]}</span><span>${esc(Q.o[Q.a])}</span></div><div class="fact">${esc(Q.f)}</div></div>
+        <div class="chart">${c.map((n,i) => `<div class="bar ${i===Q.a?"win":"dim"}"><span class="num">${n}</span><span class="pct">${tot?Math.round(n/tot*100):0}%</span><div class="track"><div class="col" style="background:${OCOL[i]};height:0" data-h="${Math.round(n/mx*100)}"></div></div><span class="lab">${SHAPES[i]} ${esc(Q.o[i])}</span></div>`).join("")}</div></div>`;
+      requestAnimationFrame(() => requestAnimationFrame(() => st.querySelectorAll(".col").forEach(el => el.style.height = `calc(${el.dataset.h}% - 0px)`)));
+      const chart = st.querySelector(".chart"); chart.style.maxHeight = "100%";
+    } else if (ph === "board"){
+      const rk = ranked().slice(0,10), top = Math.max(1, ...rk.map(p=>p.s));
+      st.innerHTML = `<div class="qhead"><h1 class="s-title" style="font-size:2em">Leaderboard</h1><span class="qnum">After question ${S.qi+1} of ${total}</span></div>
+        <div class="board">${rk.length ? rk.map(p => `<div class="row"><i class="fill" style="width:0" data-w="${Math.round(p.s/top*100)}"></i><span class="rk">${p.r}</span><span class="nm">${esc(p.n)}</span><span class="pl">${p.last && p.last.q===S.qi && p.last.pts ? "+"+p.last.pts : ""}</span><span class="sc">${p.s.toLocaleString()}</span></div>`).join("") : '<p class="s-sub">No players yet.</p>'}</div>`;
+      requestAnimationFrame(() => requestAnimationFrame(() => st.querySelectorAll(".fill").forEach(el => el.style.width = el.dataset.w + "%")));
+    } else if (ph === "final"){
+      const rk = ranked(), p = i => rk[i] ? `<div class="nm">${esc(rk[i].n)}</div><div class="sc">${rk[i].s.toLocaleString()} pts</div>` : `<div class="nm">&nbsp;</div><div class="sc">&nbsp;</div>`;
+      st.innerHTML = `<h1 class="s-title" style="text-align:center">Chag Sameach! Final results</h1>
+        <div class="podium"><div class="pod p2">${p(1)}<div class="blk">2</div></div><div class="pod p1">${p(0)}<div class="blk">1</div></div><div class="pod p3">${p(2)}<div class="blk">3</div></div></div>
+        <div class="rest">${rk.slice(3,15).map(x => `<div class="row" style="grid-template-columns:2.2em 1fr auto"><span class="rk">${x.r}</span><span class="nm">${esc(x.n)}</span><span class="sc">${x.s.toLocaleString()}</span></div>`).join("")}</div>`;
+      if (lastPhaseDrawn !== "final") gelt();
+    }
+    if (ph !== "lobby") makeQR($("qrSmall"), playUrl(S.code), 200);
+    lastPhaseDrawn = ph;
+  }
+  function drawAnswered(){ const el = $("answered"); if (el) el.textContent = `${Object.keys(S.answers).length} of ${Object.keys(S.players).length} answered`; }
+  function tick(){
+    if (S.phase !== "question") return;
+    const left = Math.max(0, S.endsAt - Date.now()), arc = $("arc"), sc = $("secs");
+    if (arc) arc.setAttribute("stroke-dashoffset", (276.5 * (1 - left / S.dur)).toFixed(1));
+    if (sc) sc.textContent = Math.ceil(left/1000);
+    if (left <= 0) doReveal();
+  }
+  setInterval(tick, 100);
+  function gelt(){ for (let i=0;i<40;i++){ const c = document.createElement("div"); c.className="coin"; c.style.left = Math.random()*100+"vw"; c.style.animationDuration = 2.5+Math.random()*2.5+"s"; c.style.animationDelay = Math.random()*1.5+"s"; document.body.appendChild(c); setTimeout(() => c.remove(), 7000); } }
+
+  /* ---- modals & controls ---- */
+  function modal(html){ $("mbox").innerHTML = html; $("modal").classList.remove("hide"); }
+  function closeModal(){ $("modal").classList.add("hide"); }
+  $("modal").onclick = e => { if (e.target.id === "modal") closeModal(); };
+  $("bPrimary").onclick = () => primary();
+  $("bSecond").onclick = skip;
+  $("bRemote").onclick = () => {
+    const url = baseUrl + "?g=" + S.code + "&k=" + S.key + (brokerParam ? "&broker=" + encodeURIComponent(brokerParam) : "");
+    modal(`<h3>Run the game from your phone</h3><p>Scan this with <b>your</b> phone only. It works as a remote for this screen. Close this box before you put it on the projector.</p><div class="qr" id="qrRemote"></div><div class="btns"><button class="go" id="mClose">Close</button></div>`);
+    makeQR($("qrRemote"), url, 440); $("mClose").onclick = closeModal;
+  };
+  $("bSettings").onclick = () => {
+    modal(`<h3>Settings</h3>
+      <label>Seconds per question <input type="number" id="mSecs" min="5" max="120" value="${S.secs}"></label>
+      <label>End the timer early when everyone has answered <input type="checkbox" id="mAuto" ${S.autoEnd?"checked":""}></label>
+      <p>Keys: Space or → advances · H hides the control bar · click a name in the lobby to remove it.</p>
+      <div class="btns"><button class="go" id="mSave">Save</button><button id="mRestart">Restart, keep players</button><button class="warn" id="mNew">New game, new QR code</button></div>`);
+    $("mSave").onclick = () => { S.secs = Math.max(5, Math.min(120, parseInt($("mSecs").value)||DEFAULT_SECS)); S.autoEnd = $("mAuto").checked; closeModal(); update(); };
+    $("mRestart").onclick = () => { closeModal(); restart(); };
+    $("mNew").onclick = () => { modal(`<h3>Start a brand-new game?</h3><p>Everyone will need to scan the new QR code. Scores are wiped.</p><div class="btns"><button class="warn" id="mYes">Yes, new game</button><button id="mNo">Cancel</button></div>`);
+      $("mYes").onclick = () => { closeModal(); newGame(); }; $("mNo").onclick = closeModal; };
+  };
+  document.addEventListener("keydown", e => {
+    if (!$("modal").classList.contains("hide") || e.target.tagName === "INPUT") return;
+    if (e.key === " " || e.key === "ArrowRight" || e.key === "Enter"){ e.preventDefault(); primary(); }
+    if (e.key === "h" || e.key === "H") $("screen").classList.toggle("clean");
+    if (e.key === "s" || e.key === "S") $("bSettings").click();
+  });
+  save(); render(); startConn();
+}
+
+/* =================================================================
+   PLAYER PHONE
+   ================================================================= */
+function runPlayer(){
+  $("play").classList.remove("hide");
+  const code = params.get("g").toUpperCase().replace(/[^A-Z0-9]/g,"").slice(0,8), T = topics(code), KEY = "cht_p_" + code;
+  let me = store.get(KEY) || {tok:rnd(16), name:""}, id = h53(me.tok), st = null, client = null, joinTimer = null, deadline = 0, sentFor = -1, sentChoice = -1;
+  const v = $("pView");
+  const who = () => $("pWho").innerHTML = me.name ? "Playing as <b>" + esc(me.name) + "</b>" : "";
+  function join(){ if (!me.name) return; send(client, T.join, {tok:me.tok, n:me.name}); clearTimeout(joinTimer); joinTimer = setTimeout(() => { if (!st || !st.me || !st.me[id]) join(); }, 4000); }
+  client = connect([T.state], (t, m, pkt) => {
+    st = m;
+    if (m.phase === "question") deadline = pkt && pkt.retain ? m.endsAt : Date.now() + m.remain;
+    draw();
+  }, (ok, txt) => { $("pDot").classList.toggle("on", ok); $("pConn").textContent = ok ? "Connected" : txt; }, join);
+  setTimeout(() => { if (!st) draw(); }, 5000);
+
+  function nameForm(){
+    v.innerHTML = `${menorahSVG().replace('class="menorah"','class="p-menorah"')}<h1>Chanukah Trivia</h1><p>Pick a name for the leaderboard.</p>
+      <form id="f"><input class="p-input" id="nm" maxlength="20" placeholder="Your name" autocomplete="nickname" value="${esc(me.name)}" required><div style="height:10px"></div><button class="p-btn" style="width:100%">Join game</button></form>`;
+    $("f").onsubmit = e => { e.preventDefault(); const n = $("nm").value.replace(/\s+/g," ").trim().slice(0,20); if (!n) return; me.name = n; store.set(KEY, me); who(); join(); draw(); };
+  }
+  function stats(x){ return x ? `<div class="p-stats"><div class="p-stat"><b>${x.s.toLocaleString()}</b><span>points</span></div><div class="p-stat"><b>#${x.r}</b><span>of ${st.n}</span></div></div>` : ""; }
+  function draw(){
+    who();
+    if (st && st.gone && st.gone.includes(id)){ v.innerHTML = `<h1>You've been removed from this game.</h1><p>Ask the host if that's a mistake.</p>`; return; }
+    if (!me.name){ nameForm(); return; }
+    if (!st){ v.innerHTML = `<div class="p-big">🕎</div><h1>Waiting for the host…</h1><p>Keep this page open. If nothing happens, ask the host to check the big screen.</p>`; return; }
+    if (st.phase === "closed"){ v.innerHTML = `<h1>This game has ended.</h1><p>Scan the new QR code on the big screen to join the next one.</p>`; return; }
+    const x = st.me && st.me[id];
+    if (!x){ v.innerHTML = `<div class="p-big">🕎</div><h1>Joining…</h1><p>Hang on a second.</p>`; return; }
+    const ph = st.phase;
+    if (ph === "lobby"){ v.innerHTML = `${menorahSVG().replace('class="menorah"','class="p-menorah"')}<h1>You're in, ${esc(me.name)}!</h1><p>Watch the big screen. The game starts soon.</p><p class="p-note">${st.n} player${st.n===1?"":"s"} so far</p>`; }
+    else if (ph === "ready"){ v.innerHTML = `<p>Question ${st.qi+1} of ${st.total}</p><h1>Look at the big screen!</h1><p>The answers appear here when the timer starts.</p>${stats(x)}`; }
+    else if (ph === "question"){
+      const mine = x.a >= 0 ? x.a : (sentFor === st.qi ? sentChoice : -1);
+      if (mine >= 0){ v.innerHTML = `<p>Question ${st.qi+1} of ${st.total}</p><div class="p-opt ${OCLS[mine]}" style="border-radius:14px"><span class="sh">${SHAPES[mine]}</span><span>${esc(st.o[mine])}</span></div><h1>Locked in!</h1><p>Wait for the timer to see if you got it.</p>`; return; }
+      v.innerHTML = `<p>Question ${st.qi+1} of ${st.total}</p><div class="p-q">${esc(st.q)}</div><div class="p-timer"><i id="bar"></i></div>
+        <div class="p-opts">${st.o.map((o,i) => `<button class="p-opt ${OCLS[i]}" data-i="${i}"><span class="sh">${SHAPES[i]}</span><span>${esc(o)}</span></button>`).join("")}</div>`;
+      v.querySelectorAll(".p-opt").forEach(b => b.onclick = () => { const c = +b.dataset.i; sentFor = st.qi; sentChoice = c; send(client, T.ans, {tok:me.tok, q:st.qi, c}); try{navigator.vibrate&&navigator.vibrate(30)}catch(e){} draw(); });
+      bar();
+    }
+    else if (ph === "reveal"){
+      const ok = x.a === st.correct, none = x.a < 0;
+      v.innerHTML = `<div class="p-res ${none?"none":ok?"ok":"no"}"><div class="p-big">${none?"⏱":ok?"✓":"✗"}</div><h1>${none?"Too slow!":ok?"Correct!":"Not this time"}</h1><p style="color:#fff">${ok?"+"+(x.lp||0)+" points":"Answer: "+esc(st.o[st.correct])}</p></div>${stats(x)}`;
+    }
+    else if (ph === "board"){ v.innerHTML = `<p>After question ${st.qi+1} of ${st.total}</p><h1>${x.r===1?"You're in the lead!":x.r<=3?"You're in the top 3!":"Keep going!"}</h1>${stats(x)}`; }
+    else if (ph === "final"){ v.innerHTML = `<div class="p-big">${x.r===1?"🏆":x.r<=3?"🥇":"🕎"}</div><h1>You finished #${x.r} of ${st.n}</h1>${stats(x)}<p>Chag Sameach! Happy Chanukah!</p>`; }
+  }
+  function bar(){ const el = $("bar"); if (!el || !st || st.phase !== "question") return; const left = Math.max(0, deadline - Date.now()); el.style.width = (left / st.dur * 100) + "%"; if (left > 0) requestAnimationFrame(bar); }
+  draw();
+}
+
+/* =================================================================
+   HOST PHONE REMOTE
+   ================================================================= */
+function runRemote(){
+  $("remote").classList.remove("hide");
+  const code = params.get("g").toUpperCase(), key = params.get("k"), T = topics(code);
+  let st = null, client = null;
+  const names = {lobby:"Lobby: players are joining", ready:"Question is on screen", question:"Timer running", reveal:"Showing the answer", board:"Showing the leaderboard", final:"Final results", closed:"This game was closed"};
+  client = connect([T.state], (t, m) => { st = m; draw(); }, (ok, txt) => { $("rDot").classList.toggle("on", ok); $("rConn").textContent = ok ? "Connected" : txt; });
+  function draw(){
+    if (!st) return;
+    $("rPhase").textContent = names[st.phase] || st.phase;
+    const Q = QUESTIONS[st.qi];
+    $("rQn").textContent = st.qi >= 0 ? `Question ${st.qi+1} of ${st.total}` : "Question";
+    $("rQ").textContent = Q && st.phase !== "lobby" ? Q.q : "–";
+    $("rA").textContent = Q && st.phase !== "lobby" ? SHAPES[Q.a] + " " + Q.o[Q.a] : "–";
+    $("rN").textContent = `${st.n} players` + (st.phase === "question" || st.phase === "reveal" ? ` · ${st.answered} answered` : "");
+    const [cmd, label] = primaryFor(st.phase, st.qi, st.total);
+    const b = $("rPrimary"); b.textContent = label; b.disabled = st.phase === "closed"; b.onclick = () => send(client, T.ctl, {k:key, c:cmd});
+    const s = $("rSecond"); s.classList.toggle("hide", st.phase !== "reveal"); s.textContent = st.qi < st.total-1 ? "Skip to next question" : "Skip to final results"; s.onclick = () => send(client, T.ctl, {k:key, c:"skip"});
+  }
+}
+}
+</script>
+</body>
+</html>
