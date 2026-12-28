@@ -79,16 +79,18 @@ input,select,textarea{font:400 14px 'Gotham MS', Montserrat, sans-serif;color:#1
       <div><p style="margin: 0 0 6px; font: 500 11px 'Chivo Mono', monospace; letter-spacing: 0.06em; text-transform: uppercase; color: #555A78">Mailing address</p><p style="margin: 0; font-size: 20px; font-weight: 600; line-height: 1.35">[street address]<br>[city, state, zip]</p></div>
       <p style="margin: 6px 0 0; font: 400 11px 'Chivo Mono', monospace; letter-spacing: 0.06em; text-transform: uppercase; color: #555A78">Chabad HQ – Merkos 302</p>
     </div>
-    <form style="flex: 2 1 480px; display: flex; flex-direction: column; gap: 8px">
+    <form id="contact-form" novalidate style="flex: 2 1 480px; display: flex; flex-direction: column; gap: 8px">
       <div style="display: flex; flex-wrap: wrap; gap: 8px">
-        <div style="flex: 1 1 220px"><label class="sr" for="c-name">Full name</label><input id="c-name" type="text" placeholder="Full name"></div>
-        <div style="flex: 1 1 220px"><label class="sr" for="c-email">Your email</label><input id="c-email" type="email" placeholder="Your email"></div>
+        <div style="flex: 1 1 220px"><label class="sr" for="c-name">Full name</label><input id="c-name" name="name" type="text" placeholder="Full name" autocomplete="name" required></div>
+        <div style="flex: 1 1 220px"><label class="sr" for="c-email">Your email</label><input id="c-email" name="email" type="email" placeholder="Your email" autocomplete="email" required></div>
       </div>
-      <label class="sr" for="c-phone">Phone (optional)</label><input id="c-phone" type="tel" placeholder="Phone (optional)">
+      <label class="sr" for="c-phone">Phone (optional)</label><input id="c-phone" name="phone" type="tel" placeholder="Phone (optional)" autocomplete="tel">
       <label class="sr" for="c-topic">Topic</label>
-      <select id="c-topic"><option>What’s this about?</option><option>A mitzvah</option><option>Ordering kits</option><option>The Ambassador program</option><option>Something else</option></select>
-      <label class="sr" for="c-msg">Your message</label><textarea id="c-msg" rows="7" placeholder="Your message"></textarea>
-      <button type="button" style="margin-top: 4px; font: 600 14px 'Gotham MS', Montserrat, sans-serif; color: #F5F1EA; background: #141A4A; border: 0; border-radius: 8px; padding: 15px; cursor: pointer">Send message</button>
+      <select id="c-topic" name="topic"><option value="" selected disabled>What’s this about?</option><option>A mitzvah</option><option>Ordering kits</option><option>The Ambassador program</option><option>Something else</option></select>
+      <label class="sr" for="c-msg">Your message</label><textarea id="c-msg" name="message" rows="7" placeholder="Your message" required></textarea>
+      <div aria-hidden="true" style="position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden"><label>Leave this empty<input type="text" name="_honey" tabindex="-1" autocomplete="off"></label></div>
+      <button type="submit" id="c-send" style="margin-top: 4px; font: 600 14px 'Gotham MS', Montserrat, sans-serif; color: #F5F1EA; background: #141A4A; border: 0; border-radius: 8px; padding: 15px; cursor: pointer">Send message</button>
+      <p id="c-status" role="status" aria-live="polite" style="margin: 6px 0 0; font-size: 14px; line-height: 1.5; color: #3A3F60; min-height: 1.5em"></p>
     </form>
   </div>
 </main>
@@ -124,5 +126,28 @@ d.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(
 var b=d.querySelector('.mback');if(b)b.addEventListener('click',function(){d.open=false;sync();});})();
 </script>
 
+<script>
+(function(){
+  var f=document.getElementById('contact-form'); if(!f) return;
+  var btn=document.getElementById('c-send'), st=document.getElementById('c-status');
+  var to=['yyreicher','gmail.com'].join('@');
+  function say(t,ok){ st.textContent=t; st.style.color = ok===false ? '#B3261E' : '#3A3F60'; }
+  f.addEventListener('submit', function(e){
+    e.preventDefault();
+    var d=new FormData(f);
+    if(d.get('_honey')) return;
+    var name=(d.get('name')||'').trim(), email=(d.get('email')||'').trim(), msg=(d.get('message')||'').trim();
+    if(!name||!email||!msg){ say('Please add your name, email and a message.', false); return; }
+    if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){ say('Please check your email address.', false); return; }
+    var body={ name:name, email:email, phone:(d.get('phone')||'').trim(), topic:d.get('topic')||'Not chosen', message:msg,
+      _subject:'Mitzvah Society contact form: '+(d.get('topic')||'New message'), _replyto:email, _template:'table', _captcha:'false' };
+    btn.disabled=true; btn.textContent='Sending…'; say('');
+    fetch('https://formsubmit.co/ajax/'+to,{ method:'POST', headers:{'Content-Type':'application/json','Accept':'application/json'}, body:JSON.stringify(body) })
+      .then(function(r){ return r.json().catch(function(){ return {}; }).then(function(j){ if(!r.ok || j.success===false || j.success==='false') throw new Error(j.message||'send failed'); }); })
+      .then(function(){ f.reset(); say('Thank you, your message has been sent. We’ll get back to you soon.'); btn.textContent='Message sent'; })
+      .catch(function(){ say('Sorry, something went wrong. Please try again in a moment.', false); btn.disabled=false; btn.textContent='Send message'; });
+  });
+})();
+</script>
 </body>
 </html>
