@@ -130,23 +130,22 @@ var b=d.querySelector('.mback');if(b)b.addEventListener('click',function(){d.ope
 (function(){
   var f=document.getElementById('contact-form'); if(!f) return;
   var btn=document.getElementById('c-send'), st=document.getElementById('c-status');
-  var to=['yyreicher','gmail.com'].join('@');
   function say(t,ok){ st.textContent=t; st.style.color = ok===false ? '#B3261E' : '#3A3F60'; }
+  if(/[?&]sent=1/.test(location.search)){ say('Thank you, your message has been sent. We’ll get back to you soon.'); }
+  function hid(n,v){ var x=f.querySelector('input[name="'+n+'"]'); if(!x){ x=document.createElement('input'); x.type='hidden'; x.name=n; f.appendChild(x); } x.value=v; }
   f.addEventListener('submit', function(e){
-    e.preventDefault();
     var d=new FormData(f);
-    if(d.get('_honey')) return;
     var name=(d.get('name')||'').trim(), email=(d.get('email')||'').trim(), msg=(d.get('message')||'').trim();
-    if(!name||!email||!msg){ say('Please add your name, email and a message.', false); return; }
-    if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){ say('Please check your email address.', false); return; }
-    var body={ name:name, email:email, phone:(d.get('phone')||'').trim(), topic:d.get('topic')||'Not chosen', message:msg,
-      _subject:'Mitzvah Society contact form: '+(d.get('topic')||'New message'), _replyto:email, _template:'table', _captcha:'false' };
+    if(d.get('_honey')){ e.preventDefault(); return; }
+    if(!name||!email||!msg){ e.preventDefault(); say('Please add your name, email and a message.', false); return; }
+    if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){ e.preventDefault(); say('Please check your email address.', false); return; }
+    f.action='https://formsubmit.co/'+['yyreicher','gmail.com'].join('@'); f.method='POST';
+    hid('_subject','Mitzvah Society contact form: '+(d.get('topic')||'New message'));
+    hid('_replyto',email); hid('_template','table'); hid('_captcha','false');
+    hid('_next', location.origin+'/mitzvah/contact/?sent=1');
     btn.disabled=true; btn.textContent='Sending…'; say('');
-    fetch('https://formsubmit.co/ajax/'+to,{ method:'POST', headers:{'Content-Type':'application/json','Accept':'application/json'}, body:JSON.stringify(body) })
-      .then(function(r){ return r.json().catch(function(){ return {}; }).then(function(j){ if(!r.ok || j.success===false || j.success==='false') throw new Error(j.message||'send failed'); }); })
-      .then(function(){ f.reset(); say('Thank you, your message has been sent. We’ll get back to you soon.'); btn.textContent='Message sent'; })
-      .catch(function(){ say('Sorry, something went wrong. Please try again in a moment.', false); btn.disabled=false; btn.textContent='Send message'; });
   });
+  window.addEventListener('pageshow',function(){ btn.disabled=false; btn.textContent='Send message'; });
 })();
 </script>
 </body>
