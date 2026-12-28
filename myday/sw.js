@@ -1,4 +1,4 @@
-const CACHE = 'myday-my6n0lvd';
+const CACHE = 'myday-my6tej6i';
 const ASSETS = ['./', './index.html', './manifest.webmanifest', './icon-180.png', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', e => {
