@@ -44,6 +44,16 @@ input,select,textarea{font:400 14px 'Gotham MS', Montserrat, sans-serif;color:#1
 <!-- Google Analytics -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-LT7N8E0F3R"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-LT7N8E0F3R');</script>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Mitzvah Society">
+<meta property="og:title" content="Contact — Mitzvah Society">
+<meta property="og:description" content="Every mitzvah, simple to start. Clear guidance, beautifully made kits and a real person to take the next step with you.">
+<meta property="og:url" content="https://yossireicher.com/mitzvah/contact/">
+<meta property="og:image" content="https://yossireicher.com/mitzvah/assets/og-share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://yossireicher.com/mitzvah/assets/og-share.jpg">
 </head>
 <body>
 <div style="font-family: 'Gotham MS', Montserrat, sans-serif; color: #141A4A; background: #F5F1EA">
@@ -131,21 +141,23 @@ var b=d.querySelector('.mback');if(b)b.addEventListener('click',function(){d.ope
   var f=document.getElementById('contact-form'); if(!f) return;
   var btn=document.getElementById('c-send'), st=document.getElementById('c-status');
   function say(t,ok){ st.textContent=t; st.style.color = ok===false ? '#B3261E' : '#3A3F60'; }
-  if(/[?&]sent=1/.test(location.search)){ say('Thank you, your message has been sent. We’ll get back to you soon.'); }
-  function hid(n,v){ var x=f.querySelector('input[name="'+n+'"]'); if(!x){ x=document.createElement('input'); x.type='hidden'; x.name=n; f.appendChild(x); } x.value=v; }
   f.addEventListener('submit', function(e){
+    e.preventDefault();
     var d=new FormData(f);
+    if(d.get('_honey')) return;
     var name=(d.get('name')||'').trim(), email=(d.get('email')||'').trim(), msg=(d.get('message')||'').trim();
-    if(d.get('_honey')){ e.preventDefault(); return; }
-    if(!name||!email||!msg){ e.preventDefault(); say('Please add your name, email and a message.', false); return; }
-    if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){ e.preventDefault(); say('Please check your email address.', false); return; }
-    f.action='https://formsubmit.co/'+['yyreicher','gmail.com'].join('@'); f.method='POST';
-    hid('_subject','Mitzvah Society contact form: '+(d.get('topic')||'New message'));
-    hid('_replyto',email); hid('_template','table'); hid('_captcha','false');
-    hid('_next', location.origin+'/mitzvah/contact/?sent=1');
+    if(!name||!email||!msg){ say('Please add your name, email and a message.', false); return; }
+    if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){ say('Please check your email address.', false); return; }
+    var topic=d.get('topic')||'Not chosen';
+    var body={ access_key:'c42195eb-79ad-45d6-8be9-ea2ba983d2a6', subject:'Mitzvah Society contact form: '+topic, from_name:'Mitzvah Society website',
+      name:name, email:email, replyto:email, phone:(d.get('phone')||'').trim(), topic:topic, message:msg };
     btn.disabled=true; btn.textContent='Sending…'; say('');
+    var ctl=window.AbortController?new AbortController():null, tm=setTimeout(function(){ if(ctl) ctl.abort(); },20000);
+    fetch('https://api.web3forms.com/submit',{ method:'POST', headers:{'Content-Type':'application/json','Accept':'application/json'}, body:JSON.stringify(body), signal:ctl?ctl.signal:undefined })
+      .then(function(r){ return r.json().catch(function(){ return {}; }).then(function(j){ if(!r.ok || !j.success) throw new Error(j.message||'send failed'); }); })
+      .then(function(){ clearTimeout(tm); f.reset(); say('Thank you, your message has been sent. We’ll get back to you soon.'); btn.textContent='Message sent'; })
+      .catch(function(){ clearTimeout(tm); say('Sorry, something went wrong. Please try again in a moment.', false); btn.disabled=false; btn.textContent='Send message'; });
   });
-  window.addEventListener('pageshow',function(){ btn.disabled=false; btn.textContent='Send message'; });
 })();
 </script>
 </body>
